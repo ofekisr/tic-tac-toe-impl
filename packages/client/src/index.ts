@@ -3,6 +3,7 @@
 import * as readline from 'readline';
 import { GameClient } from './presentation/cli/GameClient';
 import { BoardRenderer } from './presentation/cli/BoardRenderer';
+import type { BoardDTO } from '@fusion-tic-tac-toe/shared';
 
 /**
  * Helper to prompt for input using a shared readline interface.
@@ -38,7 +39,7 @@ function displayInstructions(): void {
   
   // Show example empty board
   const boardRenderer = new BoardRenderer();
-  const exampleBoard: string[][] = [
+  const exampleBoard: BoardDTO = [
     ['', '', ''],
     ['', '', ''],
     ['', '', '']

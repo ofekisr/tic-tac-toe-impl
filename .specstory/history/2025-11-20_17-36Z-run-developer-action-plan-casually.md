@@ -6904,10 +6904,6 @@ Fixes issues:
 
 ---
 
-
-
----
-
 _**User (2025-11-30 13:33Z)**_
 
 add run configuration for running the client 
@@ -7531,6 +7527,110 @@ SERVER_URL=ws://localhost:3002 npm run dev:client
 Note: `.vscode/launch.json` is in `.gitignore`, so it won't be committed. It's available locally for debugging in VS Code.
 
 All changes have been committed. You can now run the client using any of these configurations.
+
+---
+
+_**User (2025-11-30 13:33Z)**_
+
+on connect there are not instrcution, showing the board and how to play
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+
+
+---
+
+
+Adding connection instructions that show the board format and how to play:
+
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file">
+<details><summary>Tool use: **read_file** • Read file: packages/client/src/index.ts</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file">
+<details><summary>Tool use: **read_file** • Read file: packages/client/src/presentation/cli/BoardRenderer.ts</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="search" data-tool-name="codebase_search">
+<details>
+                <summary>Tool use: **codebase_search** • Searched codebase "How does the board renderer display the board?" • **7** results</summary>
+            
+| File | Lines |
+|------|-------|
+| `packages/client/src/presentation/cli/BoardRenderer.ts` | L39 |
+| `packages/client/src/presentation/cli/GameClient.ts` | L23-224 |
+| `packages/client/src/presentation/cli/GameClient.ts` | L224 |
+| `packages/client/src/presentation/cli/InputHandler.ts` | L4-98 |
+| `packages/client/src/index.ts` | L80 |
+| `packages/client/src/infrastructure/websocket/WebSocketClient.ts` | L121 |
+| `packages/client/package.json` | L33 |
+
+</details>
+</tool-use>
+
+---
+
+
+
+---
+
+
+Adding connection instructions that show the board format and how to play:
+
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file">
+<details><summary>Tool use: **read_file** • Read file: packages/client/src/presentation/cli/BoardRenderer.ts</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="unknown" data-tool-name="search_replace">
+<details>
+<summary>Tool use: **search_replace**</summary>
+
+
+Parameters:
+
+```json
+{
+  &quot;relativeWorkspacePath&quot;: &quot;packages/client/src/index.ts&quot;
+}
+```
+Additional data:
+
+```json
+{
+  &quot;codeblockId&quot;: &quot;4b0e64be-6e96-4e3d-9346-c39a8fd88370&quot;
+}
+```
+User decision: **accepted**
+
+Status: **loading**
+
+
+</details>
+</tool-use>
+
+---
+
+
 
 ---
 
