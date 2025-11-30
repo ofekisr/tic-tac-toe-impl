@@ -2,6 +2,7 @@
 
 import * as readline from 'readline';
 import { GameClient } from './presentation/cli/GameClient';
+import { BoardRenderer } from './presentation/cli/BoardRenderer';
 
 /**
  * Helper to prompt for input using a shared readline interface.
@@ -17,6 +18,46 @@ function promptInput(rl: readline.Interface, question: string, defaultValue?: st
       resolve(trimmed || defaultValue || '');
     });
   });
+}
+
+/**
+ * Display game instructions and example board.
+ */
+function displayInstructions(): void {
+  console.log('\n╔═══════════════════════════════════════════════════════════╗');
+  console.log('║          Welcome to Fusion Tic-Tac-Toe!                   ║');
+  console.log('╚═══════════════════════════════════════════════════════════╝\n');
+  
+  console.log('📋 HOW TO PLAY:');
+  console.log('   • Players take turns placing X or O on a 3x3 grid');
+  console.log('   • First player to get 3 in a row (horizontal, vertical, or diagonal) wins');
+  console.log('   • If all 9 cells are filled with no winner, it\'s a draw\n');
+  
+  console.log('🎮 BOARD LAYOUT:');
+  console.log('   The board uses coordinates (row, col) from 0 to 2:');
+  
+  // Show example empty board
+  const boardRenderer = new BoardRenderer();
+  const exampleBoard: string[][] = [
+    ['', '', ''],
+    ['', '', ''],
+    ['', '', '']
+  ];
+  boardRenderer.displayBoard(exampleBoard);
+  
+  console.log('📝 MAKING MOVES:');
+  console.log('   When it\'s your turn, enter your move as:');
+  console.log('   • "row col" (e.g., "0 0" for top-left)');
+  console.log('   • "row,col" (e.g., "1,1" for center)');
+  console.log('   • "row, col" (e.g., "2, 0" for bottom-left)\n');
+  
+  console.log('💡 TIPS:');
+  console.log('   • Row 0 = top row, Row 2 = bottom row');
+  console.log('   • Col 0 = left column, Col 2 = right column');
+  console.log('   • Example: "1 1" places your mark in the center\n');
+  
+  console.log('─'.repeat(60));
+  console.log('');
 }
 
 /**
@@ -47,7 +88,10 @@ async function main(): Promise<void> {
 
     try {
       await gameClient.connect(serverUrl);
-      console.log('Connected!');
+      console.log('✅ Connected to server!\n');
+      
+      // Display instructions and example board
+      displayInstructions();
 
       // Prompt for game code
       const gameCode = await promptInput(
