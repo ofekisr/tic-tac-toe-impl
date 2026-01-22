@@ -8,6 +8,7 @@
 ## Development Principles
 
 **TDD Approach:**
+
 - Write tests FIRST before implementation
 - Red → Green → Refactor cycle
 - Tests must pass before moving to next story
@@ -20,6 +21,7 @@
   - Test files can be longer than production code (up to 500 lines acceptable)
 
 **SOLID Principles:**
+
 - **Single Responsibility:** Each class has ONE reason to change
 - **Open/Closed:** Open for extension, closed for modification
 - **Liskov Substitution:** Interfaces can be swapped without breaking code
@@ -27,11 +29,13 @@
 - **Dependency Inversion:** Depend on abstractions (interfaces), not concretions
 
 **DRY (Don't Repeat Yourself):**
+
 - Extract common logic into reusable functions/classes
 - Shared types in `packages/shared`
 - Common utilities in shared modules
 
 **Code Size Guidelines:**
+
 - **Modules:** < 300 lines
 - **Classes:** < 150 lines
 - **Methods:** < 15 lines
@@ -48,9 +52,11 @@
 ## Dependency-Based Sprint Organization
 
 ### Sprint 0: Foundation (Epic 1)
+
 **Goal:** Establish project infrastructure - NO CODE LOGIC YET
 
 **Stories (Sequential):**
+
 1. **Story 1.1:** Project Structure and Package Initialization
 2. **Story 1.2:** TypeScript Configuration
 3. **Story 1.3:** Shared Types Package Setup
@@ -66,13 +72,16 @@
 ---
 
 ### Sprint 1: Domain Layer (Bottom of Dependency Graph)
+
 **Goal:** Build pure domain logic with ZERO dependencies - enables all other work
 
 **Stories (Can be parallel after Story 3.1):**
 
 #### Story 3.1: Domain Layer - Board and Move Value Objects
+
 **Dependencies:** Story 1.3 (shared types)
 **TDD Approach:**
+
 - Write tests for `Board` class first:
   - `Board.test.ts`: Test constructor, getCell, setCell, isEmpty, isFull, toArray, fromArray
   - Test validation (3x3 requirement, position bounds)
@@ -82,10 +91,10 @@
       // Arrange
       const board = new Board();
       board.setCell(1, 1, 'X');
-      
+
       // Act
       const cell = board.getCell(1, 1);
-      
+
       // Assert
       expect(cell).toBe('X');
     });
@@ -97,45 +106,53 @@
 - Refactor for clarity
 
 **Code Structure:**
+
 ```
 packages/shared/src/types/game.ts
   - Board class (< 150 lines)
   - Move class (< 100 lines)
-  - BoardMapper class (< 50 lines)
+  - BoardUtils class (< 50 lines)
 ```
 
 **SOLID/DRY:**
+
 - Board encapsulates board logic (SRP)
 - Move encapsulates move data (SRP)
-- BoardMapper handles DTO conversion (SRP)
+- BoardUtils handles DTO conversion (SRP)
 
 ---
 
 ### Sprint 2: Domain Interfaces & Application Layer Foundation
+
 **Goal:** Define contracts and build business logic that depends only on domain
 
 **Stories (Parallel Work Opportunities):**
 
 #### Story 2.5: WebSocket Message Protocol Implementation (Shared Types)
+
 **Dependencies:** Story 1.3
 **Can be parallel with:** Story 3.1
 **TDD Approach:**
+
 - Write tests for type guards: `isClientMessage()`, `isServerMessage()`
 - Write tests for message validation
 - Implement types and type guards
 
 **Code Structure:**
+
 ```
-packages/shared/src/types/messages.ts (< 300 lines)
+packages/shared/src/types/server-messages.ts (< 300 lines)
   - ClientMessage types
   - ServerMessage types
   - Type guard functions
 ```
 
 #### Story 3.2: Move Validation Service (Application Layer)
+
 **Dependencies:** Story 3.1 (Board, Move)
 **Can be parallel with:** Story 2.5
 **TDD Approach:**
+
 - Write `MoveValidationService.test.ts` FIRST:
   - Test valid moves (correct turn, empty cell, valid position)
   - Test invalid moves (wrong turn, occupied cell, out of bounds, finished game)
@@ -144,6 +161,7 @@ packages/shared/src/types/messages.ts (< 300 lines)
 - Keep service < 150 lines, methods < 15 lines each
 
 **Code Structure:**
+
 ```
 packages/server/src/application/services/MoveValidationService.ts
   - validateMove() method
@@ -153,6 +171,7 @@ packages/server/src/application/services/MoveValidationService.ts
 ```
 
 **SOLID/DRY:**
+
 - Single responsibility: Move validation only
 - Depends on domain objects (Board, Move) - no infrastructure
 - Small, focused methods (DRY)
@@ -160,14 +179,17 @@ packages/server/src/application/services/MoveValidationService.ts
 ---
 
 ### Sprint 3: Infrastructure Layer (Parallel with Application)
+
 **Goal:** Implement Redis and WebSocket infrastructure - can develop in parallel with Application layer
 
 **Stories (Parallel Work Opportunities):**
 
 #### Story 4.1: Redis Integration Setup
+
 **Dependencies:** Story 1.4 (server setup)
 **Can be parallel with:** Stories 3.2, 4.2
 **TDD Approach:**
+
 - Write `RedisService.test.ts` with mocked ioredis:
   - Test connection, get, set, hget, hset, publish, subscribe
   - Test error handling
@@ -175,6 +197,7 @@ packages/server/src/application/services/MoveValidationService.ts
 - Keep service < 150 lines
 
 **Code Structure:**
+
 ```
 packages/server/src/infrastructure/redis/redis.service.ts
   - RedisService class (implements IRedisClient interface)
@@ -182,9 +205,11 @@ packages/server/src/infrastructure/redis/redis.service.ts
 ```
 
 #### Story 4.2: Game State Storage in Redis
+
 **Dependencies:** Story 4.1, Story 3.1 (Board, Move)
 **Can be parallel with:** Story 4.1 (after RedisService exists)
 **TDD Approach:**
+
 - Write `RedisGameRepository.test.ts`:
   - Mock RedisService
   - Test create(), findByCode(), update()
@@ -193,14 +218,16 @@ packages/server/src/infrastructure/redis/redis.service.ts
 - Keep repository < 150 lines
 
 **Code Structure:**
+
 ```
 packages/server/src/infrastructure/redis/redis-game.repository.ts
-  - RedisGameRepository class (implements IGameRepository)
+  - RedisGameRepository class (implements GameRepositoryInterface)
   - Methods: create(), findByCode(), update()
   - Private: serializeGame(), deserializeGame()
 ```
 
 **SOLID/DRY:**
+
 - Implements domain interface (DIP)
 - Repository pattern (SRP)
 - Serialization logic extracted to private methods (DRY)
@@ -208,15 +235,18 @@ packages/server/src/infrastructure/redis/redis-game.repository.ts
 ---
 
 ### Sprint 4: Application Layer - Game Services
+
 **Goal:** Build business logic services that orchestrate domain and use infrastructure
 
 **Stories (Sequential within Application layer):**
 
 #### Story 3.3: Turn Management and Move Processing
+
 **Dependencies:** Story 3.2 (MoveValidationService), Story 4.2 (RedisGameRepository)
 **TDD Approach:**
+
 - Write `GameStateService.test.ts`:
-  - Mock IGameRepository
+  - Mock GameRepositoryInterface
   - Test makeMove() with valid/invalid moves
   - Test turn alternation (X → O → X)
   - Test board updates
@@ -224,6 +254,7 @@ packages/server/src/infrastructure/redis/redis-game.repository.ts
 - Keep service < 150 lines, methods < 15 lines
 
 **Code Structure:**
+
 ```
 packages/server/src/application/services/GameStateService.ts
   - makeMove() method
@@ -232,8 +263,10 @@ packages/server/src/application/services/GameStateService.ts
 ```
 
 #### Story 3.4: Win Condition Detection
+
 **Dependencies:** Story 3.3
 **TDD Approach:**
+
 - Write `GameStateService.test.ts` (extend existing):
   - Test horizontal wins (all 3 rows)
   - Test vertical wins (all 3 columns)
@@ -243,6 +276,7 @@ packages/server/src/application/services/GameStateService.ts
 - Keep method < 30 lines (extract helper methods if needed)
 
 **Code Structure:**
+
 ```
 packages/server/src/application/services/GameStateService.ts
   - checkWinCondition() method
@@ -252,8 +286,10 @@ packages/server/src/application/services/GameStateService.ts
 ```
 
 #### Story 3.5: Draw Condition Detection
+
 **Dependencies:** Story 3.4
 **TDD Approach:**
+
 - Write `GameStateService.test.ts` (extend existing):
   - Test draw (full board, no winner)
   - Test not draw (full board with winner)
@@ -264,13 +300,16 @@ packages/server/src/application/services/GameStateService.ts
 ---
 
 ### Sprint 5: Game Session Management (Epic 2)
+
 **Goal:** Enable game creation and joining via WebSocket
 
 **Stories (Sequential with some parallel opportunities):**
 
 #### Story 2.1: WebSocket Server Setup with NestJS Gateway
+
 **Dependencies:** Story 1.4
 **TDD Approach:**
+
 - Write `GameGateway.test.ts`:
   - Mock WebSocket connections
   - Test handleConnection(), handleDisconnect()
@@ -279,8 +318,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep gateway < 300 lines initially
 
 #### Story 2.2: Game Code Generation
+
 **Dependencies:** Story 2.1
 **TDD Approach:**
+
 - Write `GameCodeGenerator.test.ts`:
   - Test code format (6 alphanumeric)
   - Test uniqueness
@@ -289,10 +330,12 @@ packages/server/src/application/services/GameStateService.ts
 - Keep generator < 100 lines
 
 #### Story 2.3: Game Creation with Initial State
+
 **Dependencies:** Story 2.2, Story 4.2 (RedisGameRepository)
 **TDD Approach:**
+
 - Write `CreateGameUseCase.test.ts`:
-  - Mock IGameRepository
+  - Mock GameRepositoryInterface
   - Test game creation with empty board
   - Test player X assignment
   - Test game code generation
@@ -300,10 +343,12 @@ packages/server/src/application/services/GameStateService.ts
 - Keep use case < 150 lines
 
 #### Story 2.4: Game Joining with Validation
+
 **Dependencies:** Story 2.3
 **TDD Approach:**
+
 - Write `JoinGameUseCase.test.ts`:
-  - Mock IGameRepository
+  - Mock GameRepositoryInterface
   - Test joining waiting game (assigns O)
   - Test joining full game (rejects)
   - Test joining non-existent game (rejects)
@@ -311,9 +356,11 @@ packages/server/src/application/services/GameStateService.ts
 - Keep use case < 150 lines
 
 #### Story 2.6: Message Validation and Error Handling
+
 **Dependencies:** Story 2.5
 **Can be parallel with:** Story 2.3, 2.4
 **TDD Approach:**
+
 - Write `MessageValidator.test.ts`:
   - Test valid messages
   - Test invalid JSON
@@ -323,25 +370,30 @@ packages/server/src/application/services/GameStateService.ts
 - Keep validator < 150 lines
 
 #### Story 2.7: Connection Management and Cleanup
+
 **Dependencies:** Story 2.1
 **TDD Approach:**
-- Write `ConnectionManager.test.ts`:
+
+- Write `ConnectionManagerService.test.ts`:
   - Test connection tracking
   - Test disconnection cleanup
   - Test game-player mapping
-- Implement `ConnectionManager` service
+- Implement `ConnectionManagerService` service
 - Keep manager < 150 lines
 
 ---
 
 ### Sprint 6: Core Gameplay Integration (Epic 3 - Server Side)
+
 **Goal:** Integrate move processing with WebSocket gateway
 
 **Stories:**
 
 #### Story 3.3 Integration: Connect Move Processing to Gateway
+
 **Dependencies:** Stories 2.1, 3.3, 3.4, 3.5
 **TDD Approach:**
+
 - Write `GameGateway.test.ts` (extend existing):
   - Test move message handling
   - Test update message broadcasting
@@ -350,8 +402,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep gateway methods < 30 lines each
 
 #### Story 2.5 Integration: Message Protocol in Gateway
+
 **Dependencies:** Story 2.5, Story 2.6
 **TDD Approach:**
+
 - Write integration tests:
   - Test join message → joined response
   - Test move message → update response
@@ -361,13 +415,16 @@ packages/server/src/application/services/GameStateService.ts
 ---
 
 ### Sprint 7: CLI Client (Epic 3 - Client Side)
+
 **Goal:** Build CLI client interface - can develop in parallel with server work
 
 **Stories (Can be parallel after Story 3.6):**
 
 #### Story 3.6: CLI Client - WebSocket Connection
+
 **Dependencies:** Story 1.5
 **TDD Approach:**
+
 - Write `WebSocketClient.test.ts`:
   - Mock ws library
   - Test connect(), disconnect(), send(), onMessage()
@@ -376,8 +433,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep client < 150 lines
 
 #### Story 3.7: CLI Client - Initial Board Display
+
 **Dependencies:** Story 3.6, Story 1.3 (shared types)
 **TDD Approach:**
+
 - Write `BoardRenderer.test.ts`:
   - Test empty board rendering
   - Test board with moves rendering
@@ -386,8 +445,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep renderer < 150 lines
 
 #### Story 3.8: CLI Client - User Input Handling with Validation
+
 **Dependencies:** Story 3.7
 **TDD Approach:**
+
 - Write `InputHandler.test.ts`:
   - Test valid input parsing ("1 1", "1,1", "1, 1")
   - Test invalid input (out of bounds, non-numeric)
@@ -396,8 +457,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep handler < 150 lines
 
 #### Story 3.9: CLI Client - Turn-Based Input Control
+
 **Dependencies:** Story 3.8
 **TDD Approach:**
+
 - Write `GameClientService.test.ts`:
   - Test input blocking when not turn
   - Test input acceptance when turn
@@ -406,8 +469,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep service < 150 lines
 
 #### Story 3.10: CLI Client - Real-Time Board Updates
+
 **Dependencies:** Story 3.9
 **TDD Approach:**
+
 - Write integration tests:
   - Test update message → board refresh
   - Test own move → board update
@@ -416,8 +481,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep handlers < 30 lines each
 
 #### Story 3.11: CLI Client - Win/Draw Notifications
+
 **Dependencies:** Story 3.10
 **TDD Approach:**
+
 - Write `GameClientService.test.ts` (extend):
   - Test win message handling
   - Test draw message handling
@@ -428,13 +495,16 @@ packages/server/src/application/services/GameStateService.ts
 ---
 
 ### Sprint 8: Multi-Server Synchronization (Epic 4)
+
 **Goal:** Enable real-time sync across servers
 
 **Stories (Sequential):**
 
 #### Story 4.3: Redis Pub/Sub for Server Synchronization
+
 **Dependencies:** Story 4.1, Story 2.3
 **TDD Approach:**
+
 - Write `RedisService.test.ts` (extend):
   - Mock ioredis pub/sub
   - Test publish() to channel
@@ -443,8 +513,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep logic < 100 lines
 
 #### Story 4.4: Server Subscription to Sync Channels
+
 **Dependencies:** Story 4.3
 **TDD Approach:**
+
 - Write `SyncService.test.ts`:
   - Mock RedisService subscribe
   - Test channel subscription
@@ -453,8 +525,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep use case < 150 lines
 
 #### Story 4.5: Cross-Server State Consistency
+
 **Dependencies:** Story 4.4, Story 3.3
 **TDD Approach:**
+
 - Write integration tests:
   - Test move on Server A → Server B receives update
   - Test state consistency after sync
@@ -463,8 +537,10 @@ packages/server/src/application/services/GameStateService.ts
 - Keep processing < 150 lines
 
 #### Story 4.6: Synchronization Error Handling
+
 **Dependencies:** Story 4.5
 **TDD Approach:**
+
 - Write `SyncService.test.ts` (extend):
   - Test Redis connection failure handling
   - Test pub/sub failure handling
@@ -477,24 +553,32 @@ packages/server/src/application/services/GameStateService.ts
 ## Parallel Development Opportunities
 
 ### Phase 1: Foundation Complete
+
 **After Sprint 0:**
+
 - ✅ Domain layer (Story 3.1) can start
 - ✅ Shared types (Story 2.5) can start in parallel
 
 ### Phase 2: Domain Complete
+
 **After Sprint 1:**
+
 - ✅ Application layer (Story 3.2) can start
 - ✅ Infrastructure layer (Stories 4.1, 4.2) can start in parallel
 - ✅ Both depend only on Domain (no circular dependencies)
 
 ### Phase 3: Application + Infrastructure Complete
+
 **After Sprints 2-3:**
+
 - ✅ Game Session Management (Epic 2) can start
 - ✅ CLI Client (Epic 3 client stories) can start in parallel
 - ✅ Both use shared types and can develop independently
 
 ### Phase 4: Integration
+
 **After Sprints 4-7:**
+
 - ✅ Multi-Server Sync (Epic 4) integrates everything
 - ✅ End-to-end testing can begin
 
@@ -502,17 +586,17 @@ packages/server/src/application/services/GameStateService.ts
 
 ## Sprint Summary
 
-| Sprint | Focus | Stories | Parallel Opportunities |
-|--------|-------|---------|----------------------|
-| Sprint 0 | Foundation | 7 stories (Epic 1) | None (sequential) |
-| Sprint 1 | Domain Layer | Story 3.1 | Story 2.5 (shared types) |
-| Sprint 2 | Application Foundation | Story 3.2 | Story 4.1 (Redis setup) |
-| Sprint 3 | Infrastructure | Stories 4.1, 4.2 | Story 3.2 (if not done) |
-| Sprint 4 | Application Services | Stories 3.3, 3.4, 3.5 | None (sequential) |
-| Sprint 5 | Game Session Mgmt | Stories 2.1-2.7 | Story 2.6 parallel with 2.3-2.4 |
-| Sprint 6 | Server Integration | Epic 3 server integration | None (sequential) |
-| Sprint 7 | CLI Client | Stories 3.6-3.11 | Can parallel with Sprint 5-6 |
-| Sprint 8 | Multi-Server Sync | Stories 4.3-4.6 | None (sequential) |
+| Sprint   | Focus                  | Stories                   | Parallel Opportunities          |
+| -------- | ---------------------- | ------------------------- | ------------------------------- |
+| Sprint 0 | Foundation             | 7 stories (Epic 1)        | None (sequential)               |
+| Sprint 1 | Domain Layer           | Story 3.1                 | Story 2.5 (shared types)        |
+| Sprint 2 | Application Foundation | Story 3.2                 | Story 4.1 (Redis setup)         |
+| Sprint 3 | Infrastructure         | Stories 4.1, 4.2          | Story 3.2 (if not done)         |
+| Sprint 4 | Application Services   | Stories 3.3, 3.4, 3.5     | None (sequential)               |
+| Sprint 5 | Game Session Mgmt      | Stories 2.1-2.7           | Story 2.6 parallel with 2.3-2.4 |
+| Sprint 6 | Server Integration     | Epic 3 server integration | None (sequential)               |
+| Sprint 7 | CLI Client             | Stories 3.6-3.11          | Can parallel with Sprint 5-6    |
+| Sprint 8 | Multi-Server Sync      | Stories 4.3-4.6           | None (sequential)               |
 
 **Total:** 8 sprints, 24 stories
 
@@ -521,6 +605,7 @@ packages/server/src/application/services/GameStateService.ts
 ## Code Quality Checklist (Per Story)
 
 **Before marking story complete:**
+
 - [ ] All tests written FIRST (TDD)
 - [ ] All tests passing (100%)
 - [ ] Code follows SOLID principles
@@ -538,21 +623,25 @@ packages/server/src/application/services/GameStateService.ts
 ## Testing Strategy by Layer
 
 **Domain Layer:**
+
 - Pure unit tests (no mocks)
 - 100% coverage
 - Test all edge cases
 
 **Application Layer:**
+
 - Unit tests with mocked interfaces
 - 90%+ coverage
 - Test business logic thoroughly
 
 **Infrastructure Layer:**
+
 - Unit tests with mocked external systems
 - Integration tests with real Redis (Docker)
 - 80%+ coverage
 
 **Presentation Layer:**
+
 - Unit tests with mocked services
 - Integration tests with test WebSocket clients
 - E2E tests for full flows
@@ -560,4 +649,3 @@ packages/server/src/application/services/GameStateService.ts
 ---
 
 **Planning Complete!** Ready to start Sprint 0.
-

@@ -44,7 +44,7 @@ So that I can share it with an opponent to start playing.
 
 - [x] Task 2: Implement CreateGameUseCase (AC: #1)
   - [x] Create `packages/server/src/application/use-cases/CreateGameUseCase.ts`
-  - [x] Inject `IGameRepository` and `GameService` (for code generation)
+  - [x] Inject `GameRepositoryInterface` and `GameService` (for code generation)
   - [x] Implement `execute(connectionId: string): Promise<GameState>`
   - [x] Generate unique game code using GameService
   - [x] Create Game entity with initial state (empty board, status 'waiting', currentPlayer 'X')
@@ -57,7 +57,7 @@ So that I can share it with an opponent to start playing.
 
 - [x] Task 3: Implement Redis game repository (AC: #1)
   - [x] Create `packages/server/src/infrastructure/redis/redis-game.repository.ts`
-  - [x] Implement `IGameRepository` interface
+  - [x] Implement `GameRepositoryInterface` interface
   - [x] Implement `create(game: GameState, ttl: number): Promise<GameState>`
   - [x] Store game state in Redis hash at key `game:{gameCode}`
   - [x] Set TTL on Redis key (3600 seconds)
@@ -75,7 +75,7 @@ So that I can share it with an opponent to start playing.
   - [x] Test: Verify joined message format matches specification
 
 - [x] Task 5: Implement message types in shared package (AC: #1)
-  - [x] Open `packages/shared/src/types/messages.ts`
+  - [x] Open `packages/shared/src/types/server-messages.ts`
   - [x] Define `JoinGameMessage` type: `{ type: 'join', gameCode: string }`
   - [x] Define `JoinedMessage` type with all required fields
   - [x] Define `BoardDTO` type: `BoardCell[][]` (from shared types)
@@ -89,7 +89,7 @@ So that I can share it with an opponent to start playing.
 **From Story 2.2 (Status: drafted)**
 
 - **Game Code Generation**: GameCode value object or utility exists for generating unique codes [Source: docs/sprint-artifacts/2-2-game-code-generation.md]
-- **Uniqueness Check**: Repository interface `IGameRepository` with `exists()` method for uniqueness validation [Source: docs/sprint-artifacts/2-2-game-code-generation.md]
+- **Uniqueness Check**: Repository interface `GameRepositoryInterface` with `exists()` method for uniqueness validation [Source: docs/sprint-artifacts/2-2-game-code-generation.md]
 - **GameService**: GameService class exists with `createGame()` method structure [Source: docs/sprint-artifacts/2-2-game-code-generation.md]
 - **Use Existing**: Integrate game code generation with game creation flow
 
@@ -108,7 +108,7 @@ So that I can share it with an opponent to start playing.
 - Use case: `packages/server/src/application/use-cases/CreateGameUseCase.ts`
 - Repository: `packages/server/src/infrastructure/redis/redis-game.repository.ts`
 - Gateway: `packages/server/src/presentation/game/game.gateway.ts`
-- Shared types: `packages/shared/src/types/messages.ts`
+- Shared types: `packages/shared/src/types/server-messages.ts`
 - Redis key pattern: `game:{gameCode}` for game state storage
 
 ### Testing Standards
@@ -142,21 +142,22 @@ So that I can share it with an opponent to start playing.
 ### Completion Notes List
 
 **Implementation Summary:**
+
 - Created Game entity with proper domain model (empty 3x3 board initialization)
 - Implemented CreateGameUseCase that generates unique game codes, creates game state, stores in Redis with TTL
 - Created RedisGameRepository using ioredis directly (RedisService will be added in Epic 4)
 - Updated GameGateway to handle `{ type: 'join', gameCode: 'NEW' }` messages and send `joined` responses
 - All message types already existed in shared package (from Story 1.3)
-- Added `exists()` method to IGameRepository interface (required by GameService)
+- Added `exists()` method to GameRepositoryInterface interface (required by GameService)
 - All tests passing (61 tests total, 100% pass rate)
 - Redis repository uses hash storage at `game:{gameCode}` with TTL of 3600 seconds
-- ConnectionManager integration for player assignment working correctly
+- ConnectionManagerService integration for player assignment working correctly
 
 ### File List
 
 - `packages/server/src/domain/entities/Game.ts` - Game entity with initial state
 - `packages/server/src/domain/entities/Game.spec.ts` - Game entity tests
-- `packages/server/src/domain/interfaces/IGameRepository.ts` - Added `exists()` method
+- `packages/server/src/domain/interfaces/GameRepositoryInterface.ts` - Added `exists()` method
 - `packages/server/src/application/use-cases/CreateGameUseCase.ts` - Game creation use case
 - `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` - Use case tests
 - `packages/server/src/infrastructure/redis/redis-game.repository.ts` - Redis repository implementation
@@ -170,4 +171,3 @@ So that I can share it with an opponent to start playing.
 
 - 2025-11-20: Story created from Epic 2 breakdown
 - 2025-01-27: Story implementation complete - All tasks implemented and tested. Game creation flow working with Redis storage, TTL support, and proper WebSocket message handling.
-

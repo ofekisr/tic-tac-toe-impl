@@ -35,13 +35,13 @@ So that turn order is enforced correctly.
 
 - [ ] Task 1: Create GameStateService (AC: #1, #3)
   - [ ] Create `packages/server/src/application/services/GameStateService.ts`
-  - [ ] Inject `IGameRepository` and `MoveValidationService`
+  - [ ] Inject `GameRepositoryInterface` and `MoveValidationService`
   - [ ] Implement `makeMove(gameCode: string, move: Move, playerSymbol: PlayerSymbol): Promise<GameDTO>`
   - [ ] Implement `updateBoard(game: Game, move: Move): Game` private method
   - [ ] Implement `alternateTurn(game: Game): Game` private method
   - [ ] Keep service < 150 lines, methods < 15 lines
   - [ ] Test: Write `GameStateService.test.ts` FIRST with AAA pattern
-  - [ ] Test: Mock IGameRepository
+  - [ ] Test: Mock GameRepositoryInterface
   - [ ] Test: Verify makeMove() with valid moves
   - [ ] Test: Verify turn alternation (X → O → X)
   - [ ] Test: Verify board updates correctly
@@ -73,7 +73,7 @@ So that turn order is enforced correctly.
 
 - [ ] Task 5: Save game state to Redis (AC: #1)
   - [ ] Open `packages/server/src/application/services/GameStateService.ts`
-  - [ ] After board update and turn alternation, call `IGameRepository.update()`
+  - [ ] After board update and turn alternation, call `GameRepositoryInterface.update()`
   - [ ] Save updated game state to Redis
   - [ ] Test: Mock repository and verify update() is called
   - [ ] Test: Verify game state is saved with correct board and currentPlayer
@@ -101,7 +101,7 @@ So that turn order is enforced correctly.
 
 **From Story 4.2 (Status: drafted)**
 
-- **IGameRepository**: Repository interface exists with update() method [Source: docs/sprint-artifacts/4-2-game-state-storage-in-redis.md]
+- **GameRepositoryInterface**: Repository interface exists with update() method [Source: docs/sprint-artifacts/4-2-game-state-storage-in-redis.md]
 - **Redis Storage**: Game state stored in Redis hash [Source: docs/sprint-artifacts/4-2-game-state-storage-in-redis.md]
 
 ### Architecture Patterns and Constraints
@@ -117,7 +117,7 @@ So that turn order is enforced correctly.
 - Gateway: `packages/server/src/presentation/game/game.gateway.ts`
 - Repository: `packages/server/src/infrastructure/redis/redis-game.repository.ts`
 - Tests: `packages/server/src/application/services/GameStateService.test.ts`
-- Depends on: MoveValidationService, IGameRepository, Board, Move
+- Depends on: MoveValidationService, GameRepositoryInterface, Board, Move
 
 ### Testing Standards
 
@@ -151,4 +151,3 @@ So that turn order is enforced correctly.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

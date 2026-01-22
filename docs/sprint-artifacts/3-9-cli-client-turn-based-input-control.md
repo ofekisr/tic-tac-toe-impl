@@ -119,4 +119,3 @@ So that I don't accidentally try to move out of turn.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

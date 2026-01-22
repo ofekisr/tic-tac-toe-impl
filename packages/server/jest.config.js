@@ -17,4 +17,3 @@ module.exports = {
   },
   testTimeout: 30000, // Longer timeout for integration tests
 };
-

@@ -36,6 +36,7 @@ This is a WebSocket-based real-time application with CLI client interface. The p
 ## Success Criteria
 
 **Technical Success:**
+
 - Two independent WebSocket servers successfully synchronize game state in real-time
 - Moves made on one server immediately reflect on clients connected to the other server
 - Game state remains consistent across both servers throughout gameplay
@@ -43,12 +44,14 @@ This is a WebSocket-based real-time application with CLI client interface. The p
 - Win and draw conditions are correctly detected and communicated
 
 **User Experience Success:**
+
 - CLI clients provide clear, intuitive interface for game creation and joining
 - Real-time updates feel instant (< 100ms perceived latency)
 - Game flow is smooth: create → join → play → see results
 - Error messages are clear when moves are invalid
 
 **Code Quality Success:**
+
 - Architecture demonstrates clear separation between client-server and server-server protocols
 - Code is readable, well-organized, and documented
 - README provides clear instructions for running servers and clients
@@ -61,6 +64,7 @@ This is a WebSocket-based real-time application with CLI client interface. The p
 ### MVP - Minimum Viable Product
 
 **Backend Servers:**
+
 - Two independent Node.js WebSocket servers (Server A: port 3001, Server B: port 3002)
 - Server-to-server synchronization mechanism (Redis pub/sub, direct WebSocket federation, or custom protocol)
 - Game state management: board state, current turn, game status
@@ -70,6 +74,7 @@ This is a WebSocket-based real-time application with CLI client interface. The p
 - Player management: track which player (X or O) is connected to which server
 
 **CLI Client:**
+
 - Connect to either backend server via WebSocket
 - Create game: request new game, receive join code
 - Join game: connect to existing game using code
@@ -79,6 +84,7 @@ This is a WebSocket-based real-time application with CLI client interface. The p
 - Display game results: win/draw notifications
 
 **Communication Protocol:**
+
 - Client ↔ Server: WebSocket messages (join, move, update, win, error)
 - Server ↔ Server: custom sync protocol for state synchronization
 - Message format: JSON-based structured messages
@@ -130,24 +136,28 @@ This section shapes all functional and non-functional requirements below.
 ## Web App & API Backend Specific Requirements
 
 **Real-Time Communication:**
+
 - WebSocket protocol for bidirectional client-server communication
 - Persistent connections maintained throughout game session
 - Low-latency message delivery (< 100ms for state updates)
 - Connection state management: handle client disconnections gracefully
 
 **WebSocket Message Protocol:**
+
 - JSON-based message format for all communications
 - Structured message types: join, move, update, win, draw, error
 - Consistent message schema across both servers
 - Message validation: ensure required fields present and properly formatted
 
 **Server Architecture:**
+
 - Stateless server design where possible (game state may be stored in memory or shared storage)
 - Independent server instances: each server can operate standalone
 - Inter-server communication: reliable sync mechanism (architecture decision pending)
 - Port configuration: Server A (3001), Server B (3002)
 
 **CLI Client Requirements:**
+
 - Terminal-based interface: ASCII art for game board display
 - Input parsing: accept row/column coordinates (e.g., "1,2" or "1 2")
 - Real-time display updates: refresh board when opponent moves
@@ -312,4 +322,3 @@ Functional requirements define WHAT capabilities the product must have. These ar
 _This PRD captures the essence of fusion-tic-tac-toe - a real-time multiplayer Tic-Tac-Toe game demonstrating distributed system architecture through multi-server synchronization._
 
 _Created through collaborative discovery between ofeki and AI facilitator._
-

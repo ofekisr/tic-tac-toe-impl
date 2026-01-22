@@ -6,7 +6,7 @@
 
 _**User (2025-11-20 13:18Z)**_
 
-@dev.mdc 
+@dev.mdc
 
 code-review 2.1
 
@@ -14,13 +14,9 @@ code-review 2.1
 
 _**Agent (model default, mode Agent)**_
 
-
-
 ---
 
-
 Activating the dev agent and performing a code review for story 2.1. Reading the dev agent file.
-
 
 ---
 
@@ -64,13 +60,9 @@ Activating the dev agent and performing a code review for story 2.1. Reading the
 
 ---
 
-
-
 ---
 
-
 Loading config and executing the code-review workflow for story 2.1.
-
 
 ---
 
@@ -104,8 +96,8 @@ Loading config and executing the code-review workflow for story 2.1.
 
 Directory: **/Users/ofeki/repos/fusion-tic-tac-toe** (1 file)
 
-| File |
-|------|
+| File                                                   |
+| ------------------------------------------------------ |
 | `packages/server/src/presentation/game/game.module.ts` |
 
 </details>
@@ -121,13 +113,9 @@ Directory: **/Users/ofeki/repos/fusion-tic-tac-toe** (1 file)
 
 ---
 
-
-
 ---
 
-
 Loading workflow instructions and executing the code review.
-
 
 ---
 
@@ -163,13 +151,9 @@ Loading workflow instructions and executing the code review.
 
 ---
 
-
-
 ---
 
-
 Executing the code-review workflow for story 2.1. Checking sprint status and loading required context.
-
 
 ---
 
@@ -204,13 +188,9 @@ Directory: **/Users/ofeki/repos/fusion-tic-tac-toe** (0 file)
 
 ---
 
-
-
 ---
 
-
 Story 2.1 status is "drafted", not "review". Proceeding with the review as requested. Loading additional context:
-
 
 ---
 
@@ -239,7 +219,6 @@ Directory: **/Users/ofeki/repos/fusion-tic-tac-toe** (0 file)
 
 Output mode: content
 
-
 _No matches found_
 
 </details>
@@ -255,13 +234,9 @@ _No matches found_
 
 ---
 
-
-
 ---
 
-
 Performing systematic validation. Checking implementation details:
-
 
 ---
 
@@ -271,14 +246,12 @@ Performing systematic validation. Checking implementation details:
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `packages/server/src/presentation/game/game.gateway.ts` | `OnGatewayConnection,` | L4 |
-| `packages/server/src/presentation/game/game.gateway.ts` | `OnGatewayDisconnect,` | L5 |
-| `packages/server/src/presentation/game/game.gateway.ts` | `@WebSocketGateway(\{` | L9 |
-| `packages/server/src/presentation/game/game.gateway.ts` | `export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect \{` | L13 |
-
+| File                                                    | Content                                                                           | Line |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------- | ---- |
+| `packages/server/src/presentation/game/game.gateway.ts` | `OnGatewayConnection,`                                                            | L4   |
+| `packages/server/src/presentation/game/game.gateway.ts` | `OnGatewayDisconnect,`                                                            | L5   |
+| `packages/server/src/presentation/game/game.gateway.ts` | `@WebSocketGateway(\{`                                                            | L9   |
+| `packages/server/src/presentation/game/game.gateway.ts` | `export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect \{` | L13  |
 
 </details>
 </tool-use>
@@ -290,7 +263,6 @@ Output mode: content
 <summary>Tool use: **grep** • Grep for "WebSocketsModule|WebSocketModule" in "packages/server/src" • 0 matches</summary>
 
 Output mode: content
-
 
 _No matches found_
 
@@ -324,13 +296,9 @@ _No matches found_
 
 ---
 
-
-
 ---
 
-
 Compiling the review report. Checking for any test files:
-
 
 ---
 
@@ -364,13 +332,9 @@ Directory: **/Users/ofeki/repos/fusion-tic-tac-toe/packages/server/src/presentat
 
 ---
 
-
-
 ---
 
-
 Compiling the review report and appending it to the story:
-
 
 ---
 
@@ -382,13 +346,9 @@ Compiling the review report and appending it to the story:
 
 ---
 
-
-
 ---
 
-
 Appending the review to the story file:
-
 
 ---
 
@@ -401,68 +361,68 @@ Lines added: 235, lines removed: undefined
 
 ```diff
 @@ -169,4 +169,239 @@
-  
+
   - 2025-11-20: Story created from Epic 2 breakdown
-+ 
++
 + ---
-+ 
++
 + ## Senior Developer Review (AI)
-+ 
-+ **Reviewer:** ofeki  
-+ **Date:** 2025-01-27  
++
++ **Reviewer:** ofeki
++ **Date:** 2025-01-27
 + **Outcome:** BLOCKED
-+ 
++
 + ### Summary
-+ 
++
 + Story 2.1 implements the basic WebSocket Gateway structure with connection/disconnection handlers, but has a **CRITICAL** blocking issue: &#96;WebSocketsModule&#96; is not imported in &#96;GameModule&#96;, which will prevent the Gateway from functioning. Additionally, no tests were found, and Docker runtime testing (Task 4) and integration tests (Task 5) are incomplete. The story status is &quot;drafted&quot; but implementation work has been started.
-+ 
++
 + ### Key Findings
-+ 
++
 + #### HIGH Severity Issues
-+ 
++
 + 1. **CRITICAL: WebSocketsModule Missing in GameModule** [file: &#96;packages/server/src/presentation/game/game.module.ts:1-7&#96;]
 +    - **Issue**: &#96;GameModule&#96; does not import &#96;WebSocketsModule&#96; from &#96;@nestjs/websockets&#96;
 +    - **Impact**: Gateway will not function - NestJS requires &#96;WebSocketsModule&#96; to be imported for WebSocket Gateways to work
 +    - **Evidence**: AC #2 requires &quot;Imports &#96;WebSocketsModule&#96; from &#96;@nestjs/websockets&#96;&quot; but module only imports &#96;Module&#96; from &#96;@nestjs/common&#96;
 +    - **Required Fix**: Add &#96;imports: [WebSocketsModule]&#96; to &#96;GameModule&#96; decorator
-+ 
++
 + 2. **Missing Integration Tests** [file: Task 5 in story]
 +    - **Issue**: No test files found (&#96;game.gateway.spec.ts&#96; or &#96;game.gateway.test.ts&#96;)
 +    - **Impact**: Cannot verify Gateway accepts connections, handles disconnections, or works on configured port
 +    - **Evidence**: Task 5 requires integration tests with client-server stubbing, but no test files exist
 +    - **Required Fix**: Create &#96;packages/server/src/presentation/game/game.gateway.spec.ts&#96; with integration tests
-+ 
++
 + 3. **Docker Runtime Testing Not Verified** [file: Task 4 in story]
 +    - **Issue**: Task 4 requires Docker runtime testing, but no evidence of completion
 +    - **Impact**: Cannot verify server works in Docker environment or that environment variables are correctly passed
 +    - **Evidence**: All Task 4 subtasks are unchecked in story
 +    - **Required Fix**: Complete Docker runtime testing and document results
-+ 
++
 + #### MEDIUM Severity Issues
-+ 
++
 + 4. **Missing Message Handling Structure** [file: &#96;packages/server/src/presentation/game/game.gateway.ts:1-36&#96;]
 +    - **Issue**: AC #1 requires &quot;Basic WebSocket message handling structure&quot; but no message handlers exist
 +    - **Impact**: Gateway can accept connections but cannot process messages
 +    - **Note**: This may be acceptable for Story 2.1 if message handling is deferred to later stories, but AC explicitly requires it
 +    - **Evidence**: Gateway has no &#96;@SubscribeMessage()&#96; handlers
 +    - **Recommendation**: Add placeholder message handler or clarify if deferred
-+ 
++
 + 5. **Story Status Mismatch** [file: &#96;docs/sprint-status.yaml:35&#96;]
 +    - **Issue**: Story status is &quot;drafted&quot; but implementation work has been started
 +    - **Impact**: Status tracking inconsistency
 +    - **Evidence**: Story shows status &quot;drafted&quot; but files exist with implementation
 +    - **Recommendation**: Update status to &quot;in-progress&quot; when work begins, or &quot;review&quot; when ready
-+ 
++
 + #### LOW Severity Issues
-+ 
++
 + 6. **Connection ID Generation Uses Random** [file: &#96;packages/server/src/presentation/game/game.gateway.ts:31-35&#96;]
 +    - **Issue**: &#96;getConnectionId()&#96; uses &#96;Math.random()&#96; which is not cryptographically secure
 +    - **Impact**: Low - acceptable for MVP, but comment indicates future improvement needed
 +    - **Evidence**: Line 34 uses &#96;Math.random().toString(36).substring(2, 9)&#96;
 +    - **Recommendation**: Document as acceptable for MVP, plan improvement for production
-+ 
++
 + ### Acceptance Criteria Coverage
-+ 
++
 + | AC # | Description | Status | Evidence |
 + |------|-------------|--------|----------|
 + | AC #1 | Gateway exists with &#96;@WebSocketGateway()&#96; decorator configured for port 3001 (or from environment) | **PARTIAL** | ✅ Decorator exists [game.gateway.ts:9-12], ✅ Port from env [game.gateway.ts:10], ❌ Message handling structure missing |
@@ -474,11 +434,11 @@ Lines added: 235, lines removed: undefined
 + | AC #2 | Provides &#96;GameGateway&#96; as a provider | **IMPLEMENTED** | ✅ Provider listed [game.module.ts:5] |
 + | AC #2 | Can be imported by &#96;AppModule&#96; | **IMPLEMENTED** | ✅ Imported in AppModule [app.module.ts:2,5] |
 + | AC #3 | Server starts successfully and accepts WebSocket connections on configured port | **UNVERIFIED** | ✅ WebSocket adapter configured [main.ts:7], ✅ Port from env [main.ts:8], ❌ No tests to verify functionality |
-+ 
++
 + **Summary:** 5 of 9 AC requirements fully implemented, 1 partial, 3 missing/unverified
-+ 
++
 + ### Task Completion Validation
-+ 
++
 + | Task | Marked As | Verified As | Evidence |
 + |------|-----------|-------------|----------|
 + | Task 1: Create WebSocket Gateway class | [ ] Incomplete | **PARTIALLY DONE** | ✅ File exists, ✅ Imports correct, ✅ Interfaces implemented, ✅ Decorator configured, ✅ Handlers implemented, ❌ No tests |
@@ -512,17 +472,17 @@ Lines added: 235, lines removed: undefined
 + | Task 3.7: Test connection/disconnection logging | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
 + | Task 4: Fix Docker Runtime Issues | [ ] Incomplete | **NOT DONE** | ❌ All subtasks unchecked, no evidence of testing |
 + | Task 5: Integration Tests | [ ] Incomplete | **NOT DONE** | ❌ No test files found, all subtasks unchecked |
-+ 
++
 + **Summary:** 18 tasks partially/fully done but not marked complete, 2 tasks completely missing, 0 tasks verified with tests
-+ 
++
 + ### Test Coverage and Gaps
-+ 
++
 + **Test Files Found:** 0
 + - ❌ No &#96;game.gateway.spec.ts&#96; or &#96;game.gateway.test.ts&#96; found
 + - ❌ No integration tests for WebSocket connections
 + - ❌ No Docker runtime tests
 + - ❌ No tests verifying port configuration
-+ 
++
 + **Test Coverage Required (from AC and Tasks):**
 + - AC #3: Server starts and accepts connections - **NO TESTS**
 + - Task 1.9-1.10: Gateway compilation and instantiation - **NO TESTS**
@@ -530,77 +490,77 @@ Lines added: 235, lines removed: undefined
 + - Task 3.5-3.7: Server startup and WebSocket functionality - **NO TESTS**
 + - Task 4: Docker runtime testing - **NOT DONE**
 + - Task 5: Integration tests with client-server stubbing - **NOT DONE**
-+ 
++
 + **Gap Analysis:**
 + - **Critical Gap**: No tests to verify Gateway functionality
 + - **Critical Gap**: No Docker runtime verification
 + - **Critical Gap**: No integration tests for WebSocket connections
-+ 
++
 + ### Architectural Alignment
-+ 
++
 + **Tech Spec Compliance:**
 + - ✅ Gateway uses NestJS Gateway pattern [tech-spec-epic-2.md:149-157]
 + - ✅ Gateway implements &#96;OnGatewayConnection&#96; and &#96;OnGatewayDisconnect&#96; [tech-spec-epic-2.md:151]
 + - ✅ Port configuration from environment variable [tech-spec-epic-2.md:150,304]
 + - ✅ WebSocket adapter configured in main.ts [tech-spec-epic-2.md:150]
 + - ❌ **VIOLATION**: &#96;WebSocketsModule&#96; not imported - required for Gateway to function [NestJS documentation]
-+ 
++
 + **Architecture Document Compliance:**
 + - ✅ Gateway in presentation layer [architecture.md:91-95]
 + - ✅ Module structure follows NestJS patterns [architecture.md:221-228]
 + - ✅ Port configuration enables multiple server instances [architecture.md:119,248-250]
-+ 
++
 + **Dependency Rules:**
 + - ✅ Presentation layer depends on Application (via future use cases)
 + - ✅ No forbidden dependencies detected
 + - ⚠️ **WARNING**: Missing &#96;WebSocketsModule&#96; import violates NestJS module requirements
-+ 
++
 + ### Security Notes
-+ 
++
 + - ✅ No hardcoded secrets found
 + - ✅ Port configuration from environment variables
 + - ⚠️ Connection ID generation uses &#96;Math.random()&#96; (not cryptographically secure) - acceptable for MVP per comment in code
 + - ✅ No authentication required (per MVP scope)
 + - ⚠️ No input validation yet (deferred to Story 2.6)
-+ 
++
 + ### Best-Practices and References
-+ 
++
 + **NestJS WebSocket Gateway Best Practices:**
 + - Reference: [NestJS WebSocket Gateway Documentation](https://docs.nestjs.com/websockets/gateways)
 + - **CRITICAL**: &#96;WebSocketsModule&#96; must be imported in the module that provides the Gateway
 + - Gateway decorator port configuration should use environment variables (✅ implemented)
 + - Connection/disconnection handlers should log events (✅ implemented)
-+ 
++
 + **TypeScript Best Practices:**
 + - ✅ Strict mode enabled [tsconfig.json:3]
 + - ✅ Decorator support enabled [tsconfig.json:18-19]
 + - ✅ Type safety for WebSocket types
-+ 
++
 + **Testing Best Practices:**
 + - Reference: [NestJS Testing Documentation](https://docs.nestjs.com/fundamentals/testing)
 + - Integration tests should use &#96;Test.createTestingModule()&#96; with WebSocket test clients
 + - Docker runtime tests should verify environment variable passing
-+ 
++
 + ### Action Items
-+ 
++
 + **Code Changes Required:**
-+ 
++
 + - [ ] [High] Import &#96;WebSocketsModule&#96; in &#96;GameModule&#96; (AC #2) [file: &#96;packages/server/src/presentation/game/game.module.ts:4&#96;]
 +   &#96;&#96;&#96;typescript
 +   import { WebSocketsModule } from &#39;@nestjs/websockets&#39;;
-+   
++
 +   @Module({
 +     imports: [WebSocketsModule],
 +     providers: [GameGateway],
 +   })
 +   &#96;&#96;&#96;
-+ 
++
 + - [ ] [High] Create integration tests for Gateway (AC #3, Task 5) [file: &#96;packages/server/src/presentation/game/game.gateway.spec.ts&#96;]
 +   - Test: Gateway accepts WebSocket connections
 +   - Test: Gateway handles disconnections
 +   - Test: Gateway works on configured port (default and env variable)
 +   - Use &#96;Test.createTestingModule()&#96; and WebSocket test client
-+ 
++
 + - [ ] [High] Complete Docker runtime testing (Task 4) [file: &#96;docs/sprint-artifacts/2-1-websocket-server-setup-with-nestjs-gateway.md&#96;]
 +   - Run &#96;docker-compose up --build&#96;
 +   - Verify &#96;app1&#96; service starts on port 3001
@@ -608,7 +568,7 @@ Lines added: 235, lines removed: undefined
 +   - Verify WebSocket Gateway accepts connections in Docker
 +   - Verify environment variables are correctly passed
 +   - Document any issues found
-+ 
++
 + - [ ] [Medium] Add basic message handler structure (AC #1) [file: &#96;packages/server/src/presentation/game/game.gateway.ts&#96;]
 +   - Add placeholder &#96;@SubscribeMessage()&#96; handler or clarify if deferred to Story 2.5
 +   - Example:
@@ -618,28 +578,28 @@ Lines added: 235, lines removed: undefined
 +       // Placeholder for future message handling
 +     }
 +     &#96;&#96;&#96;
-+ 
++
 + - [ ] [Medium] Add unit tests for Gateway class (Task 1.9-1.10) [file: &#96;packages/server/src/presentation/game/game.gateway.spec.ts&#96;]
 +   - Test: Gateway class compiles without errors
 +   - Test: Gateway can be instantiated
 +   - Test: Connection/disconnection handlers are called
-+ 
++
 + - [ ] [Low] Update story status to reflect implementation progress [file: &#96;docs/sprint-status.yaml:35&#96;]
 +   - Change from &quot;drafted&quot; to &quot;in-progress&quot; or &quot;review&quot; when ready
-+ 
++
 + **Advisory Notes:**
-+ 
++
 + - Note: Connection ID generation using &#96;Math.random()&#96; is acceptable for MVP but should be improved for production (cryptographically secure random)
 + - Note: Message handling structure may be deferred to Story 2.5, but AC #1 explicitly requires it - clarify scope
 + - Note: Consider adding connection tracking service for future stories (connection ID generation hints at this need)
-+ 
++
 + ---
-+ 
++
 + **Review Outcome Justification:**
-+ 
++
 + **BLOCKED** - Critical blocking issue: &#96;WebSocketsModule&#96; not imported in &#96;GameModule&#96;. This will prevent the Gateway from functioning at all. Additionally, no tests exist to verify the implementation works, and Docker runtime testing is incomplete. The implementation shows good progress on the Gateway structure, but these critical gaps must be addressed before the story can be approved.
-  
-  
+
+
 ```
 
 </details>
@@ -648,13 +608,9 @@ Lines added: 235, lines removed: undefined
 
 ---
 
-
-
 ---
 
-
 Checking for linting errors and preparing the final summary:
-
 
 ---
 
@@ -670,21 +626,16 @@ Lint results
 
 Lint errors for `docs/sprint-artifacts/2-1-websocket-server-setup-with-nestjs-gateway.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
+| Message                        | Range         | Severity                        |
+| ------------------------------ | ------------- | ------------------------------- |
 | "importability": Unknown word. | 294:40-294:53 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 **Code review complete for Story 2.1**
 
@@ -726,4 +677,3 @@ Full review notes with evidence and file references have been appended to the st
 **Next steps:** Address the blocking issue (WebSocketsModule import) and add tests before resubmitting for review.
 
 ---
-

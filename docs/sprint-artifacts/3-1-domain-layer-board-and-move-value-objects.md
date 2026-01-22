@@ -62,17 +62,17 @@ So that game logic is pure and testable without external dependencies.
   - [ ] Test: Verify toPosition() returns correct values
   - [ ] Test: Verify equals() method works correctly
 
-- [ ] Task 3: Create BoardMapper utility (AC: #1)
+- [ ] Task 3: Create BoardUtils utility (AC: #1)
   - [ ] Open `packages/shared/src/types/game.ts`
-  - [ ] Create `BoardMapper` class for DTO conversion
+  - [ ] Create `BoardUtils` class for DTO conversion
   - [ ] Implement `toDTO(board: Board): BoardDTO` (BoardCell[][])
   - [ ] Implement `fromDTO(dto: BoardDTO): Board`
-  - [ ] Test: Write `BoardMapper.test.ts`
+  - [ ] Test: Write `BoardUtils.test.ts`
   - [ ] Test: Verify DTO conversion works correctly
 
 - [ ] Task 4: Export types and classes (AC: #1, #2)
   - [ ] Open `packages/shared/src/types/game.ts`
-  - [ ] Export `Board`, `Move`, `BoardCell`, `BoardDTO`, `BoardMapper`
+  - [ ] Export `Board`, `Move`, `BoardCell`, `BoardDTO`, `BoardUtils`
   - [ ] Update `packages/shared/src/types/index.ts` to export game types
   - [ ] Test: Verify types can be imported by other packages
 
@@ -84,7 +84,7 @@ So that game logic is pure and testable without external dependencies.
 - **Value Objects**: Board and Move are value objects encapsulating game rules [Source: docs/epics.md#Story-3.1]
 - **Shared Types**: Board and Move defined in shared package for use by both client and server [Source: docs/epics.md#Story-3.1]
 - **Pure Functions**: All methods are pure (no side effects) for easy testing [Source: docs/epics.md#Story-3.1]
-- **Code Size**: Board class < 150 lines, Move class < 100 lines, BoardMapper < 50 lines [Source: docs/sprint-planning.md#Sprint-1-Domain-Layer]
+- **Code Size**: Board class < 150 lines, Move class < 100 lines, BoardUtils < 50 lines [Source: docs/sprint-planning.md#Sprint-1-Domain-Layer]
 
 ### Project Structure Notes
 
@@ -126,4 +126,3 @@ So that game logic is pure and testable without external dependencies.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

@@ -120,4 +120,3 @@ So that I can store and retrieve game state across server instances.
 ### File List
 
 <!-- Will be filled during implementation -->
-

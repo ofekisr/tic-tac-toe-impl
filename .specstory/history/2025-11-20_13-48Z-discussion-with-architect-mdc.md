@@ -6,21 +6,15 @@
 
 _**User (2025-11-20 13:18Z)**_
 
-@architect.mdc 
-
-
+@architect.mdc
 
 ---
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Loading the architect agent file to read the persona and activation instructions.
-
 
 ---
 
@@ -32,13 +26,9 @@ Loading the architect agent file to read the persona and activation instructions
 
 ---
 
-
-
 ---
 
-
 Reading the architect agent file as specified:
-
 
 ---
 
@@ -50,13 +40,9 @@ Reading the architect agent file as specified:
 
 ---
 
-
-
 ---
 
-
 Loading the configuration file:
-
 
 ---
 
@@ -68,10 +54,7 @@ Loading the configuration file:
 
 ---
 
-
-
 ---
-
 
 Hello, **ofeki**. I'm **Winston**, your Architect.
 
@@ -80,31 +63,28 @@ I focus on scalable patterns and technology selection, balancing what's possible
 Here's what I can help with:
 
 **Menu:**
-1. **Show numbered menu** (*help)
-2. **Check workflow status and get recommendations** (*workflow-status)
-3. **Produce a Scale Adaptive Architecture** (*create-architecture)
-4. **Validate Architecture Document** (*validate-architecture)
-5. **Validate implementation readiness** - PRD, UX, Architecture, Epics aligned (*implementation-readiness)
-6. **Create system architecture or technical diagram** (Excalidraw) (*create-excalidraw-diagram)
-7. **Create data flow diagram** (Excalidraw) (*create-excalidraw-dataflow)
-8. **Bring the whole team in** to chat with other expert agents from the party (*party-mode)
-9. **Exit with confirmation** (*exit)
 
-How can I help you today? Choose a number or use a command (e.g., *create-architecture).
+1. **Show numbered menu** (\*help)
+2. **Check workflow status and get recommendations** (\*workflow-status)
+3. **Produce a Scale Adaptive Architecture** (\*create-architecture)
+4. **Validate Architecture Document** (\*validate-architecture)
+5. **Validate implementation readiness** - PRD, UX, Architecture, Epics aligned (\*implementation-readiness)
+6. **Create system architecture or technical diagram** (Excalidraw) (\*create-excalidraw-diagram)
+7. **Create data flow diagram** (Excalidraw) (\*create-excalidraw-dataflow)
+8. **Bring the whole team in** to chat with other expert agents from the party (\*party-mode)
+9. **Exit with confirmation** (\*exit)
+
+How can I help you today? Choose a number or use a command (e.g., \*create-architecture).
 
 ---
 
 _**User (2025-11-20 13:18Z)**_
 
-*create-architecture
+\*create-architecture
 
-
-
-please be simple as possible, make the server statless and use redis 
+please be simple as possible, make the server statless and use redis
 
 deploy with simple solution docker compose with 2 server instances with standard load-balancer
-
-
 
 regarding the server, use typescript, Layered with SOLID and DRY priniciples
 
@@ -112,25 +92,15 @@ should relying on Interfaces
 
 the developer will use TDD or delops after tests were created
 
-developer use Clean Code 
-
-
-
-
-
-
+developer use Clean Code
 
 ---
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Loading the workflow execution system, then running the architecture workflow with your requirements.
-
 
 ---
 
@@ -150,13 +120,9 @@ Loading the workflow execution system, then running the architecture workflow wi
 
 ---
 
-
-
 ---
 
-
 Loading workflow instructions and template:
-
 
 ---
 
@@ -184,13 +150,9 @@ Loading workflow instructions and template:
 
 ---
 
-
-
 ---
 
-
 Executing the architecture workflow. Starting with workflow readiness validation and input discovery:
-
 
 ---
 
@@ -224,15 +186,11 @@ Directory: **/Users/ofeki/repos/fusion-tic-tac-toe** (0 file)
 
 ---
 
-
-
 ---
-
 
 Workflow status confirmed. PRD found. Proceeding with architecture creation. Incorporating your requirements: stateless servers, Redis, Docker Compose with load balancer, TypeScript, layered architecture with SOLID/DRY, interfaces, TDD, and Clean Code.
 
 Reviewing project context:
-
 
 ---
 
@@ -252,10 +210,7 @@ Reviewing project context:
 
 ---
 
-
-
 ---
-
 
 Summarizing project context:
 
@@ -265,6 +220,7 @@ Summarizing project context:
 - Key innovation: Multi-server synchronization architecture
 
 Architecture requirements:
+
 - Stateless servers
 - Redis for state/synchronization
 - Docker Compose with 2 server instances + load balancer
@@ -275,7 +231,6 @@ Architecture requirements:
 - Clean Code principles
 
 Proceeding with architectural decisions aligned to these requirements.
-
 
 ---
 
@@ -318,13 +273,9 @@ Proceeding with architectural decisions aligned to these requirements.
 
 ---
 
-
-
 ---
 
-
 Verifying current versions and proceeding with architectural decisions:
-
 
 ---
 
@@ -367,13 +318,9 @@ Verifying current versions and proceeding with architectural decisions:
 
 ---
 
-
-
 ---
 
-
 Creating the architecture document. Starting with the first checkpoint:
-
 
 ---
 
@@ -386,15 +333,15 @@ Lines added: 741, lines removed: 1
 
 ```diff
 @@ -1,1 +1,741 @@
-- 
+-
 + # Architecture
-+ 
++
 + ## Executive Summary
-+ 
++
 + This architecture defines a stateless, real-time multiplayer Tic-Tac-Toe game system using TypeScript, WebSocket servers, Redis for state synchronization, and Docker Compose deployment. The system demonstrates distributed architecture principles with two independent server instances behind a load balancer, maintaining real-time game state consistency across servers through Redis pub/sub.
-+ 
++
 + ## Project Initialization
-+ 
++
 + First implementation story should execute:
 + &#96;&#96;&#96;bash
 + npm init -y
@@ -403,16 +350,16 @@ Lines added: 741, lines removed: 1
 + npm install -D @types/express @types/ws
 + npm install -D jest @types/jest ts-jest
 + &#96;&#96;&#96;
-+ 
++
 + This establishes the base architecture with these decisions:
 + - TypeScript as the primary language
 + - Express.js for HTTP server foundation
 + - Native WebSocket (ws) for real-time communication
 + - ioredis for Redis integration
 + - Jest for testing framework
-+ 
++
 + ## Decision Summary
-+ 
++
 + | Category | Decision | Version | Affects FR Categories | Rationale |
 + | -------- | -------- | ------- | --------------------- | --------- |
 + | Language | TypeScript | Latest stable | All | Type safety, better developer experience, aligns with Clean Code principles |
@@ -426,9 +373,9 @@ Lines added: 741, lines removed: 1
 + | Load Balancer | Nginx | Latest stable | All | Standard, reliable, simple configuration |
 + | Architecture Pattern | Layered Architecture | - | All | Enables SOLID/DRY principles, separation of concerns |
 + | Code Quality | Clean Code + TDD | - | All | Developer requirement: write tests first, maintain clean codebase |
-+ 
++
 + ## Project Structure
-+ 
++
 + &#96;&#96;&#96;
 + fusion-tic-tac-toe/
 + ├── src/
@@ -438,7 +385,7 @@ Lines added: 741, lines removed: 1
 + │   │   │   ├── Player.ts
 + │   │   │   └── Move.ts
 + │   │   ├── interfaces/
-+ │   │   │   ├── IGameRepository.ts
++ │   │   │   ├── GameRepositoryInterface.ts
 + │   │   │   ├── IGameStateService.ts
 + │   │   │   ├── IRedisClient.ts
 + │   │   │   └── IWebSocketHandler.ts
@@ -447,7 +394,7 @@ Lines added: 741, lines removed: 1
 + │   │       └── BoardPosition.ts
 + │   ├── application/
 + │   │   ├── services/
-+ │   │   │   ├── GameService.ts
++ │   │   │   ├── game.service.ts
 + │   │   │   ├── MoveValidationService.ts
 + │   │   │   └── GameStateService.ts
 + │   │   └── use-cases/
@@ -488,117 +435,117 @@ Lines added: 741, lines removed: 1
 + ├── jest.config.js
 + └── README.md
 + &#96;&#96;&#96;
-+ 
++
 + ## FR Category to Architecture Mapping
-+ 
++
 + | FR Category | Lives In | Components |
 + | ---------- | -------- | ---------- |
-+ | Game Management | &#96;application/services/GameService.ts&#96;&lt;br&gt;&#96;infrastructure/redis/RedisGameRepository.ts&#96; | GameService, RedisGameRepository, CreateGameUseCase, JoinGameUseCase |
++ | Game Management | &#96;application/services/game.service.ts&#96;&lt;br&gt;&#96;infrastructure/redis/RedisGameRepository.ts&#96; | GameService, RedisGameRepository, CreateGameUseCase, JoinGameUseCase |
 + | Gameplay | &#96;application/services/MoveValidationService.ts&#96;&lt;br&gt;&#96;application/use-cases/MakeMoveUseCase.ts&#96; | MoveValidationService, MakeMoveUseCase, Game entity |
 + | Real-Time Synchronization | &#96;infrastructure/redis/RedisClient.ts&#96;&lt;br&gt;&#96;application/use-cases/SyncGameStateUseCase.ts&#96; | Redis pub/sub, SyncGameStateUseCase, WebSocketHandler |
 + | Client Interface | &#96;presentation/handlers/WebSocketMessageHandler.ts&#96;&lt;br&gt;&#96;infrastructure/websocket/WebSocketServer.ts&#96; | WebSocketServer, WebSocketMessageHandler |
 + | Communication Protocol | &#96;presentation/handlers/WebSocketMessageHandler.ts&#96;&lt;br&gt;&#96;domain/interfaces/IWebSocketHandler.ts&#96; | Message handlers, WebSocket protocol implementation |
 + | Error Handling | &#96;application/services/&#96; (all services)&lt;br&gt;&#96;presentation/handlers/WebSocketMessageHandler.ts&#96; | Error handling in all layers, standardized error responses |
-+ 
++
 + ## Technology Stack Details
-+ 
++
 + ### Core Technologies
-+ 
++
 + **TypeScript (Latest Stable)**
 + - Strict mode enabled
 + - Target: ES2022
 + - Module: CommonJS or ESM (based on Node.js version)
-+ 
++
 + **Node.js (LTS 20.x)**
 + - Runtime environment
 + - Native WebSocket support via &#96;ws&#96; package
-+ 
++
 + **Express.js (Latest)**
 + - HTTP server foundation
 + - Minimal middleware approach
 + - Used primarily for health checks and WebSocket upgrade handling
-+ 
++
 + **ws (Native WebSocket)**
 + - Lightweight WebSocket implementation
 + - No unnecessary abstractions
 + - Direct control over WebSocket lifecycle
-+ 
++
 + **ioredis (Latest)**
 + - Redis client with TypeScript support
 + - Connection pooling
 + - Pub/sub support for server synchronization
-+ 
++
 + **Jest (Latest)**
 + - Testing framework
 + - TypeScript support via ts-jest
 + - Coverage reporting enabled
-+ 
++
 + ### Integration Points
-+ 
++
 + **Client ↔ Server:**
 + - WebSocket connection on ports 3001 (Server A) or 3002 (Server B)
 + - JSON message protocol
 + - Connection established via HTTP upgrade
-+ 
++
 + **Server ↔ Server:**
 + - Redis pub/sub channel: &#96;game:sync:{gameCode}&#96;
 + - State synchronization messages broadcast via Redis
 + - Each server subscribes to all game sync channels
-+ 
++
 + **Server ↔ Redis:**
 + - Game state storage: &#96;game:{gameCode}&#96;
 + - Pub/sub channels: &#96;game:sync:{gameCode}&#96;
 + - TTL on game state keys (e.g., 1 hour)
-+ 
++
 + ## Implementation Patterns
-+ 
++
 + These patterns ensure consistent implementation across all AI agents:
-+ 
++
 + ### Naming Conventions
-+ 
++
 + **Files:**
-+ - PascalCase for classes/interfaces: &#96;GameService.ts&#96;, &#96;IGameRepository.ts&#96;
++ - PascalCase for classes/interfaces: &#96;game.service.ts&#96;, &#96;game-repository.interface.ts&#96;
 + - camelCase for instances: &#96;gameService&#96;, &#96;redisClient&#96;
 + - kebab-case for test files: &#96;game-service.test.ts&#96;
-+ 
++
 + **Classes/Interfaces:**
-+ - Interfaces prefix with &#96;I&#96;: &#96;IGameRepository&#96;, &#96;IRedisClient&#96;
++ - Interfaces prefix with &#96;I&#96;: &#96;GameRepositoryInterface&#96;, &#96;IRedisClient&#96;
 + - Services suffix with &#96;Service&#96;: &#96;GameService&#96;, &#96;MoveValidationService&#96;
 + - Use cases suffix with &#96;UseCase&#96;: &#96;CreateGameUseCase&#96;, &#96;MakeMoveUseCase&#96;
 + - Repositories suffix with &#96;Repository&#96;: &#96;RedisGameRepository&#96;
-+ 
++
 + **Variables/Functions:**
 + - camelCase: &#96;gameCode&#96;, &#96;makeMove()&#96;, &#96;validateMove()&#96;
 + - Boolean prefixes: &#96;isValid&#96;, &#96;hasWinner&#96;, &#96;canMakeMove&#96;
-+ 
++
 + **Constants:**
 + - UPPER_SNAKE_CASE: &#96;MAX_BOARD_SIZE&#96;, &#96;GAME_STATE_TTL&#96;
-+ 
++
 + ### Code Organization
-+ 
++
 + **Layer Responsibilities:**
 + - **Domain**: Pure business logic, no dependencies on infrastructure
 + - **Application**: Orchestrates domain logic, defines use cases
 + - **Infrastructure**: External system integrations (Redis, WebSocket)
 + - **Presentation**: Handles incoming requests, formats responses
-+ 
++
 + **Dependency Direction:**
 + - Presentation → Application → Domain
 + - Infrastructure → Domain (implements domain interfaces)
 + - Application depends on domain interfaces, not implementations
-+ 
++
 + **Test Organization:**
 + - Mirror source structure: &#96;tests/unit/domain/&#96;, &#96;tests/unit/application/&#96;
 + - Integration tests: &#96;tests/integration/&#96;
-+ - Co-locate test files: &#96;GameService.test.ts&#96; next to &#96;GameService.ts&#96; (or in tests/ mirror)
-+ 
++ - Co-locate test files: &#96;GameService.test.ts&#96; next to &#96;game.service.ts&#96; (or in tests/ mirror)
++
 + ### Error Handling
-+ 
++
 + **Error Types:**
 + - Domain errors: &#96;InvalidMoveError&#96;, &#96;GameNotFoundError&#96;
 + - Infrastructure errors: &#96;RedisConnectionError&#96;, &#96;WebSocketError&#96;
 + - Application errors: &#96;GameCreationFailedError&#96;
-+ 
++
 + **Error Response Format:**
 + &#96;&#96;&#96;typescript
 + {
@@ -608,33 +555,33 @@ Lines added: 741, lines removed: 1
 +   details?: any
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Error Propagation:**
 + - Domain errors bubble up through application layer
 + - Infrastructure errors wrapped in application errors
 + - Presentation layer formats errors for client
-+ 
++
 + ### Logging Strategy
-+ 
++
 + **Log Levels:**
 + - &#96;error&#96;: Errors requiring attention
 + - &#96;warn&#96;: Warnings, recoverable issues
 + - &#96;info&#96;: Important events (game created, move made)
 + - &#96;debug&#96;: Detailed debugging information
-+ 
++
 + **Log Format:**
 + - Structured logging: JSON format
 + - Include: timestamp, level, message, context (gameCode, playerId, etc.)
-+ 
++
 + **What to Log:**
 + - Game lifecycle events (create, join, end)
 + - Move attempts (success/failure)
 + - Server synchronization events
 + - Connection/disconnection events
 + - Errors with full context
-+ 
++
 + ### Data Formats
-+ 
++
 + **WebSocket Messages:**
 + &#96;&#96;&#96;typescript
 + // Client → Server
@@ -644,7 +591,7 @@ Lines added: 741, lines removed: 1
 +   row?: number,
 +   col?: number
 + }
-+ 
++
 + // Server → Client
 + {
 +   type: &#39;joined&#39; | &#39;update&#39; | &#39;win&#39; | &#39;draw&#39; | &#39;error&#39;,
@@ -656,7 +603,7 @@ Lines added: 741, lines removed: 1
 +   code?: string
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Redis Game State:**
 + &#96;&#96;&#96;json
 + {
@@ -671,9 +618,9 @@ Lines added: 741, lines removed: 1
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ### Communication Patterns
-+ 
++
 + **WebSocket Connection Lifecycle:**
 + 1. Client connects via WebSocket
 + 2. Server assigns connection ID
@@ -681,7 +628,7 @@ Lines added: 741, lines removed: 1
 + 4. Server validates, subscribes to Redis channel
 + 5. Server sends &#96;joined&#96; confirmation
 + 6. Game state updates broadcast to all clients in game
-+ 
++
 + **Server-to-Server Sync:**
 + 1. Server A receives move from client
 + 2. Server A validates move
@@ -690,38 +637,38 @@ Lines added: 741, lines removed: 1
 + 5. Server B receives sync message
 + 6. Server B updates local state (if needed)
 + 7. Server B broadcasts update to connected clients
-+ 
++
 + **State Management:**
 + - Game state stored in Redis with TTL
 + - Each server caches game state in memory for active games
 + - Cache invalidation on Redis pub/sub updates
 + - Stateless design: no server-local state persistence
-+ 
++
 + ## Consistency Rules
-+ 
++
 + ### Naming Conventions
-+ 
++
 + **Files:**
-+ - PascalCase for TypeScript files: &#96;GameService.ts&#96;
++ - PascalCase for TypeScript files: &#96;game.service.ts&#96;
 + - Test files: &#96;game-service.test.ts&#96; (kebab-case)
-+ 
++
 + **Classes:**
 + - PascalCase: &#96;GameService&#96;, &#96;RedisGameRepository&#96;
-+ - Interface prefix &#96;I&#96;: &#96;IGameRepository&#96;, &#96;IRedisClient&#96;
-+ 
++ - Interface prefix &#96;I&#96;: &#96;GameRepositoryInterface&#96;, &#96;IRedisClient&#96;
++
 + **Functions/Methods:**
 + - camelCase: &#96;createGame()&#96;, &#96;validateMove()&#96;, &#96;isValidPosition()&#96;
 + - Verb-noun pattern: &#96;makeMove()&#96;, &#96;getGameState()&#96;, &#96;updateBoard()&#96;
-+ 
++
 + **Variables:**
 + - camelCase: &#96;gameCode&#96;, &#96;currentPlayer&#96;, &#96;boardState&#96;
 + - Boolean: &#96;isValid&#96;, &#96;hasWinner&#96;, &#96;canMakeMove&#96;
-+ 
++
 + **Constants:**
 + - UPPER_SNAKE_CASE: &#96;MAX_BOARD_SIZE = 3&#96;, &#96;GAME_STATE_TTL = 3600&#96;
-+ 
++
 + ### Code Organization
-+ 
++
 + **Layer Structure:**
 + &#96;&#96;&#96;
 + domain/          → Pure business logic, no external dependencies
@@ -729,20 +676,20 @@ Lines added: 741, lines removed: 1
 + infrastructure/  → External integrations (Redis, WebSocket)
 + presentation/    → Request/response handling
 + &#96;&#96;&#96;
-+ 
++
 + **Dependency Rules:**
 + - Domain has NO dependencies
 + - Application depends on Domain interfaces
 + - Infrastructure implements Domain interfaces
 + - Presentation depends on Application services
-+ 
++
 + **File Naming:**
 + - One class/interface per file
 + - File name matches class/interface name
 + - Tests co-located or in &#96;tests/&#96; mirror structure
-+ 
++
 + ### Error Handling
-+ 
++
 + **Error Classes:**
 + &#96;&#96;&#96;typescript
 + class InvalidMoveError extends Error {
@@ -752,13 +699,13 @@ Lines added: 741, lines removed: 1
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Error Response:**
 + - Always include &#96;type: &#39;error&#39;&#96;
 + - Include &#96;code&#96; for client handling
 + - Include &#96;message&#96; for user display
 + - Optional &#96;details&#96; for debugging
-+ 
++
 + **Error Handling Pattern:**
 + &#96;&#96;&#96;typescript
 + try {
@@ -771,25 +718,25 @@ Lines added: 741, lines removed: 1
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ### Logging Approach
-+ 
++
 + **Structured Logging:**
 + &#96;&#96;&#96;typescript
 + logger.info(&#39;Game created&#39;, { gameCode, serverId });
 + logger.error(&#39;Invalid move&#39;, { gameCode, row, col, error: error.message });
 + &#96;&#96;&#96;
-+ 
++
 + **Log Levels:**
 + - &#96;error&#96;: System errors, failed operations
 + - &#96;warn&#96;: Recoverable issues, validation failures
 + - &#96;info&#96;: Important events (game lifecycle)
 + - &#96;debug&#96;: Detailed flow information
-+ 
++
 + ## Data Architecture
-+ 
++
 + ### Game State Model
-+ 
++
 + **Game Entity:**
 + &#96;&#96;&#96;typescript
 + interface Game {
@@ -806,45 +753,45 @@ Lines added: 741, lines removed: 1
 +   updatedAt: Date;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Board Representation:**
 + - 3x3 array of strings: &#96;&#39;&#39;&#96;, &#96;&#39;X&#39;&#96;, or &#96;&#39;O&#39;&#96;
 + - Indexed [row][col] starting at 0
-+ 
++
 + **Player Assignment:**
 + - First player to join becomes &#39;X&#39;
 + - Second player becomes &#39;O&#39;
 + - Tracked by server identifier
-+ 
++
 + ### Redis Data Structure
-+ 
++
 + **Game State Key:**
 + - Pattern: &#96;game:{gameCode}&#96;
 + - Type: Hash
 + - TTL: 3600 seconds (1 hour)
-+ 
++
 + **Pub/Sub Channels:**
 + - Pattern: &#96;game:sync:{gameCode}&#96;
 + - Message: JSON serialized game state update
-+ 
++
 + **Connection Tracking:**
 + - Pattern: &#96;game:connections:{gameCode}&#96;
 + - Type: Set
 + - Value: WebSocket connection IDs
-+ 
++
 + ## API Contracts
-+ 
++
 + ### WebSocket Message Protocol
-+ 
++
 + **Client → Server Messages:**
-+ 
++
 + &#96;&#96;&#96;typescript
 + // Join game
 + {
 +   type: &#39;join&#39;,
 +   gameCode: string
 + }
-+ 
++
 + // Make move
 + {
 +   type: &#39;move&#39;,
@@ -853,9 +800,9 @@ Lines added: 741, lines removed: 1
 +   col: number   // 0-2
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Server → Client Messages:**
-+ 
++
 + &#96;&#96;&#96;typescript
 + // Game joined successfully
 + {
@@ -865,7 +812,7 @@ Lines added: 741, lines removed: 1
 +   currentPlayer: &#39;X&#39; | &#39;O&#39;,
 +   status: &#39;waiting&#39; | &#39;playing&#39;
 + }
-+ 
++
 + // Board update
 + {
 +   type: &#39;update&#39;,
@@ -874,7 +821,7 @@ Lines added: 741, lines removed: 1
 +   currentPlayer: &#39;X&#39; | &#39;O&#39;,
 +   status: &#39;playing&#39;
 + }
-+ 
++
 + // Game won
 + {
 +   type: &#39;win&#39;,
@@ -882,14 +829,14 @@ Lines added: 741, lines removed: 1
 +   board: string[][],
 +   winner: &#39;X&#39; | &#39;O&#39;
 + }
-+ 
++
 + // Game drawn
 + {
 +   type: &#39;draw&#39;,
 +   gameCode: string,
 +   board: string[][]
 + }
-+ 
++
 + // Error
 + {
 +   type: &#39;error&#39;,
@@ -898,132 +845,132 @@ Lines added: 741, lines removed: 1
 +   details?: any
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ### Message Validation
-+ 
++
 + **Required Fields:**
 + - &#96;type&#96;: Always required
 + - &#96;gameCode&#96;: Required for &#96;join&#96; and &#96;move&#96;
 + - &#96;row&#96;, &#96;col&#96;: Required for &#96;move&#96;
-+ 
++
 + **Validation Rules:**
 + - &#96;row&#96;, &#96;col&#96;: Must be 0, 1, or 2
 + - &#96;gameCode&#96;: Must exist in Redis
 + - &#96;move&#96;: Must be current player&#39;s turn
 + - &#96;move&#96;: Cell must be empty
-+ 
++
 + ## Security Architecture
-+ 
++
 + ### Connection Security
-+ 
++
 + **WebSocket Security:**
 + - Validate origin (if needed for production)
 + - Rate limiting on connection attempts
 + - Connection timeout handling
-+ 
++
 + **Input Validation:**
 + - Validate all message types
 + - Sanitize game codes
 + - Validate board coordinates (0-2 range)
 + - Prevent injection attacks
-+ 
++
 + ### State Security
-+ 
++
 + **Game State Protection:**
 + - Validate moves server-side (never trust client)
 + - Prevent concurrent move conflicts
 + - Ensure turn order enforcement
 + - Validate game code ownership
-+ 
++
 + **Redis Security:**
 + - Use Redis AUTH (password) in production
 + - Namespace keys: &#96;game:{gameCode}&#96;
 + - TTL on all game state keys
 + - Prevent key collision attacks
-+ 
++
 + ## Performance Considerations
-+ 
++
 + ### Real-Time Latency
-+ 
++
 + **Target: &lt; 100ms for state updates**
-+ 
++
 + **Optimizations:**
 + - In-memory caching of active games
 + - Redis pub/sub for immediate propagation
 + - Minimal message payload size
 + - Efficient board state serialization
-+ 
++
 + ### Scalability
-+ 
++
 + **Concurrent Games:**
 + - Redis handles state storage (scales horizontally)
 + - Stateless servers enable horizontal scaling
 + - Load balancer distributes connections
 + - Each server handles subset of games
-+ 
++
 + **Connection Management:**
 + - Efficient WebSocket connection handling
 + - Connection pooling in Redis client
 + - Graceful connection cleanup
-+ 
++
 + ## Deployment Architecture
-+ 
++
 + ### Docker Compose Setup
-+ 
++
 + **Services:**
 + 1. **app1**: Server instance on port 3001
 + 2. **app2**: Server instance on port 3002
 + 3. **redis**: Redis server on port 6379
 + 4. **nginx**: Load balancer on port 80
-+ 
++
 + **Configuration:**
 + - Environment variables for Redis connection
 + - Health check endpoints
 + - Graceful shutdown handling
-+ 
++
 + ### Load Balancing Strategy
-+ 
++
 + **Nginx Configuration:**
 + - Round-robin distribution
 + - Health check integration
 + - WebSocket upgrade support
 + - Sticky sessions (if needed for WebSocket)
-+ 
++
 + **Server Instances:**
 + - Identical configuration
 + - Shared Redis instance
 + - Independent WebSocket servers
 + - Stateless design enables easy scaling
-+ 
++
 + ## Development Environment
-+ 
++
 + ### Prerequisites
-+ 
++
 + - Node.js LTS (20.x)
 + - Docker and Docker Compose
 + - npm or yarn
-+ 
++
 + ### Setup Commands
-+ 
++
 + &#96;&#96;&#96;bash
 + # Install dependencies
 + npm install
-+ 
++
 + # Run tests
 + npm test
-+ 
++
 + # Run in development mode
 + npm run dev
-+ 
++
 + # Build for production
 + npm run build
-+ 
++
 + # Start with Docker Compose
 + docker-compose up --build
 + &#96;&#96;&#96;
-+ 
++
 + ### Environment Variables
-+ 
++
 + &#96;&#96;&#96;bash
 + REDIS_HOST=redis
 + REDIS_PORT=6379
@@ -1031,103 +978,103 @@ Lines added: 741, lines removed: 1
 + SERVER_PORT=3000  # Internal port (mapped in Docker)
 + SERVER_ID=server-a  # Unique identifier for each instance
 + &#96;&#96;&#96;
-+ 
++
 + ## Architecture Decision Records (ADRs)
-+ 
++
 + ### ADR-001: Stateless Server Design
-+ 
++
 + **Decision:** Servers are completely stateless. All game state stored in Redis.
-+ 
++
 + **Rationale:** Enables horizontal scaling, load balancing, and fault tolerance. Matches user requirement for stateless architecture.
-+ 
++
 + **Consequences:**
 + - Redis becomes single point of state
 + - Network latency for state access
 + - Requires Redis high availability for production
-+ 
++
 + ### ADR-002: Redis for State Synchronization
-+ 
++
 + **Decision:** Use Redis pub/sub for server-to-server synchronization.
-+ 
++
 + **Rationale:** Simple, reliable, matches user requirement. Enables real-time state sync without complex federation protocols.
-+ 
++
 + **Consequences:**
 + - Redis dependency for synchronization
 + - Pub/sub message ordering guaranteed
 + - Efficient for low-latency requirements
-+ 
++
 + ### ADR-003: Native WebSocket (ws) Library
-+ 
++
 + **Decision:** Use &#96;ws&#96; library instead of Socket.io.
-+ 
++
 + **Rationale:** Lightweight, no unnecessary abstractions, better performance, aligns with &quot;simple as possible&quot; requirement.
-+ 
++
 + **Consequences:**
 + - More manual connection management
 + - No automatic reconnection (can implement if needed)
 + - Direct WebSocket protocol control
-+ 
++
 + ### ADR-004: Layered Architecture with SOLID/DRY
-+ 
++
 + **Decision:** Strict layered architecture following SOLID and DRY principles.
-+ 
++
 + **Rationale:** Matches user requirement. Enables testability, maintainability, and clean code practices.
-+ 
++
 + **Consequences:**
 + - More files/structure
 + - Clear separation of concerns
 + - Easy to test each layer independently
-+ 
++
 + ### ADR-005: Interface-Based Design
-+ 
++
 + **Decision:** All dependencies defined as interfaces in domain layer.
-+ 
++
 + **Rationale:** Matches user requirement. Enables dependency inversion, testability, and loose coupling.
-+ 
++
 + **Consequences:**
 + - More interface definitions
 + - Clear contracts between layers
 + - Easy to mock for testing
-+ 
++
 + ### ADR-006: Docker Compose with Nginx Load Balancer
-+ 
++
 + **Decision:** Deploy with Docker Compose, 2 server instances, Nginx load balancer.
-+ 
++
 + **Rationale:** Matches user requirement exactly. Simple, standard solution for development and production.
-+ 
++
 + **Consequences:**
 + - Docker dependency
 + - Nginx configuration needed
 + - Standard load balancing approach
-+ 
++
 + ### ADR-007: TDD Approach
-+ 
++
 + **Decision:** Write tests before implementation (TDD).
-+ 
++
 + **Rationale:** Matches user requirement. Ensures code quality and test coverage.
-+ 
++
 + **Consequences:**
 + - Slower initial development
 + - Higher code quality
 + - Better test coverage
-+ 
++
 + ### ADR-008: TypeScript with Strict Mode
-+ 
++
 + **Decision:** Use TypeScript with strict type checking.
-+ 
++
 + **Rationale:** Type safety, better developer experience, aligns with Clean Code principles.
-+ 
++
 + **Consequences:**
 + - More verbose than JavaScript
 + - Compile-time type checking
 + - Better IDE support
-+ 
++
 + ---
-+ 
++
 + _Generated by BMAD Decision Architecture Workflow v1.0_
 + _Date: 2025-01-27_
 + _For: ofeki_
-+ 
++
 ```
 
 </details>
@@ -1136,10 +1083,7 @@ Lines added: 741, lines removed: 1
 
 ---
 
-
-
 ---
-
 
 ━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1157,6 +1101,7 @@ Created the architecture document at `docs/architecture.md` with:
 - **Clean Code practices** — naming conventions, error handling, logging
 
 **Key decisions:**
+
 - Native WebSocket (`ws`) library (lightweight, no abstractions)
 - ioredis for Redis client (TypeScript-friendly)
 - Express.js for HTTP foundation
@@ -1164,6 +1109,7 @@ Created the architecture document at `docs/architecture.md` with:
 - Nginx for load balancing
 
 **Project structure:**
+
 - Domain layer with entities and interfaces
 - Application layer with services and use cases
 - Infrastructure layer with Redis and WebSocket implementations
@@ -1172,6 +1118,7 @@ Created the architecture document at `docs/architecture.md` with:
 The architecture aligns with your PRD requirements for real-time multiplayer Tic-Tac-Toe with multi-server synchronization.
 
 **Next steps:**
+
 - [a] Advanced Elicitation — explore alternative approaches or refine decisions
 - [c] Continue — proceed to validation
 - [p] Party-Mode — bring in other expert agents for review
@@ -1183,19 +1130,15 @@ How would you like to proceed?
 
 _**User (2025-11-20 13:18Z)**_
 
-create design so I can develops the client and server in parallel 
+create design so I can develops the client and server in parallel
 
 ---
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Enhancing the architecture to enable parallel client and server development with clear contracts, shared types, and mock implementations.
-
 
 ---
 
@@ -1207,13 +1150,9 @@ Enhancing the architecture to enable parallel client and server development with
 
 ---
 
-
-
 ---
 
-
 Adding a parallel development section to the architecture document with shared contracts, mock implementations, and development workflows.
-
 
 ---
 
@@ -1227,7 +1166,7 @@ Lines added: 680, lines removed: 132
 ```diff
 @@ -607,136 +607,684 @@
   - Stateless design enables easy scaling
-  
+
 - ## Development Environment
 + ## Parallel Development Architecture
 ...
@@ -1237,28 +1176,28 @@ Lines added: 680, lines removed: 132
 - - Node.js LTS (20.x)
 - - Docker and Docker Compose
 - - npm or yarn
-- 
+-
 - ### Setup Commands
-- 
+-
 - &#96;&#96;&#96;bash
 - # Install dependencies
 - npm install
-- 
+-
 - # Run tests
 - npm test
-- 
+-
 - # Run in development mode
 - npm run dev
-- 
+-
 - # Build for production
 - npm run build
-- 
+-
 - # Start with Docker Compose
 - docker-compose up --build
 - &#96;&#96;&#96;
-- 
+-
 - ### Environment Variables
-- 
+-
 - &#96;&#96;&#96;bash
 - REDIS_HOST=redis
 - REDIS_PORT=6379
@@ -1266,119 +1205,119 @@ Lines added: 680, lines removed: 132
 - SERVER_PORT=3000  # Internal port (mapped in Docker)
 - SERVER_ID=server-a  # Unique identifier for each instance
 - &#96;&#96;&#96;
-- 
+-
 - ## Architecture Decision Records (ADRs)
-- 
+-
 - ### ADR-001: Stateless Server Design
-- 
+-
 - **Decision:** Servers are completely stateless. All game state stored in Redis.
-- 
+-
 - **Rationale:** Enables horizontal scaling, load balancing, and fault tolerance. Matches user requirement for stateless architecture.
-- 
+-
 - **Consequences:**
 - - Redis becomes single point of state
 - - Network latency for state access
 - - Requires Redis high availability for production
-- 
+-
 - ### ADR-002: Redis for State Synchronization
-- 
+-
 - **Decision:** Use Redis pub/sub for server-to-server synchronization.
-- 
+-
 - **Rationale:** Simple, reliable, matches user requirement. Enables real-time state sync without complex federation protocols.
-- 
+-
 - **Consequences:**
 - - Redis dependency for synchronization
 - - Pub/sub message ordering guaranteed
 - - Efficient for low-latency requirements
-- 
+-
 - ### ADR-003: Native WebSocket (ws) Library
-- 
+-
 - **Decision:** Use &#96;ws&#96; library instead of Socket.io.
-- 
+-
 - **Rationale:** Lightweight, no unnecessary abstractions, better performance, aligns with &quot;simple as possible&quot; requirement.
-- 
+-
 - **Consequences:**
 - - More manual connection management
 - - No automatic reconnection (can implement if needed)
 - - Direct WebSocket protocol control
-- 
+-
 - ### ADR-004: Layered Architecture with SOLID/DRY
-- 
+-
 - **Decision:** Strict layered architecture following SOLID and DRY principles.
-- 
+-
 - **Rationale:** Matches user requirement. Enables testability, maintainability, and clean code practices.
-- 
+-
 - **Consequences:**
 - - More files/structure
 - - Clear separation of concerns
 - - Easy to test each layer independently
-- 
+-
 - ### ADR-005: Interface-Based Design
-- 
+-
 - **Decision:** All dependencies defined as interfaces in domain layer.
-- 
+-
 - **Rationale:** Matches user requirement. Enables dependency inversion, testability, and loose coupling.
-- 
+-
 - **Consequences:**
 - - More interface definitions
 - - Clear contracts between layers
 - - Easy to mock for testing
-- 
+-
 - ### ADR-006: Docker Compose with Nginx Load Balancer
-- 
+-
 - **Decision:** Deploy with Docker Compose, 2 server instances, Nginx load balancer.
-- 
+-
 - **Rationale:** Matches user requirement exactly. Simple, standard solution for development and production.
-- 
+-
 - **Consequences:**
 - - Docker dependency
 - - Nginx configuration needed
 - - Standard load balancing approach
-- 
+-
 - ### ADR-007: TDD Approach
-- 
+-
 - **Decision:** Write tests before implementation (TDD).
-- 
+-
 - **Rationale:** Matches user requirement. Ensures code quality and test coverage.
-- 
+-
 - **Consequences:**
 - - Slower initial development
 - - Higher code quality
 - - Better test coverage
-- 
+-
 - ### ADR-008: TypeScript with Strict Mode
-- 
+-
 - **Decision:** Use TypeScript with strict type checking.
-- 
+-
 - **Rationale:** Type safety, better developer experience, aligns with Clean Code principles.
-- 
+-
 - **Consequences:**
 - - More verbose than JavaScript
 - - Compile-time type checking
 - - Better IDE support
-- 
+-
 - ---
-- 
+-
 - _Generated by BMAD Decision Architecture Workflow v1.0_
 - _Date: 2025-01-27_
 - _For: ofeki_
-- 
-- 
+-
+-
 + This architecture enables **parallel development** of client and server by providing:
 + 1. **Shared TypeScript types/interfaces** - Single source of truth for contracts
 + 2. **Mock server** - Client developers can work without real server
 + 3. **Mock client** - Server developers can test without real client
 + 4. **Contract-first development** - Both teams implement against interfaces
-+ 
++
 + ### Project Structure for Parallel Development
-+ 
++
 + &#96;&#96;&#96;
 + fusion-tic-tac-toe/
 + ├── packages/
 + │   ├── shared/                    # Shared contracts and types
 + │   │   ├── src/
 + │   │   │   ├── types/
-+ │   │   │   │   ├── messages.ts    # WebSocket message types
++ │   │   │   │   ├── server-messages.ts    # WebSocket message types
 + │   │   │   │   ├── game.ts        # Game state types
 + │   │   │   │   └── errors.ts      # Error types
 + │   │   │   └── index.ts
@@ -1420,30 +1359,30 @@ Lines added: 680, lines removed: 132
 + ├── package.json                   # Root workspace config
 + └── tsconfig.json                  # Root TypeScript config
 + &#96;&#96;&#96;
-+ 
++
 + ### Shared Types Package
-+ 
++
 + **Location:** &#96;packages/shared/src/types/&#96;
-+ 
++
 + **Purpose:** Single source of truth for all message types, game state, and error codes that both client and server must implement.
-+ 
-+ **File: &#96;packages/shared/src/types/messages.ts&#96;**
++
++ **File: &#96;packages/shared/src/types/server-messages.ts&#96;**
 + &#96;&#96;&#96;typescript
 + // Client → Server Messages
 + export interface JoinGameMessage {
 +   type: &#39;join&#39;;
 +   gameCode: string;
 + }
-+ 
++
 + export interface MakeMoveMessage {
 +   type: &#39;move&#39;;
 +   gameCode: string;
 +   row: number;  // 0-2
 +   col: number;  // 0-2
 + }
-+ 
++
 + export type ClientMessage = JoinGameMessage | MakeMoveMessage;
-+ 
++
 + // Server → Client Messages
 + export interface JoinedMessage {
 +   type: &#39;joined&#39;;
@@ -1453,7 +1392,7 @@ Lines added: 680, lines removed: 132
 +   status: &#39;waiting&#39; | &#39;playing&#39;;
 +   playerSymbol: &#39;X&#39; | &#39;O&#39;;  // Which symbol this client is
 + }
-+ 
++
 + export interface UpdateMessage {
 +   type: &#39;update&#39;;
 +   gameCode: string;
@@ -1461,49 +1400,49 @@ Lines added: 680, lines removed: 132
 +   currentPlayer: &#39;X&#39; | &#39;O&#39;;
 +   status: &#39;playing&#39;;
 + }
-+ 
++
 + export interface WinMessage {
 +   type: &#39;win&#39;;
 +   gameCode: string;
 +   board: BoardCell[][];
 +   winner: &#39;X&#39; | &#39;O&#39;;
 + }
-+ 
++
 + export interface DrawMessage {
 +   type: &#39;draw&#39;;
 +   gameCode: string;
 +   board: BoardCell[][];
 + }
-+ 
++
 + export interface ErrorMessage {
 +   type: &#39;error&#39;;
 +   code: ErrorCode;
 +   message: string;
 +   details?: unknown;
 + }
-+ 
++
 + export type ServerMessage = JoinedMessage | UpdateMessage | WinMessage | DrawMessage | ErrorMessage;
-+ 
++
 + // Type guards
 + export function isClientMessage(msg: unknown): msg is ClientMessage {
 +   return typeof msg === &#39;object&#39; &amp;&amp; msg !== null &amp;&amp; &#39;type&#39; in msg;
 + }
-+ 
++
 + export function isServerMessage(msg: unknown): msg is ServerMessage {
 +   return typeof msg === &#39;object&#39; &amp;&amp; msg !== null &amp;&amp; &#39;type&#39; in msg;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **File: &#96;packages/shared/src/types/game.ts&#96;**
 + &#96;&#96;&#96;typescript
 + export type BoardCell = &#39;&#39; | &#39;X&#39; | &#39;O&#39;;
 + export type PlayerSymbol = &#39;X&#39; | &#39;O&#39;;
 + export type GameStatus = &#39;waiting&#39; | &#39;playing&#39; | &#39;finished&#39;;
-+ 
++
 + export interface Board {
 +   cells: BoardCell[][];  // 3x3 array
 + }
-+ 
++
 + export interface GameState {
 +   gameCode: string;
 +   board: BoardCell[][];
@@ -1517,16 +1456,16 @@ Lines added: 680, lines removed: 132
 +   createdAt: Date;
 +   updatedAt: Date;
 + }
-+ 
++
 + export interface BoardPosition {
 +   row: number;  // 0-2
 +   col: number;  // 0-2
 + }
-+ 
++
 + export const BOARD_SIZE = 3;
 + export const EMPTY_CELL: BoardCell = &#39;&#39;;
 + &#96;&#96;&#96;
-+ 
++
 + **File: &#96;packages/shared/src/types/errors.ts&#96;**
 + &#96;&#96;&#96;typescript
 + export enum ErrorCode {
@@ -1541,74 +1480,74 @@ Lines added: 680, lines removed: 132
 +   CONNECTION_ERROR = &#39;CONNECTION_ERROR&#39;,
 +   SERVER_ERROR = &#39;SERVER_ERROR&#39;,
 + }
-+ 
++
 + export interface GameError {
 +   code: ErrorCode;
 +   message: string;
 +   details?: unknown;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ### Mock Server for Client Development
-+ 
++
 + **Location:** &#96;packages/mock-server/&#96;
-+ 
++
 + **Purpose:** Standalone WebSocket server that implements the protocol contract. Client developers can use this to develop and test without waiting for server implementation.
-+ 
++
 + **Features:**
 + - Implements exact message protocol from shared types
 + - Simulates game creation, joining, moves, win/draw detection
 + - No Redis dependency (in-memory state)
 + - Single server instance (no multi-server sync needed for client dev)
 + - Configurable port (default: 3001)
-+ 
++
 + **Usage:**
 + &#96;&#96;&#96;bash
 + # Start mock server
 + cd packages/mock-server
 + npm run dev
-+ 
++
 + # Client connects to ws://localhost:3001
 + &#96;&#96;&#96;
-+ 
++
 + **Implementation Contract:**
 + - Must implement all message types from &#96;packages/shared&#96;
 + - Must validate moves according to game rules
 + - Must detect win/draw conditions
 + - Must send appropriate error messages
-+ 
++
 + ### Mock Client for Server Development
-+ 
++
 + **Location:** &#96;packages/server/tests/mocks/MockClient.ts&#96;
-+ 
++
 + **Purpose:** Test utility that simulates client behavior. Server developers can use this to test server logic without building the full CLI client.
-+ 
++
 + **Features:**
 + - Connects via WebSocket
 + - Sends messages according to protocol
 + - Validates server responses
 + - Can simulate multiple clients (for testing two-player scenarios)
-+ 
++
 + **Usage in Tests:**
 + &#96;&#96;&#96;typescript
 + import { MockClient } from &#39;./mocks/MockClient&#39;;
-+ 
++
 + test(&#39;server handles join game&#39;, async () =&gt; {
 +   const client = new MockClient(&#39;ws://localhost:3001&#39;);
 +   await client.connect();
-+   
++
 +   const response = await client.joinGame(&#39;ABC123&#39;);
 +   expect(response.type).toBe(&#39;joined&#39;);
 +   expect(response.gameCode).toBe(&#39;ABC123&#39;);
-+   
++
 +   await client.disconnect();
 + });
 + &#96;&#96;&#96;
-+ 
++
 + ### CLI Client Architecture
-+ 
++
 + **Location:** &#96;packages/client/&#96;
-+ 
++
 + **Structure:**
 + &#96;&#96;&#96;
 + packages/client/
@@ -1636,7 +1575,7 @@ Lines added: 680, lines removed: 132
 + │           ├── BoardRenderer.ts    # ASCII board display
 + │           └── InputHandler.ts    # User input handling
 + &#96;&#96;&#96;
-+ 
++
 + **CLI Client Responsibilities:**
 + - Connect to WebSocket server
 + - Display game board in ASCII format
@@ -1644,129 +1583,129 @@ Lines added: 680, lines removed: 132
 + - Handle real-time updates from server
 + - Display game status and results
 + - Handle errors gracefully
-+ 
++
 + **CLI Interface:**
 + &#96;&#96;&#96;
 + &gt; npm run client
-+ 
++
 + Welcome to Tic-Tac-Toe!
-+ 
++
 + [1] Create new game
 + [2] Join existing game
 + &gt; 1
-+ 
++
 + Game created! Your game code is: ABC123
 + Share this code with your opponent.
-+ 
++
 + Waiting for opponent to join...
-+ 
++
 + [Board displays when opponent joins]
-+ 
++
 + Your turn (X):
 + Enter move (row col): 1 1
-+ 
++
 + [Board updates]
 + Waiting for opponent&#39;s move...
-+ 
++
 + [Board updates when opponent moves]
 + Your turn (X):
 + Enter move (row col): 0 0
-+ 
++
 + [Game ends]
 + Game Over! You won!
 + &#96;&#96;&#96;
-+ 
++
 + ### Development Workflow
-+ 
++
 + #### For Client Developers (Working Without Server)
-+ 
++
 + 1. **Install dependencies:**
 +    &#96;&#96;&#96;bash
 +    npm install
 +    &#96;&#96;&#96;
-+ 
++
 + 2. **Start mock server:**
 +    &#96;&#96;&#96;bash
 +    cd packages/mock-server
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + 3. **Develop client against mock server:**
 +    &#96;&#96;&#96;bash
 +    cd packages/client
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + 4. **Run client tests (using mock server):**
 +    &#96;&#96;&#96;bash
 +    cd packages/client
 +    npm test
 +    &#96;&#96;&#96;
-+ 
++
 + 5. **Integration test with real server (when ready):**
 +    &#96;&#96;&#96;bash
 +    # Start real server
 +    cd packages/server
 +    npm run dev
-+ 
++
 +    # Test client against real server
 +    cd packages/client
 +    npm run test:integration
 +    &#96;&#96;&#96;
-+ 
++
 + #### For Server Developers (Working Without Client)
-+ 
++
 + 1. **Install dependencies:**
 +    &#96;&#96;&#96;bash
 +    npm install
 +    &#96;&#96;&#96;
-+ 
++
 + 2. **Start Redis:**
 +    &#96;&#96;&#96;bash
 +    docker-compose up redis
 +    &#96;&#96;&#96;
-+ 
++
 + 3. **Develop server:**
 +    &#96;&#96;&#96;bash
 +    cd packages/server
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + 4. **Run server tests (using MockClient):**
 +    &#96;&#96;&#96;bash
 +    cd packages/server
 +    npm test
 +    &#96;&#96;&#96;
-+ 
++
 + 5. **Manual testing with mock client:**
 +    &#96;&#96;&#96;bash
 +    # In one terminal - start server
 +    cd packages/server
 +    npm run dev
-+ 
++
 +    # In another terminal - use mock client
 +    cd packages/server
 +    npm run test:manual
 +    &#96;&#96;&#96;
-+ 
++
 + 6. **Integration test with real client (when ready):**
 +    &#96;&#96;&#96;bash
 +    # Start server
 +    cd packages/server
 +    npm run dev
-+ 
++
 +    # In another terminal - use real CLI client
 +    cd packages/client
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + ### Contract Testing
-+ 
++
 + **Shared Contract Tests:**
 + - Location: &#96;packages/shared/tests/contract.test.ts&#96;
 + - Validates that both client and server implement protocol correctly
 + - Can be run by both teams to ensure compatibility
-+ 
++
 + **Example Contract Test:**
 + &#96;&#96;&#96;typescript
 + describe(&#39;WebSocket Protocol Contract&#39;, () =&gt; {
@@ -1775,13 +1714,13 @@ Lines added: 680, lines removed: 132
 +       type: &#39;join&#39;,
 +       gameCode: &#39;ABC123&#39;,
 +     };
-+     
++
 +     // Validate message structure
 +     expect(isClientMessage(message)).toBe(true);
 +     expect(message.type).toBe(&#39;join&#39;);
 +     expect(typeof message.gameCode).toBe(&#39;string&#39;);
 +   });
-+ 
++
 +   it(&#39;server joined message matches client expectation&#39;, () =&gt; {
 +     const message: JoinedMessage = {
 +       type: &#39;joined&#39;,
@@ -1791,16 +1730,16 @@ Lines added: 680, lines removed: 132
 +       status: &#39;waiting&#39;,
 +       playerSymbol: &#39;X&#39;,
 +     };
-+     
++
 +     expect(isServerMessage(message)).toBe(true);
 +     expect(message.type).toBe(&#39;joined&#39;);
 +     expect(message.board.length).toBe(3);
 +   });
 + });
 + &#96;&#96;&#96;
-+ 
++
 + ### Interface Contracts
-+ 
++
 + **IWebSocketClient Interface (Client Side):**
 + &#96;&#96;&#96;typescript
 + // packages/client/src/domain/interfaces/IWebSocketClient.ts
@@ -1814,7 +1753,7 @@ Lines added: 680, lines removed: 132
 +   isConnected(): boolean;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **IWebSocketHandler Interface (Server Side):**
 + &#96;&#96;&#96;typescript
 + // packages/server/src/domain/interfaces/IWebSocketHandler.ts
@@ -1826,103 +1765,103 @@ Lines added: 680, lines removed: 132
 +   broadcastToGame(gameCode: string, message: ServerMessage): void;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ### Development Environment
-+ 
++
 + ### Prerequisites
-+ 
++
 + - Node.js LTS (20.x)
 + - Docker and Docker Compose (for Redis)
 + - npm or yarn
 + - Workspace support (npm workspaces or yarn workspaces)
-+ 
++
 + ### Setup Commands
-+ 
++
 + **Initial Setup:**
 + &#96;&#96;&#96;bash
 + # Install all dependencies (root and all packages)
 + npm install
-+ 
++
 + # Build shared types package
 + cd packages/shared
 + npm run build
-+ 
++
 + # Link shared package to other packages (if using workspaces, automatic)
 + &#96;&#96;&#96;
-+ 
++
 + **Server Development:**
 + &#96;&#96;&#96;bash
 + cd packages/server
-+ 
++
 + # Install dependencies
 + npm install
-+ 
++
 + # Run tests
 + npm test
-+ 
++
 + # Run in development mode
 + npm run dev
-+ 
++
 + # Run with Redis (via Docker Compose)
 + docker-compose up redis
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Client Development:**
 + &#96;&#96;&#96;bash
 + cd packages/client
-+ 
++
 + # Install dependencies
 + npm install
-+ 
++
 + # Run tests
 + npm test
-+ 
++
 + # Run in development mode
 + npm run dev
-+ 
++
 + # Start mock server first (in another terminal)
 + cd ../mock-server
 + npm run dev
-+ 
++
 + # Then run client
 + cd ../client
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Mock Server:**
 + &#96;&#96;&#96;bash
 + cd packages/mock-server
-+ 
++
 + # Install dependencies
 + npm install
-+ 
++
 + # Run mock server
 + npm run dev
-+ 
++
 + # Runs on ws://localhost:3001 by default
 + &#96;&#96;&#96;
-+ 
++
 + **Full Stack (Integration):**
 + &#96;&#96;&#96;bash
 + # Terminal 1: Start Redis
 + docker-compose up redis
-+ 
++
 + # Terminal 2: Start Server A
 + cd packages/server
 + SERVER_PORT=3001 SERVER_ID=server-a npm run dev
-+ 
++
 + # Terminal 3: Start Server B (optional, for multi-server testing)
 + cd packages/server
 + SERVER_PORT=3002 SERVER_ID=server-b npm run dev
-+ 
++
 + # Terminal 4: Start Client
 + cd packages/client
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + ### Environment Variables
-+ 
++
 + **Server:**
 + &#96;&#96;&#96;bash
 + REDIS_HOST=localhost
@@ -1932,116 +1871,116 @@ Lines added: 680, lines removed: 132
 + SERVER_ID=server-a  # Unique identifier
 + NODE_ENV=development
 + &#96;&#96;&#96;
-+ 
++
 + **Client:**
 + &#96;&#96;&#96;bash
 + SERVER_URL=ws://localhost:3001  # WebSocket server URL
 + CLI_MODE=interactive  # interactive | automated
 + &#96;&#96;&#96;
-+ 
++
 + **Mock Server:**
 + &#96;&#96;&#96;bash
 + PORT=3001
 + LOG_LEVEL=debug
 + &#96;&#96;&#96;
-+ 
++
 + ## Architecture Decision Records (ADRs)
-+ 
++
 + ### ADR-001: Stateless Server Design
-+ 
++
 + **Decision:** Servers are completely stateless. All game state stored in Redis.
-+ 
++
 + **Rationale:** Enables horizontal scaling, load balancing, and fault tolerance. Matches user requirement for stateless architecture.
-+ 
++
 + **Consequences:**
 + - Redis becomes single point of state
 + - Network latency for state access
 + - Requires Redis high availability for production
-+ 
++
 + ### ADR-002: Redis for State Synchronization
-+ 
++
 + **Decision:** Use Redis pub/sub for server-to-server synchronization.
-+ 
++
 + **Rationale:** Simple, reliable, matches user requirement. Enables real-time state sync without complex federation protocols.
-+ 
++
 + **Consequences:**
 + - Redis dependency for synchronization
 + - Pub/sub message ordering guaranteed
 + - Efficient for low-latency requirements
-+ 
++
 + ### ADR-003: Native WebSocket (ws) Library
-+ 
++
 + **Decision:** Use &#96;ws&#96; library instead of Socket.io.
-+ 
++
 + **Rationale:** Lightweight, no unnecessary abstractions, better performance, aligns with &quot;simple as possible&quot; requirement.
-+ 
++
 + **Consequences:**
 + - More manual connection management
 + - No automatic reconnection (can implement if needed)
 + - Direct WebSocket protocol control
-+ 
++
 + ### ADR-004: Layered Architecture with SOLID/DRY
-+ 
++
 + **Decision:** Strict layered architecture following SOLID and DRY principles.
-+ 
++
 + **Rationale:** Matches user requirement. Enables testability, maintainability, and clean code practices.
-+ 
++
 + **Consequences:**
 + - More files/structure
 + - Clear separation of concerns
 + - Easy to test each layer independently
-+ 
++
 + ### ADR-005: Interface-Based Design
-+ 
++
 + **Decision:** All dependencies defined as interfaces in domain layer.
-+ 
++
 + **Rationale:** Matches user requirement. Enables dependency inversion, testability, and loose coupling.
-+ 
++
 + **Consequences:**
 + - More interface definitions
 + - Clear contracts between layers
 + - Easy to mock for testing
-+ 
++
 + ### ADR-006: Docker Compose with Nginx Load Balancer
-+ 
++
 + **Decision:** Deploy with Docker Compose, 2 server instances, Nginx load balancer.
-+ 
++
 + **Rationale:** Matches user requirement exactly. Simple, standard solution for development and production.
-+ 
++
 + **Consequences:**
 + - Docker dependency
 + - Nginx configuration needed
 + - Standard load balancing approach
-+ 
++
 + ### ADR-007: TDD Approach
-+ 
++
 + **Decision:** Write tests before implementation (TDD).
-+ 
++
 + **Rationale:** Matches user requirement. Ensures code quality and test coverage.
-+ 
++
 + **Consequences:**
 + - Slower initial development
 + - Higher code quality
 + - Better test coverage
-+ 
++
 + ### ADR-008: TypeScript with Strict Mode
-+ 
++
 + **Decision:** Use TypeScript with strict type checking.
-+ 
++
 + **Rationale:** Type safety, better developer experience, aligns with Clean Code principles.
-+ 
++
 + **Consequences:**
 + - More verbose than JavaScript
 + - Compile-time type checking
 + - Better IDE support
-+ 
++
 + ---
-+ 
++
 + _Generated by BMAD Decision Architecture Workflow v1.0_
 + _Date: 2025-01-27_
 + _For: ofeki_
-+ 
-+ 
++
++
 ```
 
 </details>
@@ -2050,13 +1989,9 @@ Lines added: 680, lines removed: 132
 
 ---
 
-
-
 ---
 
-
 Adding workspace configuration details and updating the project structure:
-
 
 ---
 
@@ -2069,11 +2004,11 @@ Lines added: 130, lines removed: 52
 
 ```diff
 @@ -40,63 +40,141 @@
-  
+
   ## Project Structure
-+ 
++
 + **Monorepo Structure (Parallel Development Enabled):**
-  
+
   &#96;&#96;&#96;
   fusion-tic-tac-toe/
 - ├── src/
@@ -2083,7 +2018,7 @@ Lines added: 130, lines removed: 52
 - │   │   │   ├── Player.ts
 - │   │   │   └── Move.ts
 - │   │   ├── interfaces/
-- │   │   │   ├── IGameRepository.ts
+- │   │   │   ├── game-repository.interface.ts
 - │   │   │   ├── IGameStateService.ts
 - │   │   │   ├── IRedisClient.ts
 - │   │   │   └── IWebSocketHandler.ts
@@ -2092,7 +2027,7 @@ Lines added: 130, lines removed: 52
 - │   │       └── BoardPosition.ts
 - │   ├── application/
 - │   │   ├── services/
-- │   │   │   ├── GameService.ts
+- │   │   │   ├── game.service.ts
 - │   │   │   ├── MoveValidationService.ts
 - │   │   │   └── GameStateService.ts
 - │   │   └── use-cases/
@@ -2128,7 +2063,7 @@ Lines added: 130, lines removed: 52
 + │   ├── shared/                    # Shared contracts and types
 + │   │   ├── src/
 + │   │   │   ├── types/
-+ │   │   │   │   ├── messages.ts    # WebSocket message types
++ │   │   │   │   ├── server-messages.ts    # WebSocket message types
 + │   │   │   │   ├── game.ts        # Game state types
 + │   │   │   │   └── errors.ts      # Error types
 + │   │   │   └── index.ts
@@ -2145,7 +2080,7 @@ Lines added: 130, lines removed: 52
 + │   │   │   │   │   ├── Player.ts
 + │   │   │   │   │   └── Move.ts
 + │   │   │   │   ├── interfaces/
-+ │   │   │   │   │   ├── IGameRepository.ts
++ │   │   │   │   │   ├── GameRepositoryInterface.ts
 + │   │   │   │   │   ├── IGameStateService.ts
 + │   │   │   │   │   ├── IRedisClient.ts
 + │   │   │   │   │   └── IWebSocketHandler.ts
@@ -2154,7 +2089,7 @@ Lines added: 130, lines removed: 52
 + │   │   │   │       └── BoardPosition.ts
 + │   │   │   ├── application/
 + │   │   │   │   ├── services/
-+ │   │   │   │   │   ├── GameService.ts
++ │   │   │   │   │   ├── game.service.ts
 + │   │   │   │   │   ├── MoveValidationService.ts
 + │   │   │   │   │   └── GameStateService.ts
 + │   │   │   │   └── use-cases/
@@ -2240,9 +2175,9 @@ Lines added: 130, lines removed: 52
 + ├── tsconfig.json                 # Root TypeScript config
   └── README.md
 + &#96;&#96;&#96;
-+ 
++
 + **Workspace Configuration:**
-+ 
++
 + Root &#96;package.json&#96; should use npm workspaces:
 + &#96;&#96;&#96;json
 + {
@@ -2261,7 +2196,7 @@ Lines added: 130, lines removed: 52
 +   }
 + }
   &#96;&#96;&#96;
-  
+
 ```
 
 </details>
@@ -2270,13 +2205,9 @@ Lines added: 130, lines removed: 52
 
 ---
 
-
-
 ---
 
-
 Adding a parallel development ADR and a quick reference guide:
-
 
 ---
 
@@ -2291,100 +2222,100 @@ Lines added: 107, lines removed: undefined
 @@ -1359,4 +1359,111 @@
   - Compile-time type checking
   - Better IDE support
-+ 
++
 + ### ADR-009: Parallel Development Architecture
-+ 
++
 + **Decision:** Enable parallel client and server development through shared contracts, mock implementations, and monorepo structure.
-+ 
++
 + **Rationale:** Allows client and server teams to work independently without blocking each other. Reduces integration risk and enables faster development cycles.
-+ 
++
 + **Components:**
 + - Shared types package (&#96;packages/shared&#96;) - Single source of truth for protocol
 + - Mock server (&#96;packages/mock-server&#96;) - Client developers can test without real server
 + - Mock client (&#96;packages/server/tests/mocks&#96;) - Server developers can test without real client
 + - Monorepo structure - All packages in one repository with workspace support
-+ 
++
 + **Consequences:**
 + - More initial setup complexity
 + - Requires discipline to keep shared contracts in sync
 + - Mock implementations must stay aligned with real implementations
 + - Enables independent development and testing
 + - Reduces integration surprises
-+ 
++
 + **Development Workflow:**
 + 1. Define contracts in &#96;packages/shared&#96; first
 + 2. Client team implements against mock server
 + 3. Server team implements against mock client
 + 4. Integration testing when both are ready
 + 5. Contract tests ensure compatibility
-+ 
++
 + ---
-+ 
++
 + ## Quick Reference: Parallel Development
-+ 
++
 + ### For Client Developers
-+ 
++
 + **Start Development:**
 + &#96;&#96;&#96;bash
 + # 1. Install all dependencies
 + npm install
-+ 
++
 + # 2. Build shared types
 + cd packages/shared &amp;&amp; npm run build &amp;&amp; cd ../..
-+ 
++
 + # 3. Start mock server (Terminal 1)
 + cd packages/mock-server
 + npm run dev
-+ 
++
 + # 4. Develop client (Terminal 2)
 + cd packages/client
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Run Tests:**
 + &#96;&#96;&#96;bash
 + cd packages/client
 + npm test              # Unit tests with mocks
 + npm run test:integration  # Integration tests (requires real server)
 + &#96;&#96;&#96;
-+ 
++
 + **Key Files:**
-+ - Protocol types: &#96;packages/shared/src/types/messages.ts&#96;
++ - Protocol types: &#96;packages/shared/src/types/server-messages.ts&#96;
 + - Client interface: &#96;packages/client/src/domain/interfaces/IWebSocketClient.ts&#96;
 + - Mock server: &#96;packages/mock-server/src/MockWebSocketServer.ts&#96;
-+ 
++
 + ### For Server Developers
-+ 
++
 + **Start Development:**
 + &#96;&#96;&#96;bash
 + # 1. Install all dependencies
 + npm install
-+ 
++
 + # 2. Build shared types
 + cd packages/shared &amp;&amp; npm run build &amp;&amp; cd ../..
-+ 
++
 + # 3. Start Redis (Terminal 1)
 + docker-compose up redis
-+ 
++
 + # 4. Develop server (Terminal 2)
 + cd packages/server
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Run Tests:**
 + &#96;&#96;&#96;bash
 + cd packages/server
 + npm test              # Unit tests with MockClient
 + npm run test:integration  # Integration tests (requires Redis)
 + &#96;&#96;&#96;
-+ 
++
 + **Key Files:**
-+ - Protocol types: &#96;packages/shared/src/types/messages.ts&#96;
++ - Protocol types: &#96;packages/shared/src/types/server-messages.ts&#96;
 + - Server interface: &#96;packages/server/src/domain/interfaces/IWebSocketHandler.ts&#96;
 + - Mock client: &#96;packages/server/tests/mocks/MockClient.ts&#96;
-+ 
++
 + ### Contract Changes
-+ 
++
 + **When updating the protocol:**
 + 1. Update types in &#96;packages/shared/src/types/&#96;
 + 2. Run contract tests: &#96;cd packages/shared &amp;&amp; npm test&#96;
@@ -2392,13 +2323,13 @@ Lines added: 107, lines removed: undefined
 + 4. Update mock client to match new protocol
 + 5. Notify other team of changes
 + 6. Both teams update implementations
-+ 
++
 + **Contract Testing:**
 + &#96;&#96;&#96;bash
 + cd packages/shared
 + npm test  # Validates protocol contract
 + &#96;&#96;&#96;
-  
+
   ---
 ```
 
@@ -2407,8 +2338,6 @@ Lines added: 107, lines removed: undefined
 </tool-use>
 
 ---
-
-
 
 ---
 
@@ -2422,47 +2351,44 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
-
-
 ---
 
-
-
 ---
-
 
 Updated the architecture document to support parallel client and server development. Summary:
 
 ## Parallel development architecture
 
 ### 1. Shared contracts package (`packages/shared/`)
+
 - Single source of truth for WebSocket message types
 - Game state types and error codes
 - Contract tests to ensure compatibility
 - Both teams import from this package
 
 ### 2. Mock server (`packages/mock-server/`)
+
 - Standalone WebSocket server implementing the protocol
 - Client developers can work without the real server
 - In-memory state (no Redis needed for client dev)
 - Runs on port 3001 by default
 
 ### 3. Mock client (`packages/server/tests/mocks/`)
+
 - Test utility for server developers
 - Simulates client behavior
 - Enables server testing without the CLI client
 - Supports multiple clients for two-player scenarios
 
 ### 4. Monorepo structure
+
 - All packages in one workspace
 - npm workspaces for dependency management
 - Shared types automatically linked
@@ -2471,18 +2397,22 @@ Updated the architecture document to support parallel client and server developm
 ### 5. Development workflows
 
 **Client developers:**
+
 - Start mock server → Develop client → Test against mock → Integrate with real server when ready
 
 **Server developers:**
+
 - Start Redis → Develop server → Test with MockClient → Integrate with real client when ready
 
 ### 6. Contract-first approach
+
 - Define protocol in `packages/shared` first
 - Both teams implement against the same interfaces
 - Contract tests validate compatibility
 - Changes require updating shared types and notifying the other team
 
 ### Benefits
+
 - No blocking: teams work independently
 - Faster iteration: test against mocks immediately
 - Fewer integration surprises: contracts defined upfront
@@ -2490,6 +2420,7 @@ Updated the architecture document to support parallel client and server developm
 - Easier testing: mocks for both sides
 
 The architecture document now includes:
+
 - Detailed project structure for monorepo
 - Shared types definitions
 - Mock implementations specifications
@@ -2509,14 +2440,10 @@ summary the flows, components and core interfaces
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
-
 
 Extracting flows, components, and core interfaces from the architecture document:
 
-
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
@@ -2527,14 +2454,10 @@ Extracting flows, components, and core interfaces from the architecture document
 
 ---
 
-
-
 ---
-
 
 Reading the rest of the document to capture all interfaces:
 
-
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
@@ -2545,13 +2468,9 @@ Reading the rest of the document to capture all interfaces:
 
 ---
 
-
-
 ---
 
-
 Creating a summary document of flows, components, and core interfaces:
-
 
 ---
 
@@ -2564,29 +2483,29 @@ Lines added: 330, lines removed: 1
 
 ```diff
 @@ -1,1 +1,330 @@
-- 
+-
 + # Architecture Summary: Flows, Components &amp; Core Interfaces
-+ 
++
 + ## System Flows
-+ 
++
 + ### 1. Game Creation Flow
-+ 
++
 + &#96;&#96;&#96;
 + Client → Server: { type: &#39;join&#39;, gameCode: &#39;NEW&#39; }
 + Server → Redis: Create game state with generated code
 + Server → Redis: Publish to channel &#39;game:sync:{gameCode}&#39;
 + Server → Client: { type: &#39;joined&#39;, gameCode, board, status: &#39;waiting&#39;, playerSymbol: &#39;X&#39; }
 + &#96;&#96;&#96;
-+ 
++
 + **Steps:**
 + 1. Client requests new game (gameCode: &#39;NEW&#39; or empty)
 + 2. Server generates unique game code
 + 3. Server creates game state in Redis (&#96;game:{gameCode}&#96;)
 + 4. Server assigns player &#39;X&#39; to client
 + 5. Server sends confirmation with game code and initial state
-+ 
++
 + ### 2. Join Existing Game Flow
-+ 
++
 + &#96;&#96;&#96;
 + Client → Server: { type: &#39;join&#39;, gameCode: &#39;ABC123&#39; }
 + Server → Redis: Check if game exists
@@ -2596,16 +2515,16 @@ Lines added: 330, lines removed: 1
 + Server → Client: { type: &#39;joined&#39;, gameCode, board, status: &#39;playing&#39;, playerSymbol: &#39;O&#39; }
 + Server → All Clients: { type: &#39;update&#39;, gameCode, board, currentPlayer, status: &#39;playing&#39; }
 + &#96;&#96;&#96;
-+ 
++
 + **Steps:**
 + 1. Client sends join request with game code
 + 2. Server validates game exists and has space
 + 3. Server assigns player &#39;O&#39; to second client
 + 4. Server updates game status to &#39;playing&#39;
 + 5. Server broadcasts update to all clients in game
-+ 
++
 + ### 3. Make Move Flow
-+ 
++
 + &#96;&#96;&#96;
 + Client → Server: { type: &#39;move&#39;, gameCode: &#39;ABC123&#39;, row: 1, col: 1 }
 + Server → Application: Validate move (turn, cell empty, game active)
@@ -2614,7 +2533,7 @@ Lines added: 330, lines removed: 1
 + Server → Redis: Publish sync message to &#39;game:sync:{gameCode}&#39;
 + Server → All Clients: { type: &#39;update&#39; | &#39;win&#39; | &#39;draw&#39;, gameCode, board, ... }
 + &#96;&#96;&#96;
-+ 
++
 + **Steps:**
 + 1. Client sends move with coordinates
 + 2. Server validates move (current player&#39;s turn, cell empty, game active)
@@ -2622,9 +2541,9 @@ Lines added: 330, lines removed: 1
 + 4. Server checks for win/draw conditions
 + 5. Server publishes sync message via Redis pub/sub
 + 6. All servers receive sync and broadcast to their connected clients
-+ 
++
 + ### 4. Server-to-Server Synchronization Flow
-+ 
++
 + &#96;&#96;&#96;
 + Server A: Receives move from client
 + Server A → Redis: Update game state (game:{gameCode})
@@ -2634,7 +2553,7 @@ Lines added: 330, lines removed: 1
 + Server B → Server B: Update local cache
 + Server B → Clients: Broadcast update to connected clients
 + &#96;&#96;&#96;
-+ 
++
 + **Steps:**
 + 1. Server A processes move and updates Redis
 + 2. Server A publishes sync message to Redis channel
@@ -2642,9 +2561,9 @@ Lines added: 330, lines removed: 1
 + 4. Server B reads updated state from Redis
 + 5. Server B updates local cache
 + 6. Server B broadcasts to its connected clients
-+ 
++
 + ### 5. WebSocket Connection Lifecycle
-+ 
++
 + &#96;&#96;&#96;
 + 1. Client initiates WebSocket connection
 + 2. Server accepts connection, assigns connection ID
@@ -2655,80 +2574,80 @@ Lines added: 330, lines removed: 1
 + 7. Client disconnects OR game ends
 + 8. Server cleans up connection, unsubscribes from Redis
 + &#96;&#96;&#96;
-+ 
++
 + ## Components by Layer
-+ 
++
 + ### Domain Layer (Pure Business Logic)
-+ 
++
 + **Entities:**
 + - &#96;Game&#96; - Game state entity (board, players, status, winner)
 + - &#96;Player&#96; - Player entity (symbol: X or O)
 + - &#96;Move&#96; - Move entity (position, player, timestamp)
-+ 
++
 + **Value Objects:**
 + - &#96;GameCode&#96; - Unique game identifier
 + - &#96;BoardPosition&#96; - Row/column coordinates (0-2)
-+ 
++
 + **Interfaces (Contracts):**
-+ - &#96;IGameRepository&#96; - Game persistence contract
++ - &#96;GameRepositoryInterface&#96; - Game persistence contract
 + - &#96;IGameStateService&#96; - Game state management contract
 + - &#96;IRedisClient&#96; - Redis operations contract
 + - &#96;IWebSocketHandler&#96; - WebSocket handling contract
-+ 
++
 + ### Application Layer (Use Cases &amp; Services)
-+ 
++
 + **Services:**
 + - &#96;GameService&#96; - Game lifecycle management
 + - &#96;MoveValidationService&#96; - Move validation logic
 + - &#96;GameStateService&#96; - Game state operations
-+ 
++
 + **Use Cases:**
 + - &#96;CreateGameUseCase&#96; - Create new game
 + - &#96;JoinGameUseCase&#96; - Join existing game
 + - &#96;MakeMoveUseCase&#96; - Process player move
 + - &#96;SyncGameStateUseCase&#96; - Synchronize state across servers
-+ 
++
 + ### Infrastructure Layer (External Integrations)
-+ 
++
 + **Redis:**
 + - &#96;RedisClient&#96; - Redis connection and operations
-+ - &#96;RedisGameRepository&#96; - Implements IGameRepository using Redis
-+ 
++ - &#96;RedisGameRepository&#96; - Implements GameRepositoryInterface using Redis
++
 + **WebSocket:**
 + - &#96;WebSocketServer&#96; - WebSocket server setup
 + - &#96;WebSocketHandler&#96; - Implements IWebSocketHandler
-+ 
++
 + **Configuration:**
 + - &#96;EnvironmentConfig&#96; - Environment variable management
-+ 
++
 + ### Presentation Layer (Request/Response Handling)
-+ 
++
 + **Server:**
 + - &#96;GameController&#96; - HTTP endpoints (health checks)
 + - &#96;WebSocketMessageHandler&#96; - Handles incoming WebSocket messages
-+ 
++
 + **Client:**
 + - &#96;GameCLI&#96; - Main CLI interface
 + - &#96;BoardRenderer&#96; - ASCII board display
 + - &#96;InputHandler&#96; - User input parsing
-+ 
++
 + ## Core Interfaces
-+ 
++
 + ### Server-Side Interfaces
-+ 
-+ #### IGameRepository
++
++ #### GameRepositoryInterface
 + &#96;&#96;&#96;typescript
-+ interface IGameRepository {
++ interface GameRepositoryInterface {
 +   create(game: Game): Promise&lt;Game&gt;;
 +   findByCode(gameCode: string): Promise&lt;Game | null&gt;;
 +   update(game: Game): Promise&lt;Game&gt;;
 +   delete(gameCode: string): Promise&lt;void&gt;;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Purpose:** Abstract game persistence
 + **Implementations:** &#96;RedisGameRepository&#96;
-+ 
++
 + #### IGameStateService
 + &#96;&#96;&#96;typescript
 + interface IGameStateService {
@@ -2740,10 +2659,10 @@ Lines added: 330, lines removed: 1
 +   checkDrawCondition(board: BoardCell[][]): boolean;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Purpose:** Game state operations and business rules
 + **Implementations:** Application service layer
-+ 
++
 + #### IRedisClient
 + &#96;&#96;&#96;typescript
 + interface IRedisClient {
@@ -2757,10 +2676,10 @@ Lines added: 330, lines removed: 1
 +   unsubscribe(channel: string): Promise&lt;void&gt;;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Purpose:** Abstract Redis operations
 + **Implementations:** &#96;RedisClient&#96; (ioredis wrapper)
-+ 
++
 + #### IWebSocketHandler
 + &#96;&#96;&#96;typescript
 + interface IWebSocketHandler {
@@ -2771,12 +2690,12 @@ Lines added: 330, lines removed: 1
 +   broadcastToGame(gameCode: string, message: ServerMessage): void;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Purpose:** WebSocket connection and message handling
 + **Implementations:** &#96;WebSocketHandler&#96;
-+ 
++
 + ### Client-Side Interfaces
-+ 
++
 + #### IWebSocketClient
 + &#96;&#96;&#96;typescript
 + interface IWebSocketClient {
@@ -2789,19 +2708,19 @@ Lines added: 330, lines removed: 1
 +   isConnected(): boolean;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Purpose:** Abstract WebSocket client operations
 + **Implementations:** &#96;WebSocketClient&#96; (ws client wrapper)
-+ 
++
 + ### Shared Types (packages/shared)
-+ 
++
 + #### ClientMessage (Client → Server)
 + &#96;&#96;&#96;typescript
-+ type ClientMessage = 
++ type ClientMessage =
 +   | { type: &#39;join&#39;; gameCode: string }
 +   | { type: &#39;move&#39;; gameCode: string; row: number; col: number };
 + &#96;&#96;&#96;
-+ 
++
 + #### ServerMessage (Server → Client)
 + &#96;&#96;&#96;typescript
 + type ServerMessage =
@@ -2811,7 +2730,7 @@ Lines added: 330, lines removed: 1
 +   | { type: &#39;draw&#39;; gameCode: string; board: BoardCell[][] }
 +   | { type: &#39;error&#39;; code: ErrorCode; message: string; details?: unknown };
 + &#96;&#96;&#96;
-+ 
++
 + #### GameState
 + &#96;&#96;&#96;typescript
 + interface GameState {
@@ -2828,9 +2747,9 @@ Lines added: 330, lines removed: 1
 +   updatedAt: Date;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ## Component Interaction Diagram
-+ 
++
 + &#96;&#96;&#96;
 + ┌─────────────┐
 + │   Client    │
@@ -2861,7 +2780,7 @@ Lines added: 330, lines removed: 1
 + │         Domain Layer                        │
 + │  ┌──────────────┐  ┌──────────────────┐  │
 + │  │    Game     │  │   Interfaces      │  │
-+ │  │   Entity    │  │ IGameRepository   │  │
++ │  │   Entity    │  │ GameRepositoryInterface   │  │
 + │  └──────────────┘  └────────┬──────────┘  │
 + └─────────────────────────────┼──────────────┘
 +                               │
@@ -2880,21 +2799,21 @@ Lines added: 330, lines removed: 1
 +     │  Storage) │      │   sub)       │
 +     └───────────┘      └──────────────┘
 + &#96;&#96;&#96;
-+ 
++
 + ## Key Design Principles
-+ 
++
 + 1. **Stateless Servers**: All state in Redis, servers are stateless
 + 2. **Interface-Based Design**: All dependencies defined as interfaces
 + 3. **Layered Architecture**: Domain → Application → Infrastructure → Presentation
 + 4. **SOLID Principles**: Single responsibility, dependency inversion
 + 5. **DRY**: Shared types package prevents duplication
 + 6. **Contract-First**: Shared types define protocol before implementation
-+ 
++
 + ---
-+ 
++
 + _Generated from Architecture Document_
 + _Date: 2025-01-27_
-+ 
++
 ```
 
 </details>
@@ -2902,8 +2821,6 @@ Lines added: 330, lines removed: 1
 </tool-use>
 
 ---
-
-
 
 ---
 
@@ -2917,29 +2834,23 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
-
-
 ---
 
-
-
 ---
-
 
 Created an architecture summary document at `docs/architecture-summary.md` covering:
 
 ## Summary Contents
 
 ### 1. System flows (5 flows)
+
 - Game creation flow — how new games are created
 - Join existing game flow — how players join games
 - Make move flow — move processing and validation
@@ -2947,14 +2858,16 @@ Created an architecture summary document at `docs/architecture-summary.md` cover
 - WebSocket connection lifecycle — connection management
 
 ### 2. Components by layer
+
 - Domain layer: Entities (Game, Player, Move), Value Objects, Interfaces
 - Application layer: Services (GameService, MoveValidationService) and Use Cases
 - Infrastructure layer: Redis client, WebSocket server, configuration
 - Presentation layer: Controllers and handlers for both server and client
 
 ### 3. Core interfaces
+
 - Server-side:
-  - `IGameRepository` — game persistence
+  - `GameRepositoryInterface` — game persistence
   - `IGameStateService` — game state operations
   - `IRedisClient` — Redis operations
   - `IWebSocketHandler` — WebSocket handling
@@ -2966,6 +2879,7 @@ Created an architecture summary document at `docs/architecture-summary.md` cover
   - `GameState` — game state structure
 
 ### 4. Component interaction diagram
+
 Visual representation showing how layers interact and how servers synchronize via Redis.
 
 The summary provides a quick reference for understanding the system architecture, data flows, and interface contracts needed for implementation.
@@ -2982,14 +2896,10 @@ and interface the server exposed to the client
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
-
 
 Adding CLI interfaces for server and client, and the server's exposed interface. Updating the architecture document:
 
-
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
@@ -3008,13 +2918,9 @@ Adding CLI interfaces for server and client, and the server's exposed interface.
 
 ---
 
-
-
 ---
-
 
 Adding CLI interface specifications for the server and client, and the server's exposed interface:
-
 
 ---
 
@@ -3029,33 +2935,33 @@ Lines added: 513, lines removed: undefined
 @@ -601,4 +601,517 @@
   - &#96;move&#96;: Must be current player&#39;s turn
   - &#96;move&#96;: Cell must be empty
-+ 
++
 + ## CLI Interfaces
-+ 
++
 + ### Server CLI Interface
-+ 
++
 + **Location:** &#96;packages/server/&#96;
-+ 
++
 + **Command:** &#96;npm start&#96; or &#96;node dist/index.js&#96;
-+ 
++
 + **Usage:**
 + &#96;&#96;&#96;bash
 + # Development mode
 + cd packages/server
 + npm run dev
-+ 
++
 + # Production mode
 + npm run build
 + npm start
-+ 
++
 + # With custom configuration
 + SERVER_PORT=3001 SERVER_ID=server-a REDIS_HOST=localhost npm start
 + &#96;&#96;&#96;
-+ 
++
 + **Command-Line Options:**
 + &#96;&#96;&#96;bash
 + node dist/index.js [options]
-+ 
++
 + Options:
 +   --port, -p &lt;number&gt;     Server port (default: 3001)
 +   --server-id &lt;string&gt;   Unique server identifier (default: server-1)
@@ -3066,7 +2972,7 @@ Lines added: 513, lines removed: undefined
 +   --help, -h            Show help
 +   --version, -v         Show version
 + &#96;&#96;&#96;
-+ 
++
 + **Environment Variables:**
 + &#96;&#96;&#96;bash
 + SERVER_PORT=3001              # WebSocket server port
@@ -3077,13 +2983,13 @@ Lines added: 513, lines removed: undefined
 + NODE_ENV=production           # Environment: development|production
 + LOG_LEVEL=info                # Logging level
 + &#96;&#96;&#96;
-+ 
++
 + **Example Server Startup:**
 + &#96;&#96;&#96;bash
 + # Server A
 + cd packages/server
 + SERVER_PORT=3001 SERVER_ID=server-a npm start
-+ 
++
 + # Output:
 + # 🚀 Tic-Tac-Toe Server starting...
 + # 📡 WebSocket server listening on port 3001
@@ -3091,12 +2997,12 @@ Lines added: 513, lines removed: undefined
 + # ✅ Server &#39;server-a&#39; ready for connections
 + # 📊 Health check available at http://localhost:3001/health
 + &#96;&#96;&#96;
-+ 
++
 + **Server Health Check Endpoint:**
 + &#96;&#96;&#96;bash
 + # HTTP GET request
 + curl http://localhost:3001/health
-+ 
++
 + # Response:
 + {
 +   &quot;status&quot;: &quot;healthy&quot;,
@@ -3113,7 +3019,7 @@ Lines added: 513, lines removed: undefined
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Server Logs:**
 + &#96;&#96;&#96;
 + [2025-01-27T10:30:00.000Z] INFO: Server &#39;server-a&#39; starting on port 3001
@@ -3125,31 +3031,31 @@ Lines added: 513, lines removed: undefined
 + [2025-01-27T10:30:20.000Z] INFO: Move made: ABC123, player: X, position: (1,1)
 + [2025-01-27T10:30:25.000Z] INFO: Game finished: ABC123, winner: X
 + &#96;&#96;&#96;
-+ 
++
 + ### Client CLI Interface
-+ 
++
 + **Location:** &#96;packages/client/&#96;
-+ 
++
 + **Command:** &#96;npm start&#96; or &#96;node dist/index.js&#96;
-+ 
++
 + **Usage:**
 + &#96;&#96;&#96;bash
 + # Development mode
 + cd packages/client
 + npm run dev
-+ 
++
 + # Production mode
 + npm run build
 + npm start
-+ 
++
 + # With custom server URL
 + SERVER_URL=ws://localhost:3001 npm start
 + &#96;&#96;&#96;
-+ 
++
 + **Command-Line Options:**
 + &#96;&#96;&#96;bash
 + node dist/index.js [options]
-+ 
++
 + Options:
 +   --server-url &lt;url&gt;    WebSocket server URL (default: ws://localhost:3001)
 +   --game-code &lt;code&gt;    Pre-join game with code (optional)
@@ -3157,15 +3063,15 @@ Lines added: 513, lines removed: undefined
 +   --help, -h            Show help
 +   --version, -v        Show version
 + &#96;&#96;&#96;
-+ 
++
 + **Environment Variables:**
 + &#96;&#96;&#96;bash
 + SERVER_URL=ws://localhost:3001  # WebSocket server URL
 + CLI_MODE=interactive            # interactive|automated
 + &#96;&#96;&#96;
-+ 
++
 + **Complete Client CLI Flow:**
-+ 
++
 + &#96;&#96;&#96;
 + ┌─────────────────────────────────────────────────────────┐
 + │           Welcome to Tic-Tac-Toe!                       │
@@ -3176,9 +3082,9 @@ Lines added: 513, lines removed: undefined
 + │                                                         │
 + │  Enter choice: _                                       │
 + └─────────────────────────────────────────────────────────┘
-+ 
++
 + [User selects 1 - Create new game]
-+ 
++
 + ┌─────────────────────────────────────────────────────────┐
 + │  Connecting to server...                                │
 + │  ✓ Connected!                                           │
@@ -3190,9 +3096,9 @@ Lines added: 513, lines removed: undefined
 + │                                                         │
 + │  Waiting for opponent to join...                        │
 + └─────────────────────────────────────────────────────────┘
-+ 
++
 + [Opponent joins]
-+ 
++
 + ┌─────────────────────────────────────────────────────────┐
 + │  ✓ Opponent joined!                                    │
 + │  You are playing as: X                                  │
@@ -3207,9 +3113,9 @@ Lines added: 513, lines removed: undefined
 + │  It&#39;s your turn (X)                                     │
 + │  Enter move (row col): _                               │
 + └─────────────────────────────────────────────────────────┘
-+ 
++
 + [User enters: 1 1]
-+ 
++
 + ┌─────────────────────────────────────────────────────────┐
 + │  Move submitted: (1, 1)                                │
 + │                                                         │
@@ -3222,9 +3128,9 @@ Lines added: 513, lines removed: undefined
 + │                                                         │
 + │  Waiting for opponent&#39;s move...                         │
 + └─────────────────────────────────────────────────────────┘
-+ 
++
 + [Opponent makes move]
-+ 
++
 + ┌─────────────────────────────────────────────────────────┐
 + │  ⚡ Opponent moved!                                     │
 + │                                                         │
@@ -3238,9 +3144,9 @@ Lines added: 513, lines removed: undefined
 + │  It&#39;s your turn (X)                                     │
 + │  Enter move (row col): _                               │
 + └─────────────────────────────────────────────────────────┘
-+ 
++
 + [Game ends with win]
-+ 
++
 + ┌─────────────────────────────────────────────────────────┐
 + │  🎉 Game Over!                                          │
 + │                                                         │
@@ -3256,9 +3162,9 @@ Lines added: 513, lines removed: undefined
 + │  [Press Enter to exit]                                  │
 + └─────────────────────────────────────────────────────────┘
 + &#96;&#96;&#96;
-+ 
++
 + **Error Scenarios:**
-+ 
++
 + &#96;&#96;&#96;
 + ┌─────────────────────────────────────────────────────────┐
 + │  ❌ Error: Connection failed                            │
@@ -3268,7 +3174,7 @@ Lines added: 513, lines removed: undefined
 + │                                                         │
 + │  [Press Enter to retry]                                 │
 + └─────────────────────────────────────────────────────────┘
-+ 
++
 + ┌─────────────────────────────────────────────────────────┐
 + │  ❌ Error: Invalid move                                 │
 + │                                                         │
@@ -3278,7 +3184,7 @@ Lines added: 513, lines removed: undefined
 + │  Please try again.                                      │
 + │  Enter move (row col): _                               │
 + └─────────────────────────────────────────────────────────┘
-+ 
++
 + ┌─────────────────────────────────────────────────────────┐
 + │  ❌ Error: Game not found                               │
 + │                                                         │
@@ -3288,31 +3194,31 @@ Lines added: 513, lines removed: undefined
 + │  [Press Enter to return to menu]                        │
 + └─────────────────────────────────────────────────────────┘
 + &#96;&#96;&#96;
-+ 
++
 + **Input Format:**
 + - Row and column: &#96;1 1&#96; or &#96;1,1&#96; or &#96;1, 1&#96;
 + - Valid range: 0-2 for both row and column
 + - Invalid input shows error and prompts again
-+ 
++
 + **Keyboard Shortcuts:**
 + - &#96;Ctrl+C&#96; - Exit application
 + - &#96;Ctrl+D&#96; - Exit application
 + - &#96;Enter&#96; - Submit input
-+ 
++
 + ### Server API Interface (Exposed to Client)
-+ 
++
 + **Protocol:** WebSocket (ws:// or wss://)
-+ 
++
 + **Connection:**
 + &#96;&#96;&#96;
 + ws://localhost:3001
 + wss://example.com (production with TLS)
 + &#96;&#96;&#96;
-+ 
++
 + **Message Format:** JSON
-+ 
++
 + #### Client → Server Messages
-+ 
++
 + **1. Join Game**
 + &#96;&#96;&#96;typescript
 + {
@@ -3320,16 +3226,16 @@ Lines added: 513, lines removed: undefined
 +   gameCode: string  // Game code to join, or &#39;NEW&#39; to create
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Examples:**
 + &#96;&#96;&#96;json
 + // Create new game
 + { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;NEW&quot; }
-+ 
++
 + // Join existing game
 + { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;ABC123&quot; }
 + &#96;&#96;&#96;
-+ 
++
 + **2. Make Move**
 + &#96;&#96;&#96;typescript
 + {
@@ -3339,7 +3245,7 @@ Lines added: 513, lines removed: undefined
 +   col: number      // 0-2
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -3349,9 +3255,9 @@ Lines added: 513, lines removed: undefined
 +   &quot;col&quot;: 1
 + }
 + &#96;&#96;&#96;
-+ 
++
 + #### Server → Client Messages
-+ 
++
 + **1. Joined Message (Success)**
 + &#96;&#96;&#96;typescript
 + {
@@ -3363,7 +3269,7 @@ Lines added: 513, lines removed: undefined
 +   playerSymbol: &#39;X&#39; | &#39;O&#39;      // Which symbol this client is
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -3379,7 +3285,7 @@ Lines added: 513, lines removed: undefined
 +   &quot;playerSymbol&quot;: &quot;X&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **2. Update Message (Board State Change)**
 + &#96;&#96;&#96;typescript
 + {
@@ -3390,7 +3296,7 @@ Lines added: 513, lines removed: undefined
 +   status: &#39;playing&#39;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -3405,7 +3311,7 @@ Lines added: 513, lines removed: undefined
 +   &quot;status&quot;: &quot;playing&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **3. Win Message (Game Won)**
 + &#96;&#96;&#96;typescript
 + {
@@ -3415,7 +3321,7 @@ Lines added: 513, lines removed: undefined
 +   winner: &#39;X&#39; | &#39;O&#39;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -3429,7 +3335,7 @@ Lines added: 513, lines removed: undefined
 +   &quot;winner&quot;: &quot;X&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **4. Draw Message (Game Tied)**
 + &#96;&#96;&#96;typescript
 + {
@@ -3438,7 +3344,7 @@ Lines added: 513, lines removed: undefined
 +   board: BoardCell[][]
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -3451,7 +3357,7 @@ Lines added: 513, lines removed: undefined
 +   ]
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **5. Error Message**
 + &#96;&#96;&#96;typescript
 + {
@@ -3461,7 +3367,7 @@ Lines added: 513, lines removed: undefined
 +   details?: unknown             // Optional additional context
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Error Codes:**
 + &#96;&#96;&#96;typescript
 + enum ErrorCode {
@@ -3477,7 +3383,7 @@ Lines added: 513, lines removed: undefined
 +   SERVER_ERROR = &#39;SERVER_ERROR&#39;                 // Internal server error
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Error Examples:**
 + &#96;&#96;&#96;json
 + // Invalid move - cell occupied
@@ -3487,7 +3393,7 @@ Lines added: 513, lines removed: undefined
 +   &quot;message&quot;: &quot;Cell already occupied&quot;,
 +   &quot;details&quot;: { &quot;row&quot;: 1, &quot;col&quot;: 1 }
 + }
-+ 
++
 + // Wrong turn
 + {
 +   &quot;type&quot;: &quot;error&quot;,
@@ -3495,7 +3401,7 @@ Lines added: 513, lines removed: undefined
 +   &quot;message&quot;: &quot;It&#39;s not your turn&quot;,
 +   &quot;details&quot;: { &quot;currentPlayer&quot;: &quot;O&quot;, &quot;yourSymbol&quot;: &quot;X&quot; }
 + }
-+ 
++
 + // Game not found
 + {
 +   &quot;type&quot;: &quot;error&quot;,
@@ -3503,46 +3409,46 @@ Lines added: 513, lines removed: undefined
 +   &quot;message&quot;: &quot;Game code &#39;XYZ789&#39; does not exist&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + #### Message Flow Examples
-+ 
++
 + **Complete Game Flow:**
-+ 
++
 + &#96;&#96;&#96;
 + 1. Client connects → WebSocket connection established
-+ 
++
 + 2. Client → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;NEW&quot; }
 +    Server → Client: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, ..., &quot;status&quot;: &quot;waiting&quot;, &quot;playerSymbol&quot;: &quot;X&quot; }
-+ 
++
 + 3. [Second client joins]
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, ..., &quot;status&quot;: &quot;playing&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;joined&quot;, ..., &quot;status&quot;: &quot;playing&quot;, &quot;playerSymbol&quot;: &quot;O&quot; }
-+ 
++
 + 4. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 1, &quot;col&quot;: 1 }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;O&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;O&quot; }
-+ 
++
 + 5. Client 2 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 0, &quot;col&quot;: 0 }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;X&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;X&quot; }
-+ 
++
 + 6. [Game continues...]
-+ 
++
 + 7. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 2, &quot;col&quot;: 0 }
 +    Server → Client 1: { &quot;type&quot;: &quot;win&quot;, &quot;winner&quot;: &quot;X&quot;, ... }
 +    Server → Client 2: { &quot;type&quot;: &quot;win&quot;, &quot;winner&quot;: &quot;X&quot;, ... }
 + &#96;&#96;&#96;
-+ 
++
 + **Connection Handling:**
 + - Server sends ping frames every 30 seconds
 + - Client should respond with pong frames
 + - Connection timeout: 60 seconds of inactivity
 + - Reconnection: Client should reconnect and rejoin game if disconnected
-+ 
++
 + **Rate Limiting:**
 + - Maximum 10 messages per second per connection
 + - Exceeding limit: Server sends error and may disconnect
-  
+
   ## Security Architecture
 ```
 
@@ -3551,8 +3457,6 @@ Lines added: 513, lines removed: undefined
 </tool-use>
 
 ---
-
-
 
 ---
 
@@ -3566,29 +3470,23 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
-
-
 ---
 
-
-
 ---
-
 
 Added CLI interface specifications to the architecture document. Summary:
 
 ## Added sections
 
 ### 1. Server CLI interface
+
 - Command-line usage: how to start the server
 - Command-line options: `--port`, `--server-id`, `--redis-host`, etc.
 - Environment variables: configuration via env vars
@@ -3597,6 +3495,7 @@ Added CLI interface specifications to the architecture document. Summary:
 - Server logs: log format and examples
 
 ### 2. Client CLI interface
+
 - Command-line usage: how to run the client
 - Command-line options: `--server-url`, `--game-code`, `--create`
 - Complete CLI flow: step-by-step user interaction with ASCII art
@@ -3605,6 +3504,7 @@ Added CLI interface specifications to the architecture document. Summary:
 - Keyboard shortcuts: Ctrl+C, Ctrl+D for exit
 
 ### 3. Server API interface (exposed to client)
+
 - Protocol: WebSocket connection details
 - Client → Server messages:
   - `join` — create or join game
@@ -3621,6 +3521,7 @@ Added CLI interface specifications to the architecture document. Summary:
 - Rate limiting: message rate limits
 
 The document now includes:
+
 - How to start and configure the server
 - How users interact with the client
 - The WebSocket API contract between client and server
@@ -3633,27 +3534,17 @@ _**User (2025-11-20 13:18Z)**_
 
 I confused Server does not have cli will run by docker compose
 
-the client should easy start game and join game 
-
-
+the client should easy start game and join game
 
 show me the interface server exposed
-
-
-
-
 
 ---
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Updating the architecture document: removing the server CLI section (server runs via Docker Compose), simplifying the client CLI, and focusing on the server's exposed API interface.
-
 
 ---
 
@@ -3665,13 +3556,9 @@ Updating the architecture document: removing the server CLI section (server runs
 
 ---
 
-
-
 ---
 
-
 Updating the document: removing the server CLI section, simplifying the client CLI, and adding a clear Server API Interface section.
-
 
 ---
 
@@ -3685,40 +3572,40 @@ Lines added: 19, lines removed: 85
 ```diff
 @@ -602,101 +602,35 @@
   - &#96;move&#96;: Cell must be empty
-  
+
 - ## CLI Interfaces
-- 
+-
 - ### Server CLI Interface
-- 
+-
 - **Location:** &#96;packages/server/&#96;
-- 
+-
 - **Command:** &#96;npm start&#96; or &#96;node dist/index.js&#96;
-- 
+-
 - **Usage:**
 + ## Server Deployment
-+ 
++
 + **Note:** Servers run via Docker Compose, not as standalone CLI applications.
-+ 
++
 + **Start all services:**
   &#96;&#96;&#96;bash
 - # Development mode
 - cd packages/server
 - npm run dev
-- 
+-
 - # Production mode
 - npm run build
 - npm start
-- 
+-
 - # With custom configuration
 - SERVER_PORT=3001 SERVER_ID=server-a REDIS_HOST=localhost npm start
 + docker-compose up
   &#96;&#96;&#96;
-  
+
 - **Command-Line Options:**
 + **Start specific services:**
   &#96;&#96;&#96;bash
 - node dist/index.js [options]
-- 
+-
 - Options:
 -   --port, -p &lt;number&gt;     Server port (default: 3001)
 -   --server-id &lt;string&gt;   Unique server identifier (default: server-1)
@@ -3730,7 +3617,7 @@ Lines added: 19, lines removed: 85
 -   --version, -v         Show version
 + docker-compose up redis app1 app2 nginx
   &#96;&#96;&#96;
-  
+
 - **Environment Variables:**
 + **View logs:**
   &#96;&#96;&#96;bash
@@ -3744,14 +3631,14 @@ Lines added: 19, lines removed: 85
 + docker-compose logs -f app1
 + docker-compose logs -f app2
   &#96;&#96;&#96;
-  
+
 - **Example Server Startup:**
 + **Stop services:**
   &#96;&#96;&#96;bash
 - # Server A
 - cd packages/server
 - SERVER_PORT=3001 SERVER_ID=server-a npm start
-- 
+-
 - # Output:
 - # 🚀 Tic-Tac-Toe Server starting...
 - # 📡 WebSocket server listening on port 3001
@@ -3760,12 +3647,12 @@ Lines added: 19, lines removed: 85
 - # 📊 Health check available at http://localhost:3001/health
 + docker-compose down
   &#96;&#96;&#96;
-  
+
 - **Server Health Check Endpoint:**
 - &#96;&#96;&#96;bash
 - # HTTP GET request
 - curl http://localhost:3001/health
-- 
+-
 - # Response:
 - {
 -   &quot;status&quot;: &quot;healthy&quot;,
@@ -3782,7 +3669,7 @@ Lines added: 19, lines removed: 85
 -   }
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Server Logs:**
 - &#96;&#96;&#96;
 - [2025-01-27T10:30:00.000Z] INFO: Server &#39;server-a&#39; starting on port 3001
@@ -3794,15 +3681,15 @@ Lines added: 19, lines removed: 85
 - [2025-01-27T10:30:20.000Z] INFO: Move made: ABC123, player: X, position: (1,1)
 - [2025-01-27T10:30:25.000Z] INFO: Game finished: ABC123, winner: X
 - &#96;&#96;&#96;
-- 
+-
 - ### Client CLI Interface
 + **Server Configuration (via Docker Compose):**
 + - Server instances configured in &#96;docker-compose.yml&#96;
 + - Environment variables set in compose file
 + - No manual server startup required
-+ 
++
 + ## Client CLI Interface
-  
+
   **Location:** &#96;packages/client/&#96;
 ```
 
@@ -3822,9 +3709,9 @@ Lines added: 7, lines removed: 28
 ```diff
 @@ -636,39 +636,18 @@
   **Location:** &#96;packages/client/&#96;
-  
+
 - **Command:** &#96;npm start&#96; or &#96;node dist/index.js&#96;
-- 
+-
 - **Usage:**
 + **Quick Start:**
   &#96;&#96;&#96;bash
@@ -3832,20 +3719,20 @@ Lines added: 7, lines removed: 28
 + # Start the client
   cd packages/client
 - npm run dev
-- 
+-
 - # Production mode
 - npm run build
   npm start
-  
+
 - # With custom server URL
 + # Or with custom server URL
   SERVER_URL=ws://localhost:3001 npm start
   &#96;&#96;&#96;
-  
+
 - **Command-Line Options:**
 - &#96;&#96;&#96;bash
 - node dist/index.js [options]
-- 
+-
 - Options:
 -   --server-url &lt;url&gt;    WebSocket server URL (default: ws://localhost:3001)
 -   --game-code &lt;code&gt;    Pre-join game with code (optional)
@@ -3853,19 +3740,19 @@ Lines added: 7, lines removed: 28
 -   --help, -h            Show help
 -   --version, -v        Show version
 - &#96;&#96;&#96;
-- 
+-
 - **Environment Variables:**
 - &#96;&#96;&#96;bash
 - SERVER_URL=ws://localhost:3001  # WebSocket server URL
 - CLI_MODE=interactive            # interactive|automated
 - &#96;&#96;&#96;
-- 
+-
 - **Complete Client CLI Flow:**
 + **Simple Usage:**
 + The client provides an easy-to-use interface for creating and joining games.
-+ 
++
 + **Client CLI Flow:**
-  
+
   &#96;&#96;&#96;
 ```
 
@@ -3886,52 +3773,52 @@ Lines added: 467, lines removed: undefined
 @@ -1027,4 +1027,471 @@
   - Maximum 10 messages per second per connection
   - Exceeding limit: Server sends error and may disconnect
-+ 
++
 + ## Server API Interface (Exposed to Client)
-+ 
++
 + This section documents the complete interface that the server exposes to clients via WebSocket.
-+ 
++
 + ### Connection
-+ 
++
 + **Protocol:** WebSocket (ws:// or wss://)
-+ 
++
 + **Connection URLs:**
 + &#96;&#96;&#96;
 + ws://localhost:3001  (Server A - direct connection)
 + ws://localhost:3002  (Server B - direct connection)
 + ws://localhost        (Via load balancer - Nginx)
 + &#96;&#96;&#96;
-+ 
++
 + **Connection Process:**
 + 1. Client initiates WebSocket connection
 + 2. Server accepts connection
 + 3. Server assigns connection ID internally
 + 4. Client can now send messages
-+ 
++
 + **Connection Lifecycle:**
 + - Server sends ping frames every 30 seconds
 + - Client should respond with pong frames
 + - Connection timeout: 60 seconds of inactivity
 + - Client should reconnect and rejoin game if disconnected
-+ 
++
 + ### Message Protocol
-+ 
++
 + **Format:** All messages are JSON objects
-+ 
++
 + **Encoding:** UTF-8
-+ 
++
 + **Message Types:**
 + - Client → Server: &#96;join&#96;, &#96;move&#96;
 + - Server → Client: &#96;joined&#96;, &#96;update&#96;, &#96;win&#96;, &#96;draw&#96;, &#96;error&#96;
-+ 
++
 + ---
-+ 
++
 + ### Client → Server Messages
-+ 
++
 + #### 1. Join Game
-+ 
++
 + **Purpose:** Create a new game or join an existing game
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -3939,9 +3826,9 @@ Lines added: 467, lines removed: undefined
 +   gameCode: string  // &#39;NEW&#39; to create, or existing game code to join
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Examples:**
-+ 
++
 + Create new game:
 + &#96;&#96;&#96;json
 + {
@@ -3949,7 +3836,7 @@ Lines added: 467, lines removed: undefined
 +   &quot;gameCode&quot;: &quot;NEW&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Join existing game:
 + &#96;&#96;&#96;json
 + {
@@ -3957,17 +3844,17 @@ Lines added: 467, lines removed: undefined
 +   &quot;gameCode&quot;: &quot;ABC123&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Server Response:**
 + - Success: &#96;joined&#96; message
 + - Error: &#96;error&#96; message with code &#96;GAME_NOT_FOUND&#96; or &#96;GAME_FULL&#96;
-+ 
++
 + ---
-+ 
++
 + #### 2. Make Move
-+ 
++
 + **Purpose:** Place a piece on the board
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -3977,7 +3864,7 @@ Lines added: 467, lines removed: undefined
 +   col: number      // 0-2 (column index)
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -3987,26 +3874,26 @@ Lines added: 467, lines removed: undefined
 +   &quot;col&quot;: 1
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Validation:**
 + - &#96;gameCode&#96; must exist
 + - &#96;row&#96; and &#96;col&#96; must be 0, 1, or 2
 + - Must be current player&#39;s turn
 + - Cell must be empty
 + - Game must be in &#39;playing&#39; status
-+ 
++
 + **Server Response:**
 + - Success: &#96;update&#96;, &#96;win&#96;, or &#96;draw&#96; message
 + - Error: &#96;error&#96; message with appropriate code
-+ 
++
 + ---
-+ 
++
 + ### Server → Client Messages
-+ 
++
 + #### 1. Joined Message
-+ 
++
 + **Purpose:** Confirmation that client successfully joined a game
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4018,7 +3905,7 @@ Lines added: 467, lines removed: undefined
 +   playerSymbol: &#39;X&#39; | &#39;O&#39;      // Which symbol this client is playing as
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4034,18 +3921,18 @@ Lines added: 467, lines removed: undefined
 +   &quot;playerSymbol&quot;: &quot;X&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - After successful &#96;join&#96; message
 + - Sent only to the client that joined
 + - If second player joins, first player receives &#96;update&#96; message
-+ 
++
 + ---
-+ 
++
 + #### 2. Update Message
-+ 
++
 + **Purpose:** Board state has changed (move made, player joined)
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4056,7 +3943,7 @@ Lines added: 467, lines removed: undefined
 +   status: &#39;playing&#39;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4071,19 +3958,19 @@ Lines added: 467, lines removed: undefined
 +   &quot;status&quot;: &quot;playing&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - After a valid move is made
 + - When second player joins (to first player)
 + - Broadcast to all clients in the game
 + - Sent to all servers via Redis pub/sub, then to their clients
-+ 
++
 + ---
-+ 
++
 + #### 3. Win Message
-+ 
++
 + **Purpose:** Game has been won
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4093,7 +3980,7 @@ Lines added: 467, lines removed: undefined
 +   winner: &#39;X&#39; | &#39;O&#39;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4107,18 +3994,18 @@ Lines added: 467, lines removed: undefined
 +   &quot;winner&quot;: &quot;X&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - After a move that creates three in a row
 + - Broadcast to all clients in the game
 + - Game status becomes &#39;finished&#39;
-+ 
++
 + ---
-+ 
++
 + #### 4. Draw Message
-+ 
++
 + **Purpose:** Game ended in a tie
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4127,7 +4014,7 @@ Lines added: 467, lines removed: undefined
 +   board: BoardCell[][]
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4140,18 +4027,18 @@ Lines added: 467, lines removed: undefined
 +   ]
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - When board is full and no winner
 + - Broadcast to all clients in the game
 + - Game status becomes &#39;finished&#39;
-+ 
++
 + ---
-+ 
++
 + #### 5. Error Message
-+ 
++
 + **Purpose:** Indicate an error occurred
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4161,7 +4048,7 @@ Lines added: 467, lines removed: undefined
 +   details?: unknown
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Error Codes:**
 + &#96;&#96;&#96;typescript
 + enum ErrorCode {
@@ -4177,9 +4064,9 @@ Lines added: 467, lines removed: undefined
 +   SERVER_ERROR = &#39;SERVER_ERROR&#39;                 // Internal server error
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Error Examples:**
-+ 
++
 + Cell occupied:
 + &#96;&#96;&#96;json
 + {
@@ -4192,7 +4079,7 @@ Lines added: 467, lines removed: undefined
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Not your turn:
 + &#96;&#96;&#96;json
 + {
@@ -4205,7 +4092,7 @@ Lines added: 467, lines removed: undefined
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Game not found:
 + &#96;&#96;&#96;json
 + {
@@ -4214,7 +4101,7 @@ Lines added: 467, lines removed: undefined
 +   &quot;message&quot;: &quot;Game code &#39;XYZ789&#39; does not exist&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Invalid position:
 + &#96;&#96;&#96;json
 + {
@@ -4227,87 +4114,87 @@ Lines added: 467, lines removed: undefined
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Complete Message Flow Example
-+ 
++
 + **Scenario:** Two players play a complete game
-+ 
++
 + &#96;&#96;&#96;
 + 1. Client 1 connects to ws://localhost:3001
 +    ✓ WebSocket connection established
-+ 
++
 + 2. Client 1 → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;NEW&quot; }
 +    Server → Client 1: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;status&quot;: &quot;waiting&quot;, &quot;playerSymbol&quot;: &quot;X&quot; }
-+ 
++
 + 3. Client 2 connects to ws://localhost:3002
 +    ✓ WebSocket connection established
-+ 
++
 + 4. Client 2 → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;ABC123&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;status&quot;: &quot;playing&quot;, &quot;playerSymbol&quot;: &quot;O&quot; }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
-+ 
++
 + 5. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 1, &quot;col&quot;: 1 }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;O&quot;, &quot;status&quot;: &quot;playing&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;O&quot;, &quot;status&quot;: &quot;playing&quot; }
-+ 
++
 + 6. Client 2 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 0, &quot;col&quot;: 0 }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
-+ 
++
 + 7. [Game continues...]
-+ 
++
 + 8. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 2, &quot;col&quot;: 0 }
 +    Server → Client 1: { &quot;type&quot;: &quot;win&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;winner&quot;: &quot;X&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;win&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;winner&quot;: &quot;X&quot; }
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Error Handling
-+ 
++
 + **Invalid Messages:**
 + - Malformed JSON → &#96;INVALID_MESSAGE&#96; error
 + - Missing required fields → &#96;INVALID_MESSAGE&#96; error
 + - Unknown message type → &#96;INVALID_MESSAGE&#96; error
-+ 
++
 + **Game State Errors:**
 + - Game doesn&#39;t exist → &#96;GAME_NOT_FOUND&#96;
 + - Game full → &#96;GAME_FULL&#96;
 + - Game finished → &#96;GAME_ALREADY_FINISHED&#96;
-+ 
++
 + **Move Validation Errors:**
 + - Not your turn → &#96;NOT_YOUR_TURN&#96;
 + - Cell occupied → &#96;CELL_OCCUPIED&#96;
 + - Invalid position → &#96;INVALID_POSITION&#96;
-+ 
++
 + **Connection Errors:**
 + - Connection lost → Client should reconnect
 + - Server error → &#96;SERVER_ERROR&#96; with details
-+ 
++
 + ---
-+ 
++
 + ### Rate Limiting
-+ 
++
 + **Limits:**
 + - Maximum 10 messages per second per connection
 + - Exceeding limit: Server sends error and may disconnect
-+ 
++
 + **Implementation:**
 + - Server tracks message rate per connection
 + - Rate limit resets every second
 + - Violations logged for monitoring
-+ 
++
 + ---
-+ 
++
 + ### Board State Format
-+ 
++
 + **Board Representation:**
 + - 3x3 array of strings
 + - Values: &#96;&#39;&#39;&#96; (empty), &#96;&#39;X&#39;&#96;, or &#96;&#39;O&#39;&#96;
 + - Indexed as &#96;board[row][col]&#96; where row and col are 0-2
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + [
@@ -4316,7 +4203,7 @@ Lines added: 467, lines removed: undefined
 +   [&quot;O&quot;, &quot;&quot;, &quot;X&quot;]
 + ]
 + &#96;&#96;&#96;
-+ 
++
 + **Visual Representation:**
 + &#96;&#96;&#96;
 +     0   1   2
@@ -4324,36 +4211,36 @@ Lines added: 467, lines removed: undefined
 + 1  [ ] [X] [O]
 + 2  [O] [ ] [X]
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Game Code Format
-+ 
++
 + **Format:** Alphanumeric string, 6 characters
 + **Example:** &#96;ABC123&#96;, &#96;XYZ789&#96;
 + **Generation:** Server generates unique codes
 + **Validation:** Case-sensitive, must match exactly
-+ 
++
 + ---
-+ 
++
 + ### Multi-Server Synchronization
-+ 
++
 + **How it works:**
 + 1. Client connects to Server A or Server B (or via load balancer)
 + 2. Move made on Server A → Updates Redis → Publishes to channel
 + 3. Server B receives notification → Reads updated state → Broadcasts to its clients
 + 4. All clients see updates regardless of which server they&#39;re connected to
-+ 
++
 + **Redis Channels:**
 + - Pattern: &#96;game:sync:{gameCode}&#96;
 + - Message: JSON serialized game state update
 + - All servers subscribe to relevant channels
-+ 
++
 + **State Storage:**
 + - Redis key: &#96;game:{gameCode}&#96;
 + - Format: Hash with game state fields
 + - TTL: 3600 seconds (1 hour)
-  
+
   ## Security Architecture
 ```
 
@@ -4363,13 +4250,9 @@ Lines added: 467, lines removed: undefined
 
 ---
 
-
-
 ---
 
-
 Simplifying the client CLI section:
-
 
 ---
 
@@ -4381,13 +4264,9 @@ Simplifying the client CLI section:
 
 ---
 
-
-
 ---
 
-
 Simplifying the client CLI section:
-
 
 ---
 
@@ -4401,7 +4280,7 @@ Lines added: 1381, lines removed: 1711
 ```diff
 @@ -649,1720 +649,1390 @@
   The client provides an easy-to-use interface for creating and joining games.
-  
+
 - **Client CLI Flow:**
 + **Simple Client Flow:**
 ...
@@ -4414,9 +4293,9 @@ Lines added: 1381, lines removed: 1711
 - │                                                         │
 - │  Enter choice: _                                       │
 - └─────────────────────────────────────────────────────────┘
-- 
+-
 - [User selects 1 - Create new game]
-- 
+-
 - ┌─────────────────────────────────────────────────────────┐
 - │  Connecting to server...                                │
 - │  ✓ Connected!                                           │
@@ -4428,9 +4307,9 @@ Lines added: 1381, lines removed: 1711
 - │                                                         │
 - │  Waiting for opponent to join...                        │
 - └─────────────────────────────────────────────────────────┘
-- 
+-
 - [Opponent joins]
-- 
+-
 - ┌─────────────────────────────────────────────────────────┐
 - │  ✓ Opponent joined!                                    │
 - │  You are playing as: X                                  │
@@ -4445,9 +4324,9 @@ Lines added: 1381, lines removed: 1711
 - │  It&#39;s your turn (X)                                     │
 - │  Enter move (row col): _                               │
 - └─────────────────────────────────────────────────────────┘
-- 
+-
 - [User enters: 1 1]
-- 
+-
 - ┌─────────────────────────────────────────────────────────┐
 - │  Move submitted: (1, 1)                                │
 - │                                                         │
@@ -4460,9 +4339,9 @@ Lines added: 1381, lines removed: 1711
 - │                                                         │
 - │  Waiting for opponent&#39;s move...                         │
 - └─────────────────────────────────────────────────────────┘
-- 
+-
 - [Opponent makes move]
-- 
+-
 - ┌─────────────────────────────────────────────────────────┐
 - │  ⚡ Opponent moved!                                     │
 - │                                                         │
@@ -4476,9 +4355,9 @@ Lines added: 1381, lines removed: 1711
 - │  It&#39;s your turn (X)                                     │
 - │  Enter move (row col): _                               │
 - └─────────────────────────────────────────────────────────┘
-- 
+-
 - [Game ends with win]
-- 
+-
 - ┌─────────────────────────────────────────────────────────┐
 - │  🎉 Game Over!                                          │
 - │                                                         │
@@ -4494,9 +4373,9 @@ Lines added: 1381, lines removed: 1711
 - │  [Press Enter to exit]                                  │
 - └─────────────────────────────────────────────────────────┘
 - &#96;&#96;&#96;
-- 
+-
 - **Error Scenarios:**
-- 
+-
 - &#96;&#96;&#96;
 - ┌─────────────────────────────────────────────────────────┐
 - │  ❌ Error: Connection failed                            │
@@ -4506,7 +4385,7 @@ Lines added: 1381, lines removed: 1711
 - │                                                         │
 - │  [Press Enter to retry]                                 │
 - └─────────────────────────────────────────────────────────┘
-- 
+-
 - ┌─────────────────────────────────────────────────────────┐
 - │  ❌ Error: Invalid move                                 │
 - │                                                         │
@@ -4516,7 +4395,7 @@ Lines added: 1381, lines removed: 1711
 - │  Please try again.                                      │
 - │  Enter move (row col): _                               │
 - └─────────────────────────────────────────────────────────┘
-- 
+-
 - ┌─────────────────────────────────────────────────────────┐
 - │  ❌ Error: Game not found                               │
 - │                                                         │
@@ -4526,31 +4405,31 @@ Lines added: 1381, lines removed: 1711
 - │  [Press Enter to return to menu]                        │
 - └─────────────────────────────────────────────────────────┘
 - &#96;&#96;&#96;
-- 
+-
 - **Input Format:**
 - - Row and column: &#96;1 1&#96; or &#96;1,1&#96; or &#96;1, 1&#96;
 - - Valid range: 0-2 for both row and column
 - - Invalid input shows error and prompts again
-- 
+-
 - **Keyboard Shortcuts:**
 - - &#96;Ctrl+C&#96; - Exit application
 - - &#96;Ctrl+D&#96; - Exit application
 - - &#96;Enter&#96; - Submit input
-- 
+-
 - ### Server API Interface (Exposed to Client)
-- 
+-
 - **Protocol:** WebSocket (ws:// or wss://)
-- 
+-
 - **Connection:**
 - &#96;&#96;&#96;
 - ws://localhost:3001
 - wss://example.com (production with TLS)
 - &#96;&#96;&#96;
-- 
+-
 - **Message Format:** JSON
-- 
+-
 - #### Client → Server Messages
-- 
+-
 - **1. Join Game**
 - &#96;&#96;&#96;typescript
 - {
@@ -4558,16 +4437,16 @@ Lines added: 1381, lines removed: 1711
 -   gameCode: string  // Game code to join, or &#39;NEW&#39; to create
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Examples:**
 - &#96;&#96;&#96;json
 - // Create new game
 - { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;NEW&quot; }
-- 
+-
 - // Join existing game
 - { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;ABC123&quot; }
 - &#96;&#96;&#96;
-- 
+-
 - **2. Make Move**
 - &#96;&#96;&#96;typescript
 - {
@@ -4577,7 +4456,7 @@ Lines added: 1381, lines removed: 1711
 -   col: number      // 0-2
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -4587,9 +4466,9 @@ Lines added: 1381, lines removed: 1711
 -   &quot;col&quot;: 1
 - }
 - &#96;&#96;&#96;
-- 
+-
 - #### Server → Client Messages
-- 
+-
 - **1. Joined Message (Success)**
 - &#96;&#96;&#96;typescript
 - {
@@ -4601,7 +4480,7 @@ Lines added: 1381, lines removed: 1711
 -   playerSymbol: &#39;X&#39; | &#39;O&#39;      // Which symbol this client is
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -4617,7 +4496,7 @@ Lines added: 1381, lines removed: 1711
 -   &quot;playerSymbol&quot;: &quot;X&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **2. Update Message (Board State Change)**
 - &#96;&#96;&#96;typescript
 - {
@@ -4628,7 +4507,7 @@ Lines added: 1381, lines removed: 1711
 -   status: &#39;playing&#39;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -4643,7 +4522,7 @@ Lines added: 1381, lines removed: 1711
 -   &quot;status&quot;: &quot;playing&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **3. Win Message (Game Won)**
 - &#96;&#96;&#96;typescript
 - {
@@ -4653,7 +4532,7 @@ Lines added: 1381, lines removed: 1711
 -   winner: &#39;X&#39; | &#39;O&#39;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -4667,7 +4546,7 @@ Lines added: 1381, lines removed: 1711
 -   &quot;winner&quot;: &quot;X&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **4. Draw Message (Game Tied)**
 - &#96;&#96;&#96;typescript
 - {
@@ -4676,7 +4555,7 @@ Lines added: 1381, lines removed: 1711
 -   board: BoardCell[][]
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -4689,7 +4568,7 @@ Lines added: 1381, lines removed: 1711
 -   ]
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **5. Error Message**
 - &#96;&#96;&#96;typescript
 - {
@@ -4699,7 +4578,7 @@ Lines added: 1381, lines removed: 1711
 -   details?: unknown             // Optional additional context
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Error Codes:**
 - &#96;&#96;&#96;typescript
 - enum ErrorCode {
@@ -4715,7 +4594,7 @@ Lines added: 1381, lines removed: 1711
 -   SERVER_ERROR = &#39;SERVER_ERROR&#39;                 // Internal server error
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Error Examples:**
 - &#96;&#96;&#96;json
 - // Invalid move - cell occupied
@@ -4725,96 +4604,96 @@ Lines added: 1381, lines removed: 1711
 -   &quot;message&quot;: &quot;Cell already occupied&quot;,
 -   &quot;details&quot;: { &quot;row&quot;: 1, &quot;col&quot;: 1 }
 + Welcome to Tic-Tac-Toe!
-+ 
++
 + [1] Create new game
 + [2] Join existing game
 + &gt; 1
-+ 
++
 + ✓ Connected to server
 + 🎮 Game created! Your code: ABC123
 + Share this code with your opponent.
-+ 
++
 + Waiting for opponent...
-+ 
++
 + ✓ Opponent joined! You are X
-+ 
++
 +     0   1   2
 + 0  [ ] [ ] [ ]
 + 1  [ ] [ ] [ ]
 + 2  [ ] [ ] [ ]
-+ 
++
 + Your turn (X): 1 1
-+ 
++
 +     0   1   2
 + 0  [ ] [ ] [ ]
 + 1  [ ] [X] [ ]
 + 2  [ ] [ ] [ ]
-+ 
++
 + Waiting for opponent...
-+ 
++
 + ⚡ Opponent moved!
-+ 
++
 +     0   1   2
 + 0  [O] [ ] [ ]
 + 1  [ ] [X] [ ]
 + 2  [ ] [ ] [ ]
-+ 
++
 + Your turn (X): 0 0
 + ...
 + &#96;&#96;&#96;
-+ 
++
 + **Quick Commands:**
 + - Start client: &#96;npm start&#96; or &#96;npm run dev&#96;
 + - Create game: Select option 1
 + - Join game: Select option 2, enter game code
 + - Make move: Enter &#96;row col&#96; (e.g., &#96;1 1&#96; or &#96;1,1&#96;)
 + - Exit: &#96;Ctrl+C&#96; or &#96;Ctrl+D&#96;
-+ 
++
 + ## Server API Interface (Exposed to Client)
-+ 
++
 + This section documents the complete interface that the server exposes to clients via WebSocket.
-+ 
++
 + ### Connection
-+ 
++
 + **Protocol:** WebSocket (ws:// or wss://)
-+ 
++
 + **Connection URLs:**
 + &#96;&#96;&#96;
 + ws://localhost:3001  (Server A - direct connection)
 + ws://localhost:3002  (Server B - direct connection)
 + ws://localhost        (Via load balancer - Nginx)
 + &#96;&#96;&#96;
-+ 
++
 + **Connection Process:**
 + 1. Client initiates WebSocket connection
 + 2. Server accepts connection
 + 3. Server assigns connection ID internally
 + 4. Client can now send messages
-+ 
++
 + **Connection Lifecycle:**
 + - Server sends ping frames every 30 seconds
 + - Client should respond with pong frames
 + - Connection timeout: 60 seconds of inactivity
 + - Client should reconnect and rejoin game if disconnected
-+ 
++
 + ### Message Protocol
-+ 
++
 + **Format:** All messages are JSON objects
-+ 
++
 + **Encoding:** UTF-8
-+ 
++
 + **Message Types:**
 + - Client → Server: &#96;join&#96;, &#96;move&#96;
 + - Server → Client: &#96;joined&#96;, &#96;update&#96;, &#96;win&#96;, &#96;draw&#96;, &#96;error&#96;
-+ 
++
 + ---
-+ 
++
 + ### Client → Server Messages
-+ 
++
 + #### 1. Join Game
-+ 
++
 + **Purpose:** Create a new game or join an existing game
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4822,9 +4701,9 @@ Lines added: 1381, lines removed: 1711
 +   gameCode: string  // &#39;NEW&#39; to create, or existing game code to join
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Examples:**
-+ 
++
 + Create new game:
 + &#96;&#96;&#96;json
 + {
@@ -4832,7 +4711,7 @@ Lines added: 1381, lines removed: 1711
 +   &quot;gameCode&quot;: &quot;NEW&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Join existing game:
 + &#96;&#96;&#96;json
 + {
@@ -4840,17 +4719,17 @@ Lines added: 1381, lines removed: 1711
 +   &quot;gameCode&quot;: &quot;ABC123&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Server Response:**
 + - Success: &#96;joined&#96; message
 + - Error: &#96;error&#96; message with code &#96;GAME_NOT_FOUND&#96; or &#96;GAME_FULL&#96;
-+ 
++
 + ---
-+ 
++
 + #### 2. Make Move
-+ 
++
 + **Purpose:** Place a piece on the board
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4860,7 +4739,7 @@ Lines added: 1381, lines removed: 1711
 +   col: number      // 0-2 (column index)
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4870,26 +4749,26 @@ Lines added: 1381, lines removed: 1711
 +   &quot;col&quot;: 1
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Validation:**
 + - &#96;gameCode&#96; must exist
 + - &#96;row&#96; and &#96;col&#96; must be 0, 1, or 2
 + - Must be current player&#39;s turn
 + - Cell must be empty
 + - Game must be in &#39;playing&#39; status
-+ 
++
 + **Server Response:**
 + - Success: &#96;update&#96;, &#96;win&#96;, or &#96;draw&#96; message
 + - Error: &#96;error&#96; message with appropriate code
-+ 
++
 + ---
-+ 
++
 + ### Server → Client Messages
-+ 
++
 + #### 1. Joined Message
-+ 
++
 + **Purpose:** Confirmation that client successfully joined a game
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4901,7 +4780,7 @@ Lines added: 1381, lines removed: 1711
 +   playerSymbol: &#39;X&#39; | &#39;O&#39;      // Which symbol this client is playing as
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4917,18 +4796,18 @@ Lines added: 1381, lines removed: 1711
 +   &quot;playerSymbol&quot;: &quot;X&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - After successful &#96;join&#96; message
 + - Sent only to the client that joined
 + - If second player joins, first player receives &#96;update&#96; message
-+ 
++
 + ---
-+ 
++
 + #### 2. Update Message
-+ 
++
 + **Purpose:** Board state has changed (move made, player joined)
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4939,7 +4818,7 @@ Lines added: 1381, lines removed: 1711
 +   status: &#39;playing&#39;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4954,19 +4833,19 @@ Lines added: 1381, lines removed: 1711
 +   &quot;status&quot;: &quot;playing&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - After a valid move is made
 + - When second player joins (to first player)
 + - Broadcast to all clients in the game
 + - Sent to all servers via Redis pub/sub, then to their clients
-+ 
++
 + ---
-+ 
++
 + #### 3. Win Message
-+ 
++
 + **Purpose:** Game has been won
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -4976,7 +4855,7 @@ Lines added: 1381, lines removed: 1711
 +   winner: &#39;X&#39; | &#39;O&#39;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -4990,18 +4869,18 @@ Lines added: 1381, lines removed: 1711
 +   &quot;winner&quot;: &quot;X&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - After a move that creates three in a row
 + - Broadcast to all clients in the game
 + - Game status becomes &#39;finished&#39;
-+ 
++
 + ---
-+ 
++
 + #### 4. Draw Message
-+ 
++
 + **Purpose:** Game ended in a tie
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -5010,7 +4889,7 @@ Lines added: 1381, lines removed: 1711
 +   board: BoardCell[][]
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + {
@@ -5023,18 +4902,18 @@ Lines added: 1381, lines removed: 1711
 +   ]
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **When Sent:**
 + - When board is full and no winner
 + - Broadcast to all clients in the game
 + - Game status becomes &#39;finished&#39;
-+ 
++
 + ---
-+ 
++
 + #### 5. Error Message
-+ 
++
 + **Purpose:** Indicate an error occurred
-+ 
++
 + **Message:**
 + &#96;&#96;&#96;typescript
 + {
@@ -5043,7 +4922,7 @@ Lines added: 1381, lines removed: 1711
 +   message: string,
 +   details?: unknown
 ...
-- 
+-
 - // Wrong turn
 - {
 -   &quot;type&quot;: &quot;error&quot;,
@@ -5051,7 +4930,7 @@ Lines added: 1381, lines removed: 1711
 -   &quot;message&quot;: &quot;It&#39;s not your turn&quot;,
 -   &quot;details&quot;: { &quot;currentPlayer&quot;: &quot;O&quot;, &quot;yourSymbol&quot;: &quot;X&quot; }
 - }
-- 
+-
 - // Game not found
 - {
 -   &quot;type&quot;: &quot;error&quot;,
@@ -5059,91 +4938,91 @@ Lines added: 1381, lines removed: 1711
 -   &quot;message&quot;: &quot;Game code &#39;XYZ789&#39; does not exist&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - #### Message Flow Examples
-- 
+-
 - **Complete Game Flow:**
-- 
+-
 - &#96;&#96;&#96;
 - 1. Client connects → WebSocket connection established
-- 
+-
 - 2. Client → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;NEW&quot; }
 -    Server → Client: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, ..., &quot;status&quot;: &quot;waiting&quot;, &quot;playerSymbol&quot;: &quot;X&quot; }
-- 
+-
 - 3. [Second client joins]
 -    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, ..., &quot;status&quot;: &quot;playing&quot; }
 -    Server → Client 2: { &quot;type&quot;: &quot;joined&quot;, ..., &quot;status&quot;: &quot;playing&quot;, &quot;playerSymbol&quot;: &quot;O&quot; }
-- 
+-
 - 4. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 1, &quot;col&quot;: 1 }
 -    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;O&quot; }
 -    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;O&quot; }
-- 
+-
 - 5. Client 2 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 0, &quot;col&quot;: 0 }
 -    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;X&quot; }
 -    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, ..., &quot;currentPlayer&quot;: &quot;X&quot; }
-- 
+-
 - 6. [Game continues...]
-- 
+-
 - 7. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 2, &quot;col&quot;: 0 }
 -    Server → Client 1: { &quot;type&quot;: &quot;win&quot;, &quot;winner&quot;: &quot;X&quot;, ... }
 -    Server → Client 2: { &quot;type&quot;: &quot;win&quot;, &quot;winner&quot;: &quot;X&quot;, ... }
 - &#96;&#96;&#96;
-- 
+-
 - **Connection Handling:**
 - - Server sends ping frames every 30 seconds
 - - Client should respond with pong frames
 - - Connection timeout: 60 seconds of inactivity
 - - Reconnection: Client should reconnect and rejoin game if disconnected
-- 
+-
 - **Rate Limiting:**
 - - Maximum 10 messages per second per connection
 - - Exceeding limit: Server sends error and may disconnect
-- 
+-
 - ## Server API Interface (Exposed to Client)
-- 
+-
 - This section documents the complete interface that the server exposes to clients via WebSocket.
-- 
+-
 - ### Connection
-- 
+-
 - **Protocol:** WebSocket (ws:// or wss://)
-- 
+-
 - **Connection URLs:**
 - &#96;&#96;&#96;
 - ws://localhost:3001  (Server A - direct connection)
 - ws://localhost:3002  (Server B - direct connection)
 - ws://localhost        (Via load balancer - Nginx)
 - &#96;&#96;&#96;
-- 
+-
 - **Connection Process:**
 - 1. Client initiates WebSocket connection
 - 2. Server accepts connection
 - 3. Server assigns connection ID internally
 - 4. Client can now send messages
-- 
+-
 - **Connection Lifecycle:**
 - - Server sends ping frames every 30 seconds
 - - Client should respond with pong frames
 - - Connection timeout: 60 seconds of inactivity
 - - Client should reconnect and rejoin game if disconnected
-- 
+-
 - ### Message Protocol
-- 
+-
 - **Format:** All messages are JSON objects
-- 
+-
 - **Encoding:** UTF-8
-- 
+-
 - **Message Types:**
 - - Client → Server: &#96;join&#96;, &#96;move&#96;
 - - Server → Client: &#96;joined&#96;, &#96;update&#96;, &#96;win&#96;, &#96;draw&#96;, &#96;error&#96;
-- 
+-
 - ---
-- 
+-
 - ### Client → Server Messages
-- 
+-
 - #### 1. Join Game
-- 
+-
 - **Purpose:** Create a new game or join an existing game
-- 
+-
 - **Message:**
 - &#96;&#96;&#96;typescript
 - {
@@ -5151,9 +5030,9 @@ Lines added: 1381, lines removed: 1711
 -   gameCode: string  // &#39;NEW&#39; to create, or existing game code to join
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Examples:**
-- 
+-
 - Create new game:
 - &#96;&#96;&#96;json
 - {
@@ -5161,7 +5040,7 @@ Lines added: 1381, lines removed: 1711
 -   &quot;gameCode&quot;: &quot;NEW&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - Join existing game:
 - &#96;&#96;&#96;json
 - {
@@ -5169,17 +5048,17 @@ Lines added: 1381, lines removed: 1711
 -   &quot;gameCode&quot;: &quot;ABC123&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Server Response:**
 - - Success: &#96;joined&#96; message
 - - Error: &#96;error&#96; message with code &#96;GAME_NOT_FOUND&#96; or &#96;GAME_FULL&#96;
-- 
+-
 - ---
-- 
+-
 - #### 2. Make Move
-- 
+-
 - **Purpose:** Place a piece on the board
-- 
+-
 - **Message:**
 - &#96;&#96;&#96;typescript
 - {
@@ -5189,7 +5068,7 @@ Lines added: 1381, lines removed: 1711
 -   col: number      // 0-2 (column index)
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -5199,26 +5078,26 @@ Lines added: 1381, lines removed: 1711
 -   &quot;col&quot;: 1
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Validation:**
 - - &#96;gameCode&#96; must exist
 - - &#96;row&#96; and &#96;col&#96; must be 0, 1, or 2
 - - Must be current player&#39;s turn
 - - Cell must be empty
 - - Game must be in &#39;playing&#39; status
-- 
+-
 - **Server Response:**
 - - Success: &#96;update&#96;, &#96;win&#96;, or &#96;draw&#96; message
 - - Error: &#96;error&#96; message with appropriate code
-- 
+-
 - ---
-- 
+-
 - ### Server → Client Messages
-- 
+-
 - #### 1. Joined Message
-- 
+-
 - **Purpose:** Confirmation that client successfully joined a game
-- 
+-
 - **Message:**
 - &#96;&#96;&#96;typescript
 - {
@@ -5230,7 +5109,7 @@ Lines added: 1381, lines removed: 1711
 -   playerSymbol: &#39;X&#39; | &#39;O&#39;      // Which symbol this client is playing as
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -5246,18 +5125,18 @@ Lines added: 1381, lines removed: 1711
 -   &quot;playerSymbol&quot;: &quot;X&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **When Sent:**
 - - After successful &#96;join&#96; message
 - - Sent only to the client that joined
 - - If second player joins, first player receives &#96;update&#96; message
-- 
+-
 - ---
-- 
+-
 - #### 2. Update Message
-- 
+-
 - **Purpose:** Board state has changed (move made, player joined)
-- 
+-
 - **Message:**
 - &#96;&#96;&#96;typescript
 - {
@@ -5268,7 +5147,7 @@ Lines added: 1381, lines removed: 1711
 -   status: &#39;playing&#39;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -5283,19 +5162,19 @@ Lines added: 1381, lines removed: 1711
 -   &quot;status&quot;: &quot;playing&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **When Sent:**
 - - After a valid move is made
 - - When second player joins (to first player)
 - - Broadcast to all clients in the game
 - - Sent to all servers via Redis pub/sub, then to their clients
-- 
+-
 - ---
-- 
+-
 - #### 3. Win Message
-- 
+-
 - **Purpose:** Game has been won
-- 
+-
 - **Message:**
 - &#96;&#96;&#96;typescript
 - {
@@ -5305,7 +5184,7 @@ Lines added: 1381, lines removed: 1711
 -   winner: &#39;X&#39; | &#39;O&#39;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -5319,18 +5198,18 @@ Lines added: 1381, lines removed: 1711
 -   &quot;winner&quot;: &quot;X&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **When Sent:**
 - - After a move that creates three in a row
 - - Broadcast to all clients in the game
 - - Game status becomes &#39;finished&#39;
-- 
+-
 - ---
-- 
+-
 - #### 4. Draw Message
-- 
+-
 - **Purpose:** Game ended in a tie
-- 
+-
 - **Message:**
 - &#96;&#96;&#96;typescript
 - {
@@ -5339,7 +5218,7 @@ Lines added: 1381, lines removed: 1711
 -   board: BoardCell[][]
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - {
@@ -5352,18 +5231,18 @@ Lines added: 1381, lines removed: 1711
 -   ]
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **When Sent:**
 - - When board is full and no winner
 - - Broadcast to all clients in the game
 - - Game status becomes &#39;finished&#39;
-- 
+-
 - ---
-- 
+-
 - #### 5. Error Message
-- 
+-
 - **Purpose:** Indicate an error occurred
-- 
+-
 - **Message:**
 - &#96;&#96;&#96;typescript
 - {
@@ -5373,7 +5252,7 @@ Lines added: 1381, lines removed: 1711
 -   details?: unknown
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Error Codes:**
 - &#96;&#96;&#96;typescript
 - enum ErrorCode {
@@ -5389,9 +5268,9 @@ Lines added: 1381, lines removed: 1711
 -   SERVER_ERROR = &#39;SERVER_ERROR&#39;                 // Internal server error
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **Error Examples:**
-- 
+-
 - Cell occupied:
 - &#96;&#96;&#96;json
 - {
@@ -5404,7 +5283,7 @@ Lines added: 1381, lines removed: 1711
 -   }
 - }
 - &#96;&#96;&#96;
-- 
+-
 - Not your turn:
 - &#96;&#96;&#96;json
 - {
@@ -5417,7 +5296,7 @@ Lines added: 1381, lines removed: 1711
 -   }
 - }
 - &#96;&#96;&#96;
-- 
+-
 - Game not found:
 - &#96;&#96;&#96;json
 - {
@@ -5426,7 +5305,7 @@ Lines added: 1381, lines removed: 1711
 -   &quot;message&quot;: &quot;Game code &#39;XYZ789&#39; does not exist&quot;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - Invalid position:
 - &#96;&#96;&#96;json
 - {
@@ -5439,87 +5318,87 @@ Lines added: 1381, lines removed: 1711
 -   }
 - }
 - &#96;&#96;&#96;
-- 
+-
 - ---
-- 
+-
 - ### Complete Message Flow Example
-- 
+-
 - **Scenario:** Two players play a complete game
-- 
+-
 - &#96;&#96;&#96;
 - 1. Client 1 connects to ws://localhost:3001
 -    ✓ WebSocket connection established
-- 
+-
 - 2. Client 1 → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;NEW&quot; }
 -    Server → Client 1: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;status&quot;: &quot;waiting&quot;, &quot;playerSymbol&quot;: &quot;X&quot; }
-- 
+-
 - 3. Client 2 connects to ws://localhost:3002
 -    ✓ WebSocket connection established
-- 
+-
 - 4. Client 2 → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;ABC123&quot; }
 -    Server → Client 2: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;status&quot;: &quot;playing&quot;, &quot;playerSymbol&quot;: &quot;O&quot; }
 -    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
-- 
+-
 - 5. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 1, &quot;col&quot;: 1 }
 -    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;O&quot;, &quot;status&quot;: &quot;playing&quot; }
 -    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;O&quot;, &quot;status&quot;: &quot;playing&quot; }
-- 
+-
 - 6. Client 2 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 0, &quot;col&quot;: 0 }
 -    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
 -    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
-- 
+-
 - 7. [Game continues...]
-- 
+-
 - 8. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 2, &quot;col&quot;: 0 }
 -    Server → Client 1: { &quot;type&quot;: &quot;win&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;winner&quot;: &quot;X&quot; }
 -    Server → Client 2: { &quot;type&quot;: &quot;win&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;winner&quot;: &quot;X&quot; }
 - &#96;&#96;&#96;
-- 
+-
 - ---
-- 
+-
 - ### Error Handling
-- 
+-
 - **Invalid Messages:**
 - - Malformed JSON → &#96;INVALID_MESSAGE&#96; error
 - - Missing required fields → &#96;INVALID_MESSAGE&#96; error
 - - Unknown message type → &#96;INVALID_MESSAGE&#96; error
-- 
+-
 - **Game State Errors:**
 - - Game doesn&#39;t exist → &#96;GAME_NOT_FOUND&#96;
 - - Game full → &#96;GAME_FULL&#96;
 - - Game finished → &#96;GAME_ALREADY_FINISHED&#96;
-- 
+-
 - **Move Validation Errors:**
 - - Not your turn → &#96;NOT_YOUR_TURN&#96;
 - - Cell occupied → &#96;CELL_OCCUPIED&#96;
 - - Invalid position → &#96;INVALID_POSITION&#96;
-- 
+-
 - **Connection Errors:**
 - - Connection lost → Client should reconnect
 - - Server error → &#96;SERVER_ERROR&#96; with details
-- 
+-
 - ---
-- 
+-
 - ### Rate Limiting
-- 
+-
 - **Limits:**
 - - Maximum 10 messages per second per connection
 - - Exceeding limit: Server sends error and may disconnect
-- 
+-
 - **Implementation:**
 - - Server tracks message rate per connection
 - - Rate limit resets every second
 - - Violations logged for monitoring
-- 
+-
 - ---
-- 
+-
 - ### Board State Format
-- 
+-
 - **Board Representation:**
 - - 3x3 array of strings
 - - Values: &#96;&#39;&#39;&#96; (empty), &#96;&#39;X&#39;&#96;, or &#96;&#39;O&#39;&#96;
 - - Indexed as &#96;board[row][col]&#96; where row and col are 0-2
-- 
+-
 - **Example:**
 - &#96;&#96;&#96;json
 - [
@@ -5528,7 +5407,7 @@ Lines added: 1381, lines removed: 1711
 -   [&quot;O&quot;, &quot;&quot;, &quot;X&quot;]
 - ]
 - &#96;&#96;&#96;
-- 
+-
 - **Visual Representation:**
 - &#96;&#96;&#96;
 -     0   1   2
@@ -5536,37 +5415,37 @@ Lines added: 1381, lines removed: 1711
 - 1  [ ] [X] [O]
 - 2  [O] [ ] [X]
 - &#96;&#96;&#96;
-- 
+-
 - ---
-- 
+-
 - ### Game Code Format
-- 
+-
 - **Format:** Alphanumeric string, 6 characters
 - **Example:** &#96;ABC123&#96;, &#96;XYZ789&#96;
 - **Generation:** Server generates unique codes
 - **Validation:** Case-sensitive, must match exactly
-- 
+-
 - ---
-- 
+-
 - ### Multi-Server Synchronization
-- 
+-
 - **How it works:**
 - 1. Client connects to Server A or Server B (or via load balancer)
 - 2. Move made on Server A → Updates Redis → Publishes to channel
 - 3. Server B receives notification → Reads updated state → Broadcasts to its clients
 - 4. All clients see updates regardless of which server they&#39;re connected to
-- 
+-
 - **Redis Channels:**
 - - Pattern: &#96;game:sync:{gameCode}&#96;
 - - Message: JSON serialized game state update
 - - All servers subscribe to relevant channels
-- 
+-
 - **State Storage:**
 - - Redis key: &#96;game:{gameCode}&#96;
 - - Format: Hash with game state fields
 - - TTL: 3600 seconds (1 hour)
 + &#96;&#96;&#96;
-+ 
++
 + **Error Codes:**
 + &#96;&#96;&#96;typescript
 + enum ErrorCode {
@@ -5582,9 +5461,9 @@ Lines added: 1381, lines removed: 1711
 +   SERVER_ERROR = &#39;SERVER_ERROR&#39;                 // Internal server error
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Error Examples:**
-+ 
++
 + Cell occupied:
 + &#96;&#96;&#96;json
 + {
@@ -5597,7 +5476,7 @@ Lines added: 1381, lines removed: 1711
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Not your turn:
 + &#96;&#96;&#96;json
 + {
@@ -5610,7 +5489,7 @@ Lines added: 1381, lines removed: 1711
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Game not found:
 + &#96;&#96;&#96;json
 + {
@@ -5619,7 +5498,7 @@ Lines added: 1381, lines removed: 1711
 +   &quot;message&quot;: &quot;Game code &#39;XYZ789&#39; does not exist&quot;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + Invalid position:
 + &#96;&#96;&#96;json
 + {
@@ -5632,87 +5511,87 @@ Lines added: 1381, lines removed: 1711
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Complete Message Flow Example
-+ 
++
 + **Scenario:** Two players play a complete game
-+ 
++
 + &#96;&#96;&#96;
 + 1. Client 1 connects to ws://localhost:3001
 +    ✓ WebSocket connection established
-+ 
++
 + 2. Client 1 → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;NEW&quot; }
 +    Server → Client 1: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;status&quot;: &quot;waiting&quot;, &quot;playerSymbol&quot;: &quot;X&quot; }
-+ 
++
 + 3. Client 2 connects to ws://localhost:3002
 +    ✓ WebSocket connection established
-+ 
++
 + 4. Client 2 → Server: { &quot;type&quot;: &quot;join&quot;, &quot;gameCode&quot;: &quot;ABC123&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;joined&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;status&quot;: &quot;playing&quot;, &quot;playerSymbol&quot;: &quot;O&quot; }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
-+ 
++
 + 5. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 1, &quot;col&quot;: 1 }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;O&quot;, &quot;status&quot;: &quot;playing&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;O&quot;, &quot;status&quot;: &quot;playing&quot; }
-+ 
++
 + 6. Client 2 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 0, &quot;col&quot;: 0 }
 +    Server → Client 1: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;update&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;currentPlayer&quot;: &quot;X&quot;, &quot;status&quot;: &quot;playing&quot; }
-+ 
++
 + 7. [Game continues...]
-+ 
++
 + 8. Client 1 → Server: { &quot;type&quot;: &quot;move&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;row&quot;: 2, &quot;col&quot;: 0 }
 +    Server → Client 1: { &quot;type&quot;: &quot;win&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;winner&quot;: &quot;X&quot; }
 +    Server → Client 2: { &quot;type&quot;: &quot;win&quot;, &quot;gameCode&quot;: &quot;ABC123&quot;, &quot;board&quot;: [[...]], &quot;winner&quot;: &quot;X&quot; }
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Error Handling
-+ 
++
 + **Invalid Messages:**
 + - Malformed JSON → &#96;INVALID_MESSAGE&#96; error
 + - Missing required fields → &#96;INVALID_MESSAGE&#96; error
 + - Unknown message type → &#96;INVALID_MESSAGE&#96; error
-+ 
++
 + **Game State Errors:**
 + - Game doesn&#39;t exist → &#96;GAME_NOT_FOUND&#96;
 + - Game full → &#96;GAME_FULL&#96;
 + - Game finished → &#96;GAME_ALREADY_FINISHED&#96;
-+ 
++
 + **Move Validation Errors:**
 + - Not your turn → &#96;NOT_YOUR_TURN&#96;
 + - Cell occupied → &#96;CELL_OCCUPIED&#96;
 + - Invalid position → &#96;INVALID_POSITION&#96;
-+ 
++
 + **Connection Errors:**
 + - Connection lost → Client should reconnect
 + - Server error → &#96;SERVER_ERROR&#96; with details
-+ 
++
 + ---
-+ 
++
 + ### Rate Limiting
-+ 
++
 + **Limits:**
 + - Maximum 10 messages per second per connection
 + - Exceeding limit: Server sends error and may disconnect
-+ 
++
 + **Implementation:**
 + - Server tracks message rate per connection
 + - Rate limit resets every second
 + - Violations logged for monitoring
-+ 
++
 + ---
-+ 
++
 + ### Board State Format
-+ 
++
 + **Board Representation:**
 + - 3x3 array of strings
 + - Values: &#96;&#39;&#39;&#96; (empty), &#96;&#39;X&#39;&#96;, or &#96;&#39;O&#39;&#96;
 + - Indexed as &#96;board[row][col]&#96; where row and col are 0-2
-+ 
++
 + **Example:**
 + &#96;&#96;&#96;json
 + [
@@ -5721,7 +5600,7 @@ Lines added: 1381, lines removed: 1711
 +   [&quot;O&quot;, &quot;&quot;, &quot;X&quot;]
 + ]
 + &#96;&#96;&#96;
-+ 
++
 + **Visual Representation:**
 + &#96;&#96;&#96;
 +     0   1   2
@@ -5729,138 +5608,138 @@ Lines added: 1381, lines removed: 1711
 + 1  [ ] [X] [O]
 + 2  [O] [ ] [X]
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Game Code Format
-+ 
++
 + **Format:** Alphanumeric string, 6 characters
 + **Example:** &#96;ABC123&#96;, &#96;XYZ789&#96;
 + **Generation:** Server generates unique codes
 + **Validation:** Case-sensitive, must match exactly
-+ 
++
 + ---
-+ 
++
 + ### Multi-Server Synchronization
-+ 
++
 + **How it works:**
 + 1. Client connects to Server A or Server B (or via load balancer)
 + 2. Move made on Server A → Updates Redis → Publishes to channel
 + 3. Server B receives notification → Reads updated state → Broadcasts to its clients
 + 4. All clients see updates regardless of which server they&#39;re connected to
-+ 
++
 + **Redis Channels:**
 + - Pattern: &#96;game:sync:{gameCode}&#96;
 + - Message: JSON serialized game state update
 + - All servers subscribe to relevant channels
-+ 
++
 + **State Storage:**
 + - Redis key: &#96;game:{gameCode}&#96;
 + - Format: Hash with game state fields
 + - TTL: 3600 seconds (1 hour)
-+ 
++
 + ## Security Architecture
-+ 
++
 + ### Connection Security
-+ 
++
 + **WebSocket Security:**
 + - Validate origin (if needed for production)
 + - Rate limiting on connection attempts
 + - Connection timeout handling
-+ 
++
 + **Input Validation:**
 + - Validate all message types
 + - Sanitize game codes
 + - Validate board coordinates (0-2 range)
 + - Prevent injection attacks
-+ 
++
 + ### State Security
-+ 
++
 + **Game State Protection:**
 + - Validate moves server-side (never trust client)
 + - Prevent concurrent move conflicts
 + - Ensure turn order enforcement
 + - Validate game code ownership
-+ 
++
 + **Redis Security:**
 + - Use Redis AUTH (password) in production
 + - Namespace keys: &#96;game:{gameCode}&#96;
 + - TTL on all game state keys
 + - Prevent key collision attacks
-+ 
++
 + ## Performance Considerations
-+ 
++
 + ### Real-Time Latency
-+ 
++
 + **Target: &lt; 100ms for state updates**
-+ 
++
 + **Optimizations:**
 + - In-memory caching of active games
 + - Redis pub/sub for immediate propagation
 + - Minimal message payload size
 + - Efficient board state serialization
-+ 
++
 + ### Scalability
-+ 
++
 + **Concurrent Games:**
 + - Redis handles state storage (scales horizontally)
 + - Stateless servers enable horizontal scaling
 + - Load balancer distributes connections
 + - Each server handles subset of games
-+ 
++
 + **Connection Management:**
 + - Efficient WebSocket connection handling
 + - Connection pooling in Redis client
 + - Graceful connection cleanup
-+ 
++
 + ## Deployment Architecture
-+ 
++
 + ### Docker Compose Setup
-+ 
++
 + **Services:**
 + 1. **app1**: Server instance on port 3001
 + 2. **app2**: Server instance on port 3002
 + 3. **redis**: Redis server on port 6379
 + 4. **nginx**: Load balancer on port 80
-+ 
++
 + **Configuration:**
 + - Environment variables for Redis connection
 + - Health check endpoints
 + - Graceful shutdown handling
-+ 
++
 + ### Load Balancing Strategy
-+ 
++
 + **Nginx Configuration:**
 + - Round-robin distribution
 + - Health check integration
 + - WebSocket upgrade support
 + - Sticky sessions (if needed for WebSocket)
-+ 
++
 + **Server Instances:**
 + - Identical configuration
 + - Shared Redis instance
 + - Independent WebSocket servers
 + - Stateless design enables easy scaling
-+ 
++
 + ## Parallel Development Architecture
-+ 
++
 + ### Overview
-+ 
++
 + This architecture enables **parallel development** of client and server by providing:
 + 1. **Shared TypeScript types/interfaces** - Single source of truth for contracts
 + 2. **Mock server** - Client developers can work without real server
 + 3. **Mock client** - Server developers can test without real client
 + 4. **Contract-first development** - Both teams implement against interfaces
-+ 
++
 + ### Project Structure for Parallel Development
-+ 
++
 + &#96;&#96;&#96;
 + fusion-tic-tac-toe/
 + ├── packages/
 + │   ├── shared/                    # Shared contracts and types
 + │   │   ├── src/
 + │   │   │   ├── types/
-+ │   │   │   │   ├── messages.ts    # WebSocket message types
++ │   │   │   │   ├── server-messages.ts    # WebSocket message types
 + │   │   │   │   ├── game.ts        # Game state types
 + │   │   │   │   └── errors.ts      # Error types
 + │   │   │   └── index.ts
@@ -5902,30 +5781,30 @@ Lines added: 1381, lines removed: 1711
 + ├── package.json                   # Root workspace config
 + └── tsconfig.json                  # Root TypeScript config
 + &#96;&#96;&#96;
-+ 
++
 + ### Shared Types Package
-+ 
++
 + **Location:** &#96;packages/shared/src/types/&#96;
-+ 
++
 + **Purpose:** Single source of truth for all message types, game state, and error codes that both client and server must implement.
-+ 
-+ **File: &#96;packages/shared/src/types/messages.ts&#96;**
++
++ **File: &#96;packages/shared/src/types/server-messages.ts&#96;**
 + &#96;&#96;&#96;typescript
 + // Client → Server Messages
 + export interface JoinGameMessage {
 +   type: &#39;join&#39;;
 +   gameCode: string;
 + }
-+ 
++
 + export interface MakeMoveMessage {
 +   type: &#39;move&#39;;
 +   gameCode: string;
 +   row: number;  // 0-2
 +   col: number;  // 0-2
 + }
-+ 
++
 + export type ClientMessage = JoinGameMessage | MakeMoveMessage;
-+ 
++
 + // Server → Client Messages
 + export interface JoinedMessage {
 +   type: &#39;joined&#39;;
@@ -5935,7 +5814,7 @@ Lines added: 1381, lines removed: 1711
 +   status: &#39;waiting&#39; | &#39;playing&#39;;
 +   playerSymbol: &#39;X&#39; | &#39;O&#39;;  // Which symbol this client is
 + }
-+ 
++
 + export interface UpdateMessage {
 +   type: &#39;update&#39;;
 +   gameCode: string;
@@ -5943,49 +5822,49 @@ Lines added: 1381, lines removed: 1711
 +   currentPlayer: &#39;X&#39; | &#39;O&#39;;
 +   status: &#39;playing&#39;;
 + }
-+ 
++
 + export interface WinMessage {
 +   type: &#39;win&#39;;
 +   gameCode: string;
 +   board: BoardCell[][];
 +   winner: &#39;X&#39; | &#39;O&#39;;
 + }
-+ 
++
 + export interface DrawMessage {
 +   type: &#39;draw&#39;;
 +   gameCode: string;
 +   board: BoardCell[][];
 + }
-+ 
++
 + export interface ErrorMessage {
 +   type: &#39;error&#39;;
 +   code: ErrorCode;
 +   message: string;
 +   details?: unknown;
 + }
-+ 
++
 + export type ServerMessage = JoinedMessage | UpdateMessage | WinMessage | DrawMessage | ErrorMessage;
-+ 
++
 + // Type guards
 + export function isClientMessage(msg: unknown): msg is ClientMessage {
 +   return typeof msg === &#39;object&#39; &amp;&amp; msg !== null &amp;&amp; &#39;type&#39; in msg;
 + }
-+ 
++
 + export function isServerMessage(msg: unknown): msg is ServerMessage {
 +   return typeof msg === &#39;object&#39; &amp;&amp; msg !== null &amp;&amp; &#39;type&#39; in msg;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **File: &#96;packages/shared/src/types/game.ts&#96;**
 + &#96;&#96;&#96;typescript
 + export type BoardCell = &#39;&#39; | &#39;X&#39; | &#39;O&#39;;
 + export type PlayerSymbol = &#39;X&#39; | &#39;O&#39;;
 + export type GameStatus = &#39;waiting&#39; | &#39;playing&#39; | &#39;finished&#39;;
-+ 
++
 + export interface Board {
 +   cells: BoardCell[][];  // 3x3 array
 + }
-+ 
++
 + export interface GameState {
 +   gameCode: string;
 +   board: BoardCell[][];
@@ -5999,16 +5878,16 @@ Lines added: 1381, lines removed: 1711
 +   createdAt: Date;
 +   updatedAt: Date;
 + }
-+ 
++
 + export interface BoardPosition {
 +   row: number;  // 0-2
 +   col: number;  // 0-2
 + }
-+ 
++
 + export const BOARD_SIZE = 3;
 + export const EMPTY_CELL: BoardCell = &#39;&#39;;
 + &#96;&#96;&#96;
-+ 
++
 + **File: &#96;packages/shared/src/types/errors.ts&#96;**
 + &#96;&#96;&#96;typescript
 + export enum ErrorCode {
@@ -6023,66 +5902,66 @@ Lines added: 1381, lines removed: 1711
 +   CONNECTION_ERROR = &#39;CONNECTION_ERROR&#39;,
 +   SERVER_ERROR = &#39;SERVER_ERROR&#39;,
 + }
-+ 
++
 + export interface GameError {
 +   code: ErrorCode;
 +   message: string;
 +   details?: unknown;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ### Mock Server for Client Development
-+ 
++
 + **Location:** &#96;packages/mock-server/&#96;
-+ 
++
 + **Purpose:** Standalone WebSocket server that implements the protocol contract. Client developers can use this to develop and test without waiting for server implementation.
-+ 
++
 + **Features:**
 + - Implements exact message protocol from shared types
 + - Simulates game creation, joining, moves, win/draw detection
 + - No Redis dependency (in-memory state)
 + - Single server instance (no multi-server sync needed for client dev)
 + - Configurable port (default: 3001)
-+ 
++
 + **Usage:**
 + &#96;&#96;&#96;bash
 + # Start mock server
 + cd packages/mock-server
 + npm run dev
-+ 
++
 + # Client connects to ws://localhost:3001
 + &#96;&#96;&#96;
-+ 
++
 + **Implementation Contract:**
 + - Must implement all message types from &#96;packages/shared&#96;
 + - Must validate moves according to game rules
 + - Must detect win/draw conditions
 + - Must send appropriate error messages
-+ 
++
 + ### Mock Client for Server Development
-+ 
++
 + **Location:** &#96;packages/server/tests/mocks/MockClient.ts&#96;
-+ 
++
 + **Purpose:** Test utility that simulates client behavior. Server developers can use this to test server logic without building the full CLI client.
-+ 
++
 + **Features:**
 + - Connects via WebSocket
 + - Sends messages according to protocol
 + - Validates server responses
 + - Can simulate multiple clients (for testing two-player scenarios)
-+ 
++
 + **Usage in Tests:**
 + &#96;&#96;&#96;typescript
 + import { MockClient } from &#39;./mocks/MockClient&#39;;
-+ 
++
 + test(&#39;server handles join game&#39;, async () =&gt; {
 +   const client = new MockClient(&#39;ws://localhost:3001&#39;);
 +   await client.connect();
-+   
++
 +   const response = await client.joinGame(&#39;ABC123&#39;);
 +   expect(response.type).toBe(&#39;joined&#39;);
 +   expect(response.gameCode).toBe(&#39;ABC123&#39;);
-+   
++
 +   await client.disconnect();
 + });
 + &#96;&#96;&#96;
@@ -6097,100 +5976,100 @@ Lines added: 1381, lines removed: 1711
 - - Validate origin (if needed for production)
 - - Rate limiting on connection attempts
 - - Connection timeout handling
-- 
+-
 - **Input Validation:**
 - - Validate all message types
 - - Sanitize game codes
 - - Validate board coordinates (0-2 range)
 - - Prevent injection attacks
-- 
+-
 - ### State Security
-- 
+-
 - **Game State Protection:**
 - - Validate moves server-side (never trust client)
 - - Prevent concurrent move conflicts
 - - Ensure turn order enforcement
 - - Validate game code ownership
-- 
+-
 - **Redis Security:**
 - - Use Redis AUTH (password) in production
 - - Namespace keys: &#96;game:{gameCode}&#96;
 - - TTL on all game state keys
 - - Prevent key collision attacks
-- 
+-
 - ## Performance Considerations
-- 
+-
 - ### Real-Time Latency
-- 
+-
 - **Target: &lt; 100ms for state updates**
-- 
+-
 - **Optimizations:**
 - - In-memory caching of active games
 - - Redis pub/sub for immediate propagation
 - - Minimal message payload size
 - - Efficient board state serialization
-- 
+-
 - ### Scalability
-- 
+-
 - **Concurrent Games:**
 - - Redis handles state storage (scales horizontally)
 - - Stateless servers enable horizontal scaling
 - - Load balancer distributes connections
 - - Each server handles subset of games
-- 
+-
 - **Connection Management:**
 - - Efficient WebSocket connection handling
 - - Connection pooling in Redis client
 - - Graceful connection cleanup
-- 
+-
 - ## Deployment Architecture
-- 
+-
 - ### Docker Compose Setup
-- 
+-
 - **Services:**
 - 1. **app1**: Server instance on port 3001
 - 2. **app2**: Server instance on port 3002
 - 3. **redis**: Redis server on port 6379
 - 4. **nginx**: Load balancer on port 80
-- 
+-
 - **Configuration:**
 - - Environment variables for Redis connection
 - - Health check endpoints
 - - Graceful shutdown handling
-- 
+-
 - ### Load Balancing Strategy
-- 
+-
 - **Nginx Configuration:**
 - - Round-robin distribution
 - - Health check integration
 - - WebSocket upgrade support
 - - Sticky sessions (if needed for WebSocket)
-- 
+-
 - **Server Instances:**
 - - Identical configuration
 - - Shared Redis instance
 - - Independent WebSocket servers
 - - Stateless design enables easy scaling
-- 
+-
 - ## Parallel Development Architecture
-- 
+-
 - ### Overview
-- 
+-
 - This architecture enables **parallel development** of client and server by providing:
 - 1. **Shared TypeScript types/interfaces** - Single source of truth for contracts
 - 2. **Mock server** - Client developers can work without real server
 - 3. **Mock client** - Server developers can test without real client
 - 4. **Contract-first development** - Both teams implement against interfaces
-- 
+-
 - ### Project Structure for Parallel Development
-- 
+-
 - &#96;&#96;&#96;
 - fusion-tic-tac-toe/
 - ├── packages/
 - │   ├── shared/                    # Shared contracts and types
 - │   │   ├── src/
 - │   │   │   ├── types/
-- │   │   │   │   ├── messages.ts    # WebSocket message types
+- │   │   │   │   ├── server-messages.ts    # WebSocket message types
 - │   │   │   │   ├── game.ts        # Game state types
 - │   │   │   │   └── errors.ts      # Error types
 - │   │   │   └── index.ts
@@ -6232,30 +6111,30 @@ Lines added: 1381, lines removed: 1711
 - ├── package.json                   # Root workspace config
 - └── tsconfig.json                  # Root TypeScript config
 - &#96;&#96;&#96;
-- 
+-
 - ### Shared Types Package
-- 
+-
 - **Location:** &#96;packages/shared/src/types/&#96;
-- 
+-
 - **Purpose:** Single source of truth for all message types, game state, and error codes that both client and server must implement.
-- 
-- **File: &#96;packages/shared/src/types/messages.ts&#96;**
+-
+- **File: &#96;packages/shared/src/types/server-messages.ts&#96;**
 - &#96;&#96;&#96;typescript
 - // Client → Server Messages
 - export interface JoinGameMessage {
 -   type: &#39;join&#39;;
 -   gameCode: string;
 - }
-- 
+-
 - export interface MakeMoveMessage {
 -   type: &#39;move&#39;;
 -   gameCode: string;
 -   row: number;  // 0-2
 -   col: number;  // 0-2
 - }
-- 
+-
 - export type ClientMessage = JoinGameMessage | MakeMoveMessage;
-- 
+-
 - // Server → Client Messages
 - export interface JoinedMessage {
 -   type: &#39;joined&#39;;
@@ -6265,7 +6144,7 @@ Lines added: 1381, lines removed: 1711
 -   status: &#39;waiting&#39; | &#39;playing&#39;;
 -   playerSymbol: &#39;X&#39; | &#39;O&#39;;  // Which symbol this client is
 - }
-- 
+-
 - export interface UpdateMessage {
 -   type: &#39;update&#39;;
 -   gameCode: string;
@@ -6273,49 +6152,49 @@ Lines added: 1381, lines removed: 1711
 -   currentPlayer: &#39;X&#39; | &#39;O&#39;;
 -   status: &#39;playing&#39;;
 - }
-- 
+-
 - export interface WinMessage {
 -   type: &#39;win&#39;;
 -   gameCode: string;
 -   board: BoardCell[][];
 -   winner: &#39;X&#39; | &#39;O&#39;;
 - }
-- 
+-
 - export interface DrawMessage {
 -   type: &#39;draw&#39;;
 -   gameCode: string;
 -   board: BoardCell[][];
 - }
-- 
+-
 - export interface ErrorMessage {
 -   type: &#39;error&#39;;
 -   code: ErrorCode;
 -   message: string;
 -   details?: unknown;
 - }
-- 
+-
 - export type ServerMessage = JoinedMessage | UpdateMessage | WinMessage | DrawMessage | ErrorMessage;
-- 
+-
 - // Type guards
 - export function isClientMessage(msg: unknown): msg is ClientMessage {
 -   return typeof msg === &#39;object&#39; &amp;&amp; msg !== null &amp;&amp; &#39;type&#39; in msg;
 - }
-- 
+-
 - export function isServerMessage(msg: unknown): msg is ServerMessage {
 -   return typeof msg === &#39;object&#39; &amp;&amp; msg !== null &amp;&amp; &#39;type&#39; in msg;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **File: &#96;packages/shared/src/types/game.ts&#96;**
 - &#96;&#96;&#96;typescript
 - export type BoardCell = &#39;&#39; | &#39;X&#39; | &#39;O&#39;;
 - export type PlayerSymbol = &#39;X&#39; | &#39;O&#39;;
 - export type GameStatus = &#39;waiting&#39; | &#39;playing&#39; | &#39;finished&#39;;
-- 
+-
 - export interface Board {
 -   cells: BoardCell[][];  // 3x3 array
 - }
-- 
+-
 - export interface GameState {
 -   gameCode: string;
 -   board: BoardCell[][];
@@ -6329,16 +6208,16 @@ Lines added: 1381, lines removed: 1711
 -   createdAt: Date;
 -   updatedAt: Date;
 - }
-- 
+-
 - export interface BoardPosition {
 -   row: number;  // 0-2
 -   col: number;  // 0-2
 - }
-- 
+-
 - export const BOARD_SIZE = 3;
 - export const EMPTY_CELL: BoardCell = &#39;&#39;;
 - &#96;&#96;&#96;
-- 
+-
 - **File: &#96;packages/shared/src/types/errors.ts&#96;**
 - &#96;&#96;&#96;typescript
 - export enum ErrorCode {
@@ -6353,27 +6232,27 @@ Lines added: 1381, lines removed: 1711
 -   CONNECTION_ERROR = &#39;CONNECTION_ERROR&#39;,
 -   SERVER_ERROR = &#39;SERVER_ERROR&#39;,
 - }
-- 
+-
 - export interface GameError {
 -   code: ErrorCode;
 -   message: string;
 -   details?: unknown;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - ### Mock Server for Client Development
-- 
+-
 - **Location:** &#96;packages/mock-server/&#96;
-- 
+-
 - **Purpose:** Standalone WebSocket server that implements the protocol contract. Client developers can use this to develop and test without waiting for server implementation.
-- 
+-
 - **Features:**
 - - Implements exact message protocol from shared types
 - - Simulates game creation, joining, moves, win/draw detection
 - - No Redis dependency (in-memory state)
 - - Single server instance (no multi-server sync needed for client dev)
 - - Configurable port (default: 3001)
-- 
+-
 - **Usage:**
 - &#96;&#96;&#96;bash
 - # Start mock server
@@ -6404,7 +6283,7 @@ Lines added: 1381, lines removed: 1711
 + │           ├── BoardRenderer.ts    # ASCII board display
 + │           └── InputHandler.ts    # User input handling
 + &#96;&#96;&#96;
-+ 
++
 + **CLI Client Responsibilities:**
 + - Connect to WebSocket server
 + - Display game board in ASCII format
@@ -6412,129 +6291,129 @@ Lines added: 1381, lines removed: 1711
 + - Handle real-time updates from server
 + - Display game status and results
 + - Handle errors gracefully
-+ 
++
 + **CLI Interface:**
 + &#96;&#96;&#96;
 + &gt; npm run client
-+ 
++
 + Welcome to Tic-Tac-Toe!
-+ 
++
 + [1] Create new game
 + [2] Join existing game
 + &gt; 1
-+ 
++
 + Game created! Your game code is: ABC123
 + Share this code with your opponent.
-+ 
++
 + Waiting for opponent to join...
-+ 
++
 + [Board displays when opponent joins]
-+ 
++
 + Your turn (X):
 + Enter move (row col): 1 1
-+ 
++
 + [Board updates]
 + Waiting for opponent&#39;s move...
-+ 
++
 + [Board updates when opponent moves]
 + Your turn (X):
 + Enter move (row col): 0 0
-+ 
++
 + [Game ends]
 + Game Over! You won!
 + &#96;&#96;&#96;
-+ 
++
 + ### Development Workflow
-+ 
++
 + #### For Client Developers (Working Without Server)
-+ 
++
 + 1. **Install dependencies:**
 +    &#96;&#96;&#96;bash
 +    npm install
 +    &#96;&#96;&#96;
-+ 
++
 + 2. **Start mock server:**
 +    &#96;&#96;&#96;bash
 +    cd packages/mock-server
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + 3. **Develop client against mock server:**
 +    &#96;&#96;&#96;bash
 +    cd packages/client
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + 4. **Run client tests (using mock server):**
 +    &#96;&#96;&#96;bash
 +    cd packages/client
 +    npm test
 +    &#96;&#96;&#96;
-+ 
++
 + 5. **Integration test with real server (when ready):**
 +    &#96;&#96;&#96;bash
 +    # Start real server
 +    cd packages/server
 +    npm run dev
-+ 
++
 +    # Test client against real server
 +    cd packages/client
 +    npm run test:integration
 +    &#96;&#96;&#96;
-+ 
++
 + #### For Server Developers (Working Without Client)
-+ 
++
 + 1. **Install dependencies:**
 +    &#96;&#96;&#96;bash
 +    npm install
 +    &#96;&#96;&#96;
-+ 
++
 + 2. **Start Redis:**
 +    &#96;&#96;&#96;bash
 +    docker-compose up redis
 +    &#96;&#96;&#96;
-+ 
++
 + 3. **Develop server:**
 +    &#96;&#96;&#96;bash
 +    cd packages/server
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + 4. **Run server tests (using MockClient):**
 +    &#96;&#96;&#96;bash
 +    cd packages/server
 +    npm test
 +    &#96;&#96;&#96;
-+ 
++
 + 5. **Manual testing with mock client:**
 +    &#96;&#96;&#96;bash
 +    # In one terminal - start server
 +    cd packages/server
 +    npm run dev
-+ 
++
 +    # In another terminal - use mock client
 +    cd packages/server
 +    npm run test:manual
 +    &#96;&#96;&#96;
-+ 
++
 + 6. **Integration test with real client (when ready):**
 +    &#96;&#96;&#96;bash
 +    # Start server
 +    cd packages/server
 +    npm run dev
-+ 
++
 +    # In another terminal - use real CLI client
 +    cd packages/client
 +    npm run dev
 +    &#96;&#96;&#96;
-+ 
++
 + ### Contract Testing
-+ 
++
 + **Shared Contract Tests:**
 + - Location: &#96;packages/shared/tests/contract.test.ts&#96;
 + - Validates that both client and server implement protocol correctly
 + - Can be run by both teams to ensure compatibility
-+ 
++
 + **Example Contract Test:**
 + &#96;&#96;&#96;typescript
 + describe(&#39;WebSocket Protocol Contract&#39;, () =&gt; {
@@ -6543,13 +6422,13 @@ Lines added: 1381, lines removed: 1711
 +       type: &#39;join&#39;,
 +       gameCode: &#39;ABC123&#39;,
 +     };
-+     
++
 +     // Validate message structure
 +     expect(isClientMessage(message)).toBe(true);
 +     expect(message.type).toBe(&#39;join&#39;);
 +     expect(typeof message.gameCode).toBe(&#39;string&#39;);
 +   });
-+ 
++
 +   it(&#39;server joined message matches client expectation&#39;, () =&gt; {
 +     const message: JoinedMessage = {
 +       type: &#39;joined&#39;,
@@ -6559,16 +6438,16 @@ Lines added: 1381, lines removed: 1711
 +       status: &#39;waiting&#39;,
 +       playerSymbol: &#39;X&#39;,
 +     };
-+     
++
 +     expect(isServerMessage(message)).toBe(true);
 +     expect(message.type).toBe(&#39;joined&#39;);
 +     expect(message.board.length).toBe(3);
 +   });
 + });
 + &#96;&#96;&#96;
-+ 
++
 + ### Interface Contracts
-+ 
++
 + **IWebSocketClient Interface (Client Side):**
 + &#96;&#96;&#96;typescript
 + // packages/client/src/domain/interfaces/IWebSocketClient.ts
@@ -6582,7 +6461,7 @@ Lines added: 1381, lines removed: 1711
 +   isConnected(): boolean;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **IWebSocketHandler Interface (Server Side):**
 + &#96;&#96;&#96;typescript
 + // packages/server/src/domain/interfaces/IWebSocketHandler.ts
@@ -6594,116 +6473,116 @@ Lines added: 1381, lines removed: 1711
 +   broadcastToGame(gameCode: string, message: ServerMessage): void;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ### Development Environment
-+ 
++
 + ### Prerequisites
-+ 
++
 + - Node.js LTS (20.x)
 + - Docker and Docker Compose (for Redis)
 + - npm or yarn
 + - Workspace support (npm workspaces or yarn workspaces)
-+ 
++
 + ### Setup Commands
-+ 
++
 + **Initial Setup:**
 + &#96;&#96;&#96;bash
 + # Install all dependencies (root and all packages)
 + npm install
-+ 
++
 + # Build shared types package
 + cd packages/shared
 + npm run build
-+ 
++
 + # Link shared package to other packages (if using workspaces, automatic)
 + &#96;&#96;&#96;
-+ 
++
 + **Server Development:**
 + &#96;&#96;&#96;bash
 + cd packages/server
-+ 
++
 + # Install dependencies
 + npm install
-+ 
++
 + # Run tests
 + npm test
-+ 
++
 + # Run in development mode
 + npm run dev
-+ 
++
 + # Run with Redis (via Docker Compose)
 + docker-compose up redis
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Client Development:**
 + &#96;&#96;&#96;bash
 + cd packages/client
-+ 
++
 + # Install dependencies
 + npm install
-+ 
++
 + # Run tests
 + npm test
-+ 
++
 + # Run in development mode
 + npm run dev
-+ 
++
 + # Start mock server first (in another terminal)
 + cd ../mock-server
 + npm run dev
-+ 
++
 + # Then run client
 + cd ../client
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Mock Server:**
 + &#96;&#96;&#96;bash
 ...
 - npm run dev
-- 
+-
 - # Client connects to ws://localhost:3001
 - &#96;&#96;&#96;
-- 
+-
 - **Implementation Contract:**
 - - Must implement all message types from &#96;packages/shared&#96;
 - - Must validate moves according to game rules
 - - Must detect win/draw conditions
 - - Must send appropriate error messages
-- 
+-
 - ### Mock Client for Server Development
-- 
+-
 - **Location:** &#96;packages/server/tests/mocks/MockClient.ts&#96;
-- 
+-
 - **Purpose:** Test utility that simulates client behavior. Server developers can use this to test server logic without building the full CLI client.
-- 
+-
 - **Features:**
 - - Connects via WebSocket
 - - Sends messages according to protocol
 - - Validates server responses
 - - Can simulate multiple clients (for testing two-player scenarios)
-- 
+-
 - **Usage in Tests:**
 - &#96;&#96;&#96;typescript
 - import { MockClient } from &#39;./mocks/MockClient&#39;;
-- 
+-
 - test(&#39;server handles join game&#39;, async () =&gt; {
 -   const client = new MockClient(&#39;ws://localhost:3001&#39;);
 -   await client.connect();
--   
+-
 -   const response = await client.joinGame(&#39;ABC123&#39;);
 -   expect(response.type).toBe(&#39;joined&#39;);
 -   expect(response.gameCode).toBe(&#39;ABC123&#39;);
--   
+-
 -   await client.disconnect();
 - });
 - &#96;&#96;&#96;
-- 
+-
 - ### CLI Client Architecture
-- 
+-
 - **Location:** &#96;packages/client/&#96;
-- 
+-
 - **Structure:**
 - &#96;&#96;&#96;
 - packages/client/
@@ -6731,7 +6610,7 @@ Lines added: 1381, lines removed: 1711
 - │           ├── BoardRenderer.ts    # ASCII board display
 - │           └── InputHandler.ts    # User input handling
 - &#96;&#96;&#96;
-- 
+-
 - **CLI Client Responsibilities:**
 - - Connect to WebSocket server
 - - Display game board in ASCII format
@@ -6739,129 +6618,129 @@ Lines added: 1381, lines removed: 1711
 - - Handle real-time updates from server
 - - Display game status and results
 - - Handle errors gracefully
-- 
+-
 - **CLI Interface:**
 - &#96;&#96;&#96;
 - &gt; npm run client
-- 
+-
 - Welcome to Tic-Tac-Toe!
-- 
+-
 - [1] Create new game
 - [2] Join existing game
 - &gt; 1
-- 
+-
 - Game created! Your game code is: ABC123
 - Share this code with your opponent.
-- 
+-
 - Waiting for opponent to join...
-- 
+-
 - [Board displays when opponent joins]
-- 
+-
 - Your turn (X):
 - Enter move (row col): 1 1
-- 
+-
 - [Board updates]
 - Waiting for opponent&#39;s move...
-- 
+-
 - [Board updates when opponent moves]
 - Your turn (X):
 - Enter move (row col): 0 0
-- 
+-
 - [Game ends]
 - Game Over! You won!
 - &#96;&#96;&#96;
-- 
+-
 - ### Development Workflow
-- 
+-
 - #### For Client Developers (Working Without Server)
-- 
+-
 - 1. **Install dependencies:**
 -    &#96;&#96;&#96;bash
 -    npm install
 -    &#96;&#96;&#96;
-- 
+-
 - 2. **Start mock server:**
 -    &#96;&#96;&#96;bash
 -    cd packages/mock-server
 -    npm run dev
 -    &#96;&#96;&#96;
-- 
+-
 - 3. **Develop client against mock server:**
 -    &#96;&#96;&#96;bash
 -    cd packages/client
 -    npm run dev
 -    &#96;&#96;&#96;
-- 
+-
 - 4. **Run client tests (using mock server):**
 -    &#96;&#96;&#96;bash
 -    cd packages/client
 -    npm test
 -    &#96;&#96;&#96;
-- 
+-
 - 5. **Integration test with real server (when ready):**
 -    &#96;&#96;&#96;bash
 -    # Start real server
 -    cd packages/server
 -    npm run dev
-- 
+-
 -    # Test client against real server
 -    cd packages/client
 -    npm run test:integration
 -    &#96;&#96;&#96;
-- 
+-
 - #### For Server Developers (Working Without Client)
-- 
+-
 - 1. **Install dependencies:**
 -    &#96;&#96;&#96;bash
 -    npm install
 -    &#96;&#96;&#96;
-- 
+-
 - 2. **Start Redis:**
 -    &#96;&#96;&#96;bash
 -    docker-compose up redis
 -    &#96;&#96;&#96;
-- 
+-
 - 3. **Develop server:**
 -    &#96;&#96;&#96;bash
 -    cd packages/server
 -    npm run dev
 -    &#96;&#96;&#96;
-- 
+-
 - 4. **Run server tests (using MockClient):**
 -    &#96;&#96;&#96;bash
 -    cd packages/server
 -    npm test
 -    &#96;&#96;&#96;
-- 
+-
 - 5. **Manual testing with mock client:**
 -    &#96;&#96;&#96;bash
 -    # In one terminal - start server
 -    cd packages/server
 -    npm run dev
-- 
+-
 -    # In another terminal - use mock client
 -    cd packages/server
 -    npm run test:manual
 -    &#96;&#96;&#96;
-- 
+-
 - 6. **Integration test with real client (when ready):**
 -    &#96;&#96;&#96;bash
 -    # Start server
 -    cd packages/server
 -    npm run dev
-- 
+-
 -    # In another terminal - use real CLI client
 -    cd packages/client
 -    npm run dev
 -    &#96;&#96;&#96;
-- 
+-
 - ### Contract Testing
-- 
+-
 - **Shared Contract Tests:**
 - - Location: &#96;packages/shared/tests/contract.test.ts&#96;
 - - Validates that both client and server implement protocol correctly
 - - Can be run by both teams to ensure compatibility
-- 
+-
 - **Example Contract Test:**
 - &#96;&#96;&#96;typescript
 - describe(&#39;WebSocket Protocol Contract&#39;, () =&gt; {
@@ -6870,13 +6749,13 @@ Lines added: 1381, lines removed: 1711
 -       type: &#39;join&#39;,
 -       gameCode: &#39;ABC123&#39;,
 -     };
--     
+-
 -     // Validate message structure
 -     expect(isClientMessage(message)).toBe(true);
 -     expect(message.type).toBe(&#39;join&#39;);
 -     expect(typeof message.gameCode).toBe(&#39;string&#39;);
 -   });
-- 
+-
 -   it(&#39;server joined message matches client expectation&#39;, () =&gt; {
 -     const message: JoinedMessage = {
 -       type: &#39;joined&#39;,
@@ -6886,16 +6765,16 @@ Lines added: 1381, lines removed: 1711
 -       status: &#39;waiting&#39;,
 -       playerSymbol: &#39;X&#39;,
 -     };
--     
+-
 -     expect(isServerMessage(message)).toBe(true);
 -     expect(message.type).toBe(&#39;joined&#39;);
 -     expect(message.board.length).toBe(3);
 -   });
 - });
 - &#96;&#96;&#96;
-- 
+-
 - ### Interface Contracts
-- 
+-
 - **IWebSocketClient Interface (Client Side):**
 - &#96;&#96;&#96;typescript
 - // packages/client/src/domain/interfaces/IWebSocketClient.ts
@@ -6909,7 +6788,7 @@ Lines added: 1381, lines removed: 1711
 -   isConnected(): boolean;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - **IWebSocketHandler Interface (Server Side):**
 - &#96;&#96;&#96;typescript
 - // packages/server/src/domain/interfaces/IWebSocketHandler.ts
@@ -6921,103 +6800,103 @@ Lines added: 1381, lines removed: 1711
 -   broadcastToGame(gameCode: string, message: ServerMessage): void;
 - }
 - &#96;&#96;&#96;
-- 
+-
 - ### Development Environment
-- 
+-
 - ### Prerequisites
-- 
+-
 - - Node.js LTS (20.x)
 - - Docker and Docker Compose (for Redis)
 - - npm or yarn
 - - Workspace support (npm workspaces or yarn workspaces)
-- 
+-
 - ### Setup Commands
-- 
+-
 - **Initial Setup:**
 - &#96;&#96;&#96;bash
 - # Install all dependencies (root and all packages)
 - npm install
-- 
+-
 - # Build shared types package
 - cd packages/shared
 - npm run build
-- 
+-
 - # Link shared package to other packages (if using workspaces, automatic)
 - &#96;&#96;&#96;
-- 
+-
 - **Server Development:**
 - &#96;&#96;&#96;bash
 - cd packages/server
-- 
+-
 - # Install dependencies
 - npm install
-- 
+-
 - # Run tests
 - npm test
-- 
+-
 - # Run in development mode
 - npm run dev
-- 
+-
 - # Run with Redis (via Docker Compose)
 - docker-compose up redis
 - npm run dev
 - &#96;&#96;&#96;
-- 
+-
 - **Client Development:**
 - &#96;&#96;&#96;bash
 - cd packages/client
-- 
+-
 - # Install dependencies
 - npm install
-- 
+-
 - # Run tests
 - npm test
-- 
+-
 - # Run in development mode
 - npm run dev
-- 
+-
 - # Start mock server first (in another terminal)
 - cd ../mock-server
 - npm run dev
-- 
+-
 - # Then run client
 - cd ../client
 - npm run dev
 - &#96;&#96;&#96;
-- 
+-
 - **Mock Server:**
 - &#96;&#96;&#96;bash
 - cd packages/mock-server
-- 
+-
 - # Install dependencies
 - npm install
-- 
+-
 - # Run mock server
 - npm run dev
-- 
+-
 - # Runs on ws://localhost:3001 by default
 - &#96;&#96;&#96;
-- 
+-
 - **Full Stack (Integration):**
 - &#96;&#96;&#96;bash
 - # Terminal 1: Start Redis
 - docker-compose up redis
-- 
+-
 - # Terminal 2: Start Server A
 - cd packages/server
 - SERVER_PORT=3001 SERVER_ID=server-a npm run dev
-- 
+-
 - # Terminal 3: Start Server B (optional, for multi-server testing)
 - cd packages/server
 - SERVER_PORT=3002 SERVER_ID=server-b npm run dev
-- 
+-
 - # Terminal 4: Start Client
 - cd packages/client
 - npm run dev
 - &#96;&#96;&#96;
-- 
+-
 - ### Environment Variables
-- 
+-
 - **Server:**
 - &#96;&#96;&#96;bash
 - REDIS_HOST=localhost
@@ -7027,202 +6906,202 @@ Lines added: 1381, lines removed: 1711
 - SERVER_ID=server-a  # Unique identifier
 - NODE_ENV=development
 - &#96;&#96;&#96;
-- 
+-
 - **Client:**
 - &#96;&#96;&#96;bash
 - SERVER_URL=ws://localhost:3001  # WebSocket server URL
 - CLI_MODE=interactive  # interactive | automated
 - &#96;&#96;&#96;
-- 
+-
 - **Mock Server:**
 - &#96;&#96;&#96;bash
 - PORT=3001
 - LOG_LEVEL=debug
 - &#96;&#96;&#96;
-- 
+-
 - ## Architecture Decision Records (ADRs)
-- 
+-
 - ### ADR-001: Stateless Server Design
-- 
+-
 - **Decision:** Servers are completely stateless. All game state stored in Redis.
-- 
+-
 - **Rationale:** Enables horizontal scaling, load balancing, and fault tolerance. Matches user requirement for stateless architecture.
-- 
+-
 - **Consequences:**
 - - Redis becomes single point of state
 - - Network latency for state access
 - - Requires Redis high availability for production
-- 
+-
 - ### ADR-002: Redis for State Synchronization
-- 
+-
 - **Decision:** Use Redis pub/sub for server-to-server synchronization.
-- 
+-
 - **Rationale:** Simple, reliable, matches user requirement. Enables real-time state sync without complex federation protocols.
-- 
+-
 - **Consequences:**
 - - Redis dependency for synchronization
 - - Pub/sub message ordering guaranteed
 - - Efficient for low-latency requirements
-- 
+-
 - ### ADR-003: Native WebSocket (ws) Library
-- 
+-
 - **Decision:** Use &#96;ws&#96; library instead of Socket.io.
-- 
+-
 - **Rationale:** Lightweight, no unnecessary abstractions, better performance, aligns with &quot;simple as possible&quot; requirement.
-- 
+-
 - **Consequences:**
 - - More manual connection management
 - - No automatic reconnection (can implement if needed)
 - - Direct WebSocket protocol control
-- 
+-
 - ### ADR-004: Layered Architecture with SOLID/DRY
-- 
+-
 - **Decision:** Strict layered architecture following SOLID and DRY principles.
-- 
+-
 - **Rationale:** Matches user requirement. Enables testability, maintainability, and clean code practices.
-- 
+-
 - **Consequences:**
 - - More files/structure
 - - Clear separation of concerns
 - - Easy to test each layer independently
-- 
+-
 - ### ADR-005: Interface-Based Design
-- 
+-
 - **Decision:** All dependencies defined as interfaces in domain layer.
-- 
+-
 - **Rationale:** Matches user requirement. Enables dependency inversion, testability, and loose coupling.
-- 
+-
 - **Consequences:**
 - - More interface definitions
 - - Clear contracts between layers
 - - Easy to mock for testing
-- 
+-
 - ### ADR-006: Docker Compose with Nginx Load Balancer
-- 
+-
 - **Decision:** Deploy with Docker Compose, 2 server instances, Nginx load balancer.
-- 
+-
 - **Rationale:** Matches user requirement exactly. Simple, standard solution for development and production.
-- 
+-
 - **Consequences:**
 - - Docker dependency
 - - Nginx configuration needed
 - - Standard load balancing approach
-- 
+-
 - ### ADR-007: TDD Approach
-- 
+-
 - **Decision:** Write tests before implementation (TDD).
-- 
+-
 - **Rationale:** Matches user requirement. Ensures code quality and test coverage.
-- 
+-
 - **Consequences:**
 - - Slower initial development
 - - Higher code quality
 - - Better test coverage
-- 
+-
 - ### ADR-008: TypeScript with Strict Mode
-- 
+-
 - **Decision:** Use TypeScript with strict type checking.
-- 
+-
 - **Rationale:** Type safety, better developer experience, aligns with Clean Code principles.
-- 
+-
 - **Consequences:**
 - - More verbose than JavaScript
 - - Compile-time type checking
 - - Better IDE support
-- 
+-
 - ### ADR-009: Parallel Development Architecture
-- 
+-
 - **Decision:** Enable parallel client and server development through shared contracts, mock implementations, and monorepo structure.
-- 
+-
 - **Rationale:** Allows client and server teams to work independently without blocking each other. Reduces integration risk and enables faster development cycles.
-- 
+-
 - **Components:**
 - - Shared types package (&#96;packages/shared&#96;) - Single source of truth for protocol
 - - Mock server (&#96;packages/mock-server&#96;) - Client developers can test without real server
 - - Mock client (&#96;packages/server/tests/mocks&#96;) - Server developers can test without real client
 - - Monorepo structure - All packages in one repository with workspace support
-- 
+-
 - **Consequences:**
 - - More initial setup complexity
 - - Requires discipline to keep shared contracts in sync
 - - Mock implementations must stay aligned with real implementations
 - - Enables independent development and testing
 - - Reduces integration surprises
-- 
+-
 - **Development Workflow:**
 - 1. Define contracts in &#96;packages/shared&#96; first
 - 2. Client team implements against mock server
 - 3. Server team implements against mock client
 - 4. Integration testing when both are ready
 - 5. Contract tests ensure compatibility
-- 
+-
 - ---
-- 
+-
 - ## Quick Reference: Parallel Development
-- 
+-
 - ### For Client Developers
-- 
+-
 - **Start Development:**
 - &#96;&#96;&#96;bash
 - # 1. Install all dependencies
 - npm install
-- 
+-
 - # 2. Build shared types
 - cd packages/shared &amp;&amp; npm run build &amp;&amp; cd ../..
-- 
+-
 - # 3. Start mock server (Terminal 1)
 - cd packages/mock-server
 - npm run dev
-- 
+-
 - # 4. Develop client (Terminal 2)
 - cd packages/client
 - npm run dev
 - &#96;&#96;&#96;
-- 
+-
 - **Run Tests:**
 - &#96;&#96;&#96;bash
 - cd packages/client
 - npm test              # Unit tests with mocks
 - npm run test:integration  # Integration tests (requires real server)
 - &#96;&#96;&#96;
-- 
+-
 - **Key Files:**
-- - Protocol types: &#96;packages/shared/src/types/messages.ts&#96;
+- - Protocol types: &#96;packages/shared/src/types/server-messages.ts&#96;
 - - Client interface: &#96;packages/client/src/domain/interfaces/IWebSocketClient.ts&#96;
 - - Mock server: &#96;packages/mock-server/src/MockWebSocketServer.ts&#96;
-- 
+-
 - ### For Server Developers
-- 
+-
 - **Start Development:**
 - &#96;&#96;&#96;bash
 - # 1. Install all dependencies
 - npm install
-- 
+-
 - # 2. Build shared types
 - cd packages/shared &amp;&amp; npm run build &amp;&amp; cd ../..
-- 
+-
 - # 3. Start Redis (Terminal 1)
 - docker-compose up redis
-- 
+-
 - # 4. Develop server (Terminal 2)
 - cd packages/server
 - npm run dev
 - &#96;&#96;&#96;
-- 
+-
 - **Run Tests:**
 - &#96;&#96;&#96;bash
 - cd packages/server
 - npm test              # Unit tests with MockClient
 - npm run test:integration  # Integration tests (requires Redis)
 - &#96;&#96;&#96;
-- 
+-
 - **Key Files:**
-- - Protocol types: &#96;packages/shared/src/types/messages.ts&#96;
+- - Protocol types: &#96;packages/shared/src/types/server-messages.ts&#96;
 - - Server interface: &#96;packages/server/src/domain/interfaces/IWebSocketHandler.ts&#96;
 - - Mock client: &#96;packages/server/tests/mocks/MockClient.ts&#96;
-- 
+-
 - ### Contract Changes
-- 
+-
 - **When updating the protocol:**
 - 1. Update types in &#96;packages/shared/src/types/&#96;
 - 2. Run contract tests: &#96;cd packages/shared &amp;&amp; npm test&#96;
@@ -7230,50 +7109,50 @@ Lines added: 1381, lines removed: 1711
 - 4. Update mock client to match new protocol
 - 5. Notify other team of changes
 - 6. Both teams update implementations
-- 
+-
 - **Contract Testing:**
 - &#96;&#96;&#96;bash
 - cd packages/shared
 - npm test  # Validates protocol contract
 - &#96;&#96;&#96;
-- 
+-
 - ---
-- 
+-
 - _Generated by BMAD Decision Architecture Workflow v1.0_
 - _Date: 2025-01-27_
 - _For: ofeki_
-- 
-- 
-+ 
+-
+-
++
 + # Install dependencies
 + npm install
-+ 
++
 + # Run mock server
 + npm run dev
-+ 
++
 + # Runs on ws://localhost:3001 by default
 + &#96;&#96;&#96;
-+ 
++
 + **Full Stack (Integration):**
 + &#96;&#96;&#96;bash
 + # Terminal 1: Start Redis
 + docker-compose up redis
-+ 
++
 + # Terminal 2: Start Server A
 + cd packages/server
 + SERVER_PORT=3001 SERVER_ID=server-a npm run dev
-+ 
++
 + # Terminal 3: Start Server B (optional, for multi-server testing)
 + cd packages/server
 + SERVER_PORT=3002 SERVER_ID=server-b npm run dev
-+ 
++
 + # Terminal 4: Start Client
 + cd packages/client
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + ### Environment Variables
-+ 
++
 + **Server:**
 + &#96;&#96;&#96;bash
 + REDIS_HOST=localhost
@@ -7283,202 +7162,202 @@ Lines added: 1381, lines removed: 1711
 + SERVER_ID=server-a  # Unique identifier
 + NODE_ENV=development
 + &#96;&#96;&#96;
-+ 
++
 + **Client:**
 + &#96;&#96;&#96;bash
 + SERVER_URL=ws://localhost:3001  # WebSocket server URL
 + CLI_MODE=interactive  # interactive | automated
 + &#96;&#96;&#96;
-+ 
++
 + **Mock Server:**
 + &#96;&#96;&#96;bash
 + PORT=3001
 + LOG_LEVEL=debug
 + &#96;&#96;&#96;
-+ 
++
 + ## Architecture Decision Records (ADRs)
-+ 
++
 + ### ADR-001: Stateless Server Design
-+ 
++
 + **Decision:** Servers are completely stateless. All game state stored in Redis.
-+ 
++
 + **Rationale:** Enables horizontal scaling, load balancing, and fault tolerance. Matches user requirement for stateless architecture.
-+ 
++
 + **Consequences:**
 + - Redis becomes single point of state
 + - Network latency for state access
 + - Requires Redis high availability for production
-+ 
++
 + ### ADR-002: Redis for State Synchronization
-+ 
++
 + **Decision:** Use Redis pub/sub for server-to-server synchronization.
-+ 
++
 + **Rationale:** Simple, reliable, matches user requirement. Enables real-time state sync without complex federation protocols.
-+ 
++
 + **Consequences:**
 + - Redis dependency for synchronization
 + - Pub/sub message ordering guaranteed
 + - Efficient for low-latency requirements
-+ 
++
 + ### ADR-003: Native WebSocket (ws) Library
-+ 
++
 + **Decision:** Use &#96;ws&#96; library instead of Socket.io.
-+ 
++
 + **Rationale:** Lightweight, no unnecessary abstractions, better performance, aligns with &quot;simple as possible&quot; requirement.
-+ 
++
 + **Consequences:**
 + - More manual connection management
 + - No automatic reconnection (can implement if needed)
 + - Direct WebSocket protocol control
-+ 
++
 + ### ADR-004: Layered Architecture with SOLID/DRY
-+ 
++
 + **Decision:** Strict layered architecture following SOLID and DRY principles.
-+ 
++
 + **Rationale:** Matches user requirement. Enables testability, maintainability, and clean code practices.
-+ 
++
 + **Consequences:**
 + - More files/structure
 + - Clear separation of concerns
 + - Easy to test each layer independently
-+ 
++
 + ### ADR-005: Interface-Based Design
-+ 
++
 + **Decision:** All dependencies defined as interfaces in domain layer.
-+ 
++
 + **Rationale:** Matches user requirement. Enables dependency inversion, testability, and loose coupling.
-+ 
++
 + **Consequences:**
 + - More interface definitions
 + - Clear contracts between layers
 + - Easy to mock for testing
-+ 
++
 + ### ADR-006: Docker Compose with Nginx Load Balancer
-+ 
++
 + **Decision:** Deploy with Docker Compose, 2 server instances, Nginx load balancer.
-+ 
++
 + **Rationale:** Matches user requirement exactly. Simple, standard solution for development and production.
-+ 
++
 + **Consequences:**
 + - Docker dependency
 + - Nginx configuration needed
 + - Standard load balancing approach
-+ 
++
 + ### ADR-007: TDD Approach
-+ 
++
 + **Decision:** Write tests before implementation (TDD).
-+ 
++
 + **Rationale:** Matches user requirement. Ensures code quality and test coverage.
-+ 
++
 + **Consequences:**
 + - Slower initial development
 + - Higher code quality
 + - Better test coverage
-+ 
++
 + ### ADR-008: TypeScript with Strict Mode
-+ 
++
 + **Decision:** Use TypeScript with strict type checking.
-+ 
++
 + **Rationale:** Type safety, better developer experience, aligns with Clean Code principles.
-+ 
++
 + **Consequences:**
 + - More verbose than JavaScript
 + - Compile-time type checking
 + - Better IDE support
-+ 
++
 + ### ADR-009: Parallel Development Architecture
-+ 
++
 + **Decision:** Enable parallel client and server development through shared contracts, mock implementations, and monorepo structure.
-+ 
++
 + **Rationale:** Allows client and server teams to work independently without blocking each other. Reduces integration risk and enables faster development cycles.
-+ 
++
 + **Components:**
 + - Shared types package (&#96;packages/shared&#96;) - Single source of truth for protocol
 + - Mock server (&#96;packages/mock-server&#96;) - Client developers can test without real server
 + - Mock client (&#96;packages/server/tests/mocks&#96;) - Server developers can test without real client
 + - Monorepo structure - All packages in one repository with workspace support
-+ 
++
 + **Consequences:**
 + - More initial setup complexity
 + - Requires discipline to keep shared contracts in sync
 + - Mock implementations must stay aligned with real implementations
 + - Enables independent development and testing
 + - Reduces integration surprises
-+ 
++
 + **Development Workflow:**
 + 1. Define contracts in &#96;packages/shared&#96; first
 + 2. Client team implements against mock server
 + 3. Server team implements against mock client
 + 4. Integration testing when both are ready
 + 5. Contract tests ensure compatibility
-+ 
++
 + ---
-+ 
++
 + ## Quick Reference: Parallel Development
-+ 
++
 + ### For Client Developers
-+ 
++
 + **Start Development:**
 + &#96;&#96;&#96;bash
 + # 1. Install all dependencies
 + npm install
-+ 
++
 + # 2. Build shared types
 + cd packages/shared &amp;&amp; npm run build &amp;&amp; cd ../..
-+ 
++
 + # 3. Start mock server (Terminal 1)
 + cd packages/mock-server
 + npm run dev
-+ 
++
 + # 4. Develop client (Terminal 2)
 + cd packages/client
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Run Tests:**
 + &#96;&#96;&#96;bash
 + cd packages/client
 + npm test              # Unit tests with mocks
 + npm run test:integration  # Integration tests (requires real server)
 + &#96;&#96;&#96;
-+ 
++
 + **Key Files:**
-+ - Protocol types: &#96;packages/shared/src/types/messages.ts&#96;
++ - Protocol types: &#96;packages/shared/src/types/server-messages.ts&#96;
 + - Client interface: &#96;packages/client/src/domain/interfaces/IWebSocketClient.ts&#96;
 + - Mock server: &#96;packages/mock-server/src/MockWebSocketServer.ts&#96;
-+ 
++
 + ### For Server Developers
-+ 
++
 + **Start Development:**
 + &#96;&#96;&#96;bash
 + # 1. Install all dependencies
 + npm install
-+ 
++
 + # 2. Build shared types
 + cd packages/shared &amp;&amp; npm run build &amp;&amp; cd ../..
-+ 
++
 + # 3. Start Redis (Terminal 1)
 + docker-compose up redis
-+ 
++
 + # 4. Develop server (Terminal 2)
 + cd packages/server
 + npm run dev
 + &#96;&#96;&#96;
-+ 
++
 + **Run Tests:**
 + &#96;&#96;&#96;bash
 + cd packages/server
 + npm test              # Unit tests with MockClient
 + npm run test:integration  # Integration tests (requires Redis)
 + &#96;&#96;&#96;
-+ 
++
 + **Key Files:**
-+ - Protocol types: &#96;packages/shared/src/types/messages.ts&#96;
++ - Protocol types: &#96;packages/shared/src/types/server-messages.ts&#96;
 + - Server interface: &#96;packages/server/src/domain/interfaces/IWebSocketHandler.ts&#96;
 + - Mock client: &#96;packages/server/tests/mocks/MockClient.ts&#96;
-+ 
++
 + ### Contract Changes
-+ 
++
 + **When updating the protocol:**
 + 1. Update types in &#96;packages/shared/src/types/&#96;
 + 2. Run contract tests: &#96;cd packages/shared &amp;&amp; npm test&#96;
@@ -7486,20 +7365,20 @@ Lines added: 1381, lines removed: 1711
 + 4. Update mock client to match new protocol
 + 5. Notify other team of changes
 + 6. Both teams update implementations
-+ 
++
 + **Contract Testing:**
 + &#96;&#96;&#96;bash
 + cd packages/shared
 + npm test  # Validates protocol contract
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + _Generated by BMAD Decision Architecture Workflow v1.0_
 + _Date: 2025-01-27_
 + _For: ofeki_
-+ 
-+ 
++
++
 ```
 
 </details>
@@ -7508,13 +7387,9 @@ Lines added: 1381, lines removed: 1711
 
 ---
 
-
-
 ---
 
-
 Checking for duplicate Server API Interface sections and removing them:
-
 
 ---
 
@@ -7524,24 +7399,18 @@ Checking for duplicate Server API Interface sections and removing them:
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
+| File                   | Content                                       | Line |
+| ---------------------- | --------------------------------------------- | ---- |
 | `docs/architecture.md` | `## Server API Interface (Exposed to Client)` | L700 |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Verifying the Server API Interface section is complete:
-
 
 ---
 
@@ -7563,38 +7432,39 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 Updated the architecture document. Summary of changes:
 
 ## Changes Made
 
 ### 1. Removed Server CLI Interface
+
 - Removed standalone server CLI commands
 - Servers run via Docker Compose only
 
 ### 2. Added Server Deployment Section
+
 - Docker Compose commands for starting/stopping services
 - Server configuration via Docker Compose
 - No manual server startup needed
 
 ### 3. Simplified Client CLI Interface
+
 - Streamlined interface for creating and joining games
 - Simple menu: Create (1) or Join (2)
 - Easy move input: `row col` format
 - Clear status messages
 
 ### 4. Complete Server API Interface Documentation
+
 The Server API Interface section includes:
 
 - Connection details:
@@ -7620,6 +7490,7 @@ The Server API Interface section includes:
   - Multi-server synchronization details
 
 The document now clearly shows:
+
 - Servers: Run via Docker Compose (no CLI)
 - Client: Simple CLI for easy game creation/joining
 - Server API: Complete WebSocket interface documentation
@@ -7632,19 +7503,15 @@ _**User (2025-11-20 13:18Z)**_
 
 for tests use jest
 
-for server framework what do you suggest ? 
+for server framework what do you suggest ?
 
 ---
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Reviewing the current architecture and recommending a server framework:
-
 
 ---
 
@@ -7662,31 +7529,25 @@ Reviewing the current architecture and recommending a server framework:
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `docs/architecture.md` | `npm install express ws ioredis` | L13 |
-| `docs/architecture.md` | `npm install -D @types/express @types/ws` | L14 |
-| `docs/architecture.md` | `- Express.js for HTTP server foundation` | L20 |
-| `docs/architecture.md` | `- Jest for testing framework` | L23 |
-| `docs/architecture.md` | `\| Testing Framework \| Jest \| Latest \| All \| Industry standard, excellent TypeScript support, TDD workflow \|` | L34 |
-| `docs/architecture.md` | `\| HTTP Framework \| Express.js \| Latest \| Communication Protocol \| Minimal, flexible, well-documented \|` | L35 |
-| `docs/architecture.md` | `**Express.js (Latest)**` | L205 |
-| `docs/architecture.md` | `- Testing framework` | L221 |
-
+| File                   | Content                                                                                                             | Line |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- | ---- |
+| `docs/architecture.md` | `npm install express ws ioredis`                                                                                    | L13  |
+| `docs/architecture.md` | `npm install -D @types/express @types/ws`                                                                           | L14  |
+| `docs/architecture.md` | `- Express.js for HTTP server foundation`                                                                           | L20  |
+| `docs/architecture.md` | `- Jest for testing framework`                                                                                      | L23  |
+| `docs/architecture.md` | `\| Testing Framework \| Jest \| Latest \| All \| Industry standard, excellent TypeScript support, TDD workflow \|` | L34  |
+| `docs/architecture.md` | `\| HTTP Framework \| Express.js \| Latest \| Communication Protocol \| Minimal, flexible, well-documented \|`      | L35  |
+| `docs/architecture.md` | `**Express.js (Latest)**`                                                                                           | L205 |
+| `docs/architecture.md` | `- Testing framework`                                                                                               | L221 |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Recommending NestJS for this architecture. Updating the architecture document with the recommendation and rationale:
-
 
 ---
 
@@ -7717,7 +7578,7 @@ Lines added: 4, lines removed: 5
 - npm install -D jest @types/jest ts-jest
 + npm install -D jest @types/jest @nestjs/testing ts-jest
   &#96;&#96;&#96;
-  
+
   This establishes the base architecture with these decisions:
   - TypeScript as the primary language
 - - Express.js for HTTP server foundation
@@ -7766,12 +7627,12 @@ Lines added: 9, lines removed: 9
 ```diff
 @@ -202,13 +202,13 @@
   - Native WebSocket support via &#96;ws&#96; package
-  
+
 - **Express.js (Latest)**
 - - HTTP server foundation
 - - Minimal middleware approach
 - - Used primarily for health checks and WebSocket upgrade handling
-- 
+-
 - **ws (Native WebSocket)**
 - - Lightweight WebSocket implementation
 - - No unnecessary abstractions
@@ -7785,7 +7646,7 @@ Lines added: 9, lines removed: 9
 + - Built-in validation and error handling
 + - Excellent Jest integration for testing
 + - Gateway pattern for WebSocket handling
-  
+
   **ioredis (Latest)**
 ```
 
@@ -7805,15 +7666,15 @@ Lines added: 16, lines removed: 6
 ```diff
 @@ -1856,14 +1856,24 @@
   - Efficient for low-latency requirements
-  
+
 - ### ADR-003: Native WebSocket (ws) Library
 + ### ADR-003: NestJS Server Framework
-  
+
 - **Decision:** Use &#96;ws&#96; library instead of Socket.io.
 + **Decision:** Use NestJS instead of Express.js + ws.
-  
+
 - **Rationale:** Lightweight, no unnecessary abstractions, better performance, aligns with &quot;simple as possible&quot; requirement.
-+ **Rationale:** 
++ **Rationale:**
 + - TypeScript-first framework aligns with project requirements
 + - Built-in WebSocket support via &#96;@nestjs/websockets&#96; (Gateway pattern)
 + - Dependency injection enables SOLID/DIP principles naturally
@@ -7822,7 +7683,7 @@ Lines added: 16, lines removed: 6
 + - Excellent Jest integration for TDD workflow
 + - Built-in validation and error handling
 + - Better suited for interface-based design
-  
+
   **Consequences:**
 - - More manual connection management
 - - No automatic reconnection (can implement if needed)
@@ -7832,7 +7693,7 @@ Lines added: 16, lines removed: 6
 + - Better long-term maintainability
 + - Easier to test with dependency injection
 + - Natural fit for SOLID/DRY principles
-  
+
   ### ADR-004: Layered Architecture with SOLID/DRY
 ```
 
@@ -7842,13 +7703,9 @@ Lines added: 16, lines removed: 6
 
 ---
 
-
-
 ---
 
-
 Adding a section explaining the NestJS recommendation:
-
 
 ---
 
@@ -7895,7 +7752,7 @@ Lines added: 11, lines removed: 2
   - Excellent Jest integration for testing
 - - Gateway pattern for WebSocket handling
 + - Uses &#96;ws&#96; library under the hood (no performance penalty)
-+ 
++
 + **Why NestJS for This Project:**
 + 1. **SOLID/DIP Alignment**: Dependency injection makes interfaces and abstractions natural
 + 2. **Layered Architecture**: Modules map perfectly to domain/application/infrastructure layers
@@ -7904,7 +7761,7 @@ Lines added: 11, lines removed: 2
 + 5. **Clean Code**: Decorators reduce boilerplate, improve readability
 + 6. **Type Safety**: Full TypeScript support throughout
 + 7. **WebSocket Gateway**: Clean abstraction over WebSocket handling
-  
+
   **ioredis (Latest)**
 ```
 
@@ -7922,13 +7779,9 @@ Lines added: 11, lines removed: 2
 
 ---
 
-
-
 ---
 
-
 Updating the project structure to reflect NestJS patterns:
-
 
 ---
 
@@ -7954,7 +7807,7 @@ Lines added: 1, lines removed: 2
 
 ```diff
 @@ -67,6 +67,5 @@
-  │   │   │   │   │   ├── IGameRepository.ts
+  │   │   │   │   │   ├── GameRepositoryInterface.ts
   │   │   │   │   │   ├── IGameStateService.ts
 - │   │   │   │   │   ├── IRedisClient.ts
 - │   │   │   │   │   └── IWebSocketHandler.ts
@@ -8013,20 +7866,16 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Adding a section on NestJS patterns and Jest testing:
-
 
 ---
 
@@ -8041,7 +7890,7 @@ Lines added: 16, lines removed: undefined
 @@ -218,4 +218,20 @@
   6. **Type Safety**: Full TypeScript support throughout
   7. **WebSocket Gateway**: Clean abstraction over WebSocket handling
-+ 
++
 + **NestJS Patterns Used:**
 + - **Modules**: Organize code by feature (GameModule, RedisModule)
 + - **Gateways**: Handle WebSocket connections (&#96;@WebSocketGateway&#96;)
@@ -8050,14 +7899,14 @@ Lines added: 16, lines removed: undefined
 + - **Controllers**: HTTP endpoints (&#96;@Controller()&#96;)
 + - **Pipes**: Validation and transformation (&#96;@UsePipes()&#96;)
 + - **Exception Filters**: Error handling (&#96;@Catch()&#96;)
-+ 
++
 + **Jest Testing with NestJS:**
 + - &#96;@nestjs/testing&#96; provides testing utilities
 + - &#96;Test.createTestingModule()&#96; for integration tests
 + - Easy mocking with &#96;jest.mock()&#96; or NestJS providers
 + - &#96;overrideProvider()&#96; for swapping implementations in tests
 + - Perfect for TDD workflow
-  
+
   **ioredis (Latest)**
 ```
 
@@ -8067,10 +7916,7 @@ Lines added: 16, lines removed: undefined
 
 ---
 
-
-
 ---
-
 
 Updated the architecture to use **NestJS** as the server framework. Summary:
 
@@ -8080,7 +7926,7 @@ Updated the architecture to use **NestJS** as the server framework. Summary:
 
 1. SOLID/DIP alignment
    - Dependency injection makes interfaces natural
-   - Easy to inject `IGameRepository` and swap implementations
+   - Easy to inject `GameRepositoryInterface` and swap implementations
 
 2. Layered architecture
    - Modules map to domain/application/infrastructure layers
@@ -8111,6 +7957,7 @@ Updated the architecture to use **NestJS** as the server framework. Summary:
 ### Updated Architecture
 
 **Dependencies:**
+
 ```bash
 npm install @nestjs/core @nestjs/common @nestjs/platform-ws @nestjs/websockets
 npm install ioredis
@@ -8118,6 +7965,7 @@ npm install -D jest @types/jest @nestjs/testing ts-jest
 ```
 
 **Project Structure:**
+
 - `game.gateway.ts` - WebSocket Gateway (replaces WebSocketHandler)
 - `game.module.ts` - NestJS module for game feature
 - `game.service.ts` - Business logic with `@Injectable()`
@@ -8127,6 +7975,7 @@ npm install -D jest @types/jest @nestjs/testing ts-jest
 ### Testing with Jest
 
 NestJS + Jest provides:
+
 - Unit tests: Mock dependencies easily
 - Integration tests: `Test.createTestingModule()`
 - Gateway tests: Test WebSocket handlers
@@ -8138,27 +7987,19 @@ The architecture document has been updated with NestJS patterns and Jest testing
 
 _**User (2025-11-20 13:18Z)**_
 
-encapsulate the move row and col into move object and 
+encapsulate the move row and col into move object and
 
-makeMove method accept it 
+makeMove method accept it
 
 so if I would like to present it different it will be more easy
-
-
-
-
 
 ---
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Updating the architecture to encapsulate row and col into a Move object and have makeMove accept it. Checking the current Move definition:
-
 
 ---
 
@@ -8168,75 +8009,73 @@ Updating the architecture to encapsulate row and col into a Move object and have
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `docs/architecture.md` | `│   │   │   │   │   └── Move.ts` | L65 |
-| `docs/architecture.md` | `│   │   │   │       └── BoardPosition.ts` | L72 |
-| `docs/architecture.md` | `│   │   │   │   │   ├── MoveValidationService.ts` | L76 |
-| `docs/architecture.md` | `│   │   │   │       ├── MakeMoveUseCase.ts` | L81 |
-| `docs/architecture.md` | `│   │   │   │       └── SubmitMoveUseCase.ts` | L125 |
-| `docs/architecture.md` | `\| Gameplay \| `application/services/MoveValidationService.ts`<br>`application/use-cases/MakeMoveUseCase.ts` \| MoveValidationService, MakeMoveUseCase, Game entity \|` | L183 |
-| `docs/architecture.md` | `- Services suffix with `Service`: `GameService`, `MoveValidationService`` | L277 |
-| `docs/architecture.md` | `- Use cases suffix with `UseCase`: `CreateGameUseCase`, `MakeMoveUseCase`` | L278 |
-| `docs/architecture.md` | `- camelCase: `gameCode`, `makeMove()`, `validateMove()`` | L282 |
-| `docs/architecture.md` | `- Boolean prefixes: `isValid`, `hasWinner`, `canMakeMove`` | L283 |
-| `docs/architecture.md` | `- Domain errors: `InvalidMoveError`, `GameNotFoundError`` | L309 |
-| `docs/architecture.md` | `code: 'INVALID_MOVE',` | L317 |
-| `docs/architecture.md` | `- `info`: Important events (game created, move made)` | L333 |
-| `docs/architecture.md` | `- Move attempts (success/failure)` | L342 |
-| `docs/architecture.md` | `type: 'join' \| 'move',` | L353 |
-| `docs/architecture.md` | `1. Server A receives move from client` | L397 |
-| `docs/architecture.md` | `2. Server A validates move` | L398 |
-| `docs/architecture.md` | `- camelCase: `createGame()`, `validateMove()`, `isValidPosition()`` | L424 |
-| `docs/architecture.md` | `- Verb-noun pattern: `makeMove()`, `getGameState()`, `updateBoard()`` | L425 |
-| `docs/architecture.md` | `- Boolean: `isValid`, `hasWinner`, `canMakeMove`` | L429 |
-| `docs/architecture.md` | `class InvalidMoveError extends Error \{` | L459 |
-| `docs/architecture.md` | `this.name = 'InvalidMoveError';` | L462 |
-| `docs/architecture.md` | `logger.error('Invalid move', \{ gameCode, row, col, error: error.message \});` | L491 |
-| `docs/architecture.md` | `- Indexed [row][col] starting at 0` | L523 |
-| `docs/architecture.md` | `// Make move` | L559 |
-| `docs/architecture.md` | `type: 'move',` | L561 |
-| `docs/architecture.md` | `- `gameCode`: Required for `join` and `move`` | L617 |
-| `docs/architecture.md` | `- `row`, `col`: Required for `move`` | L618 |
-| `docs/architecture.md` | `- `row`, `col`: Must be 0, 1, or 2` | L621 |
-| `docs/architecture.md` | `- `move`: Must be current player's turn` | L623 |
-| `docs/architecture.md` | `- `move`: Cell must be empty` | L624 |
-| `docs/architecture.md` | `⚡ Opponent moved!` | L704 |
-| `docs/architecture.md` | `- Make move: Enter `row col` (e.g., `1 1` or `1,1`)` | L719 |
-| `docs/architecture.md` | `- Client → Server: `join`, `move`` | L756 |
-| `docs/architecture.md` | `#### 2. Make Move` | L799 |
-| `docs/architecture.md` | `type: 'move',` | L806 |
-| `docs/architecture.md` | `"type": "move",` | L816 |
-| `docs/architecture.md` | `- `row` and `col` must be 0, 1, or 2` | L825 |
-| `docs/architecture.md` | `**Purpose:** Board state has changed (move made, player joined)` | L879 |
-| `docs/architecture.md` | `- After a valid move is made` | L908 |
-| `docs/architecture.md` | `- After a move that creates three in a row` | L944 |
-| `docs/architecture.md` | `INVALID_MOVE = 'INVALID_MOVE',                // Generic move validation error` | L1003 |
-| `docs/architecture.md` | `INVALID_POSITION = 'INVALID_POSITION',        // Row/col out of bounds (not 0-2)` | L1006 |
-| `docs/architecture.md` | `"message": "Position out of bounds. Row and column must be 0, 1, or 2",` | L1055 |
-| `docs/architecture.md` | `5. Client 1 → Server: \{ "type": "move", "gameCode": "ABC123", "row": 1, "col": 1 \}` | L1083 |
-| `docs/architecture.md` | `6. Client 2 → Server: \{ "type": "move", "gameCode": "ABC123", "row": 0, "col": 0 \}` | L1087 |
-| `docs/architecture.md` | `8. Client 1 → Server: \{ "type": "move", "gameCode": "ABC123", "row": 2, "col": 0 \}` | L1093 |
-| `docs/architecture.md` | `**Move Validation Errors:**` | L1112 |
-| `docs/architecture.md` | `- Indexed as `board[row][col]` where row and col are 0-2` | L1141 |
-| `docs/architecture.md` | `2. Move made on Server A → Updates Redis → Publishes to channel` | L1175 |
-| `docs/architecture.md` | `- Validate moves server-side (never trust client)` | L1207 |
-| `docs/architecture.md` | `- Prevent concurrent move conflicts` | L1208 |
-| `docs/architecture.md` | `export interface MakeMoveMessage \{` | L1347 |
-| `docs/architecture.md` | `type: 'move';` | L1348 |
-| `docs/architecture.md` | `export type ClientMessage = JoinGameMessage \| MakeMoveMessage;` | L1354 |
-| `docs/architecture.md` | `export interface BoardPosition \{` | L1430 |
-| `docs/architecture.md` | `INVALID_MOVE = 'INVALID_MOVE',` | L1445 |
-| `docs/architecture.md` | `- Simulates game creation, joining, moves, win/draw detection` | L1469 |
-| `docs/architecture.md` | `- Must validate moves according to game rules` | L1485 |
-| `docs/architecture.md` | `│   │       └── SubmitMoveUseCase.ts` | L1536 |
-| `docs/architecture.md` | `- Accept user input (row, col coordinates)` | L1552 |
-| `docs/architecture.md` | `Enter move (row col): 1 1` | L1575 |
-| `docs/architecture.md` | `Waiting for opponent's move...` | L1578 |
-| `docs/architecture.md` | `[Board updates when opponent moves]` | L1580 |
-| `docs/architecture.md` | `Enter move (row col): 0 0` | L1582 |
-
+| File                   | Content                                                                                                                                                                  | Line  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| `docs/architecture.md` | `│   │   │   │   │   └── Move.ts`                                                                                                                                        | L65   |
+| `docs/architecture.md` | `│   │   │   │       └── BoardPosition.ts`                                                                                                                               | L72   |
+| `docs/architecture.md` | `│   │   │   │   │   ├── MoveValidationService.ts`                                                                                                                       | L76   |
+| `docs/architecture.md` | `│   │   │   │       ├── MakeMoveUseCase.ts`                                                                                                                             | L81   |
+| `docs/architecture.md` | `│   │   │   │       └── SubmitMoveUseCase.ts`                                                                                                                           | L125  |
+| `docs/architecture.md` | `\| Gameplay \| `application/services/MoveValidationService.ts`<br>`application/use-cases/MakeMoveUseCase.ts` \| MoveValidationService, MakeMoveUseCase, Game entity \|` | L183  |
+| `docs/architecture.md` | `- Services suffix with `Service`: `GameService`, `MoveValidationService``                                                                                               | L277  |
+| `docs/architecture.md` | `- Use cases suffix with `UseCase`: `CreateGameUseCase`, `MakeMoveUseCase``                                                                                              | L278  |
+| `docs/architecture.md` | `- camelCase: `gameCode`, `makeMove()`, `validateMove()``                                                                                                                | L282  |
+| `docs/architecture.md` | `- Boolean prefixes: `isValid`, `hasWinner`, `canMakeMove``                                                                                                              | L283  |
+| `docs/architecture.md` | `- Domain errors: `InvalidMoveError`, `GameNotFoundError``                                                                                                               | L309  |
+| `docs/architecture.md` | `code: 'INVALID_MOVE',`                                                                                                                                                  | L317  |
+| `docs/architecture.md` | `- `info`: Important events (game created, move made)`                                                                                                                   | L333  |
+| `docs/architecture.md` | `- Move attempts (success/failure)`                                                                                                                                      | L342  |
+| `docs/architecture.md` | `type: 'join' \| 'move',`                                                                                                                                                | L353  |
+| `docs/architecture.md` | `1. Server A receives move from client`                                                                                                                                  | L397  |
+| `docs/architecture.md` | `2. Server A validates move`                                                                                                                                             | L398  |
+| `docs/architecture.md` | `- camelCase: `createGame()`, `validateMove()`, `isValidPosition()``                                                                                                     | L424  |
+| `docs/architecture.md` | `- Verb-noun pattern: `makeMove()`, `getGameState()`, `updateBoard()``                                                                                                   | L425  |
+| `docs/architecture.md` | `- Boolean: `isValid`, `hasWinner`, `canMakeMove``                                                                                                                       | L429  |
+| `docs/architecture.md` | `class InvalidMoveError extends Error \{`                                                                                                                                | L459  |
+| `docs/architecture.md` | `this.name = 'InvalidMoveError';`                                                                                                                                        | L462  |
+| `docs/architecture.md` | `logger.error('Invalid move', \{ gameCode, row, col, error: error.message \});`                                                                                          | L491  |
+| `docs/architecture.md` | `- Indexed [row][col] starting at 0`                                                                                                                                     | L523  |
+| `docs/architecture.md` | `// Make move`                                                                                                                                                           | L559  |
+| `docs/architecture.md` | `type: 'move',`                                                                                                                                                          | L561  |
+| `docs/architecture.md` | `- `gameCode`: Required for `join`and`move``                                                                                                                             | L617  |
+| `docs/architecture.md` | `- `row`, `col`: Required for `move``                                                                                                                                    | L618  |
+| `docs/architecture.md` | `- `row`, `col`: Must be 0, 1, or 2`                                                                                                                                     | L621  |
+| `docs/architecture.md` | `- `move`: Must be current player's turn`                                                                                                                                | L623  |
+| `docs/architecture.md` | `- `move`: Cell must be empty`                                                                                                                                           | L624  |
+| `docs/architecture.md` | `⚡ Opponent moved!`                                                                                                                                                     | L704  |
+| `docs/architecture.md` | `- Make move: Enter `row col`(e.g.,`1 1`or`1,1`)`                                                                                                                        | L719  |
+| `docs/architecture.md` | `- Client → Server: `join`, `move``                                                                                                                                      | L756  |
+| `docs/architecture.md` | `#### 2. Make Move`                                                                                                                                                      | L799  |
+| `docs/architecture.md` | `type: 'move',`                                                                                                                                                          | L806  |
+| `docs/architecture.md` | `"type": "move",`                                                                                                                                                        | L816  |
+| `docs/architecture.md` | `- `row`and`col` must be 0, 1, or 2`                                                                                                                                     | L825  |
+| `docs/architecture.md` | `**Purpose:** Board state has changed (move made, player joined)`                                                                                                        | L879  |
+| `docs/architecture.md` | `- After a valid move is made`                                                                                                                                           | L908  |
+| `docs/architecture.md` | `- After a move that creates three in a row`                                                                                                                             | L944  |
+| `docs/architecture.md` | `INVALID_MOVE = 'INVALID_MOVE',                // Generic move validation error`                                                                                         | L1003 |
+| `docs/architecture.md` | `INVALID_POSITION = 'INVALID_POSITION',        // Row/col out of bounds (not 0-2)`                                                                                       | L1006 |
+| `docs/architecture.md` | `"message": "Position out of bounds. Row and column must be 0, 1, or 2",`                                                                                                | L1055 |
+| `docs/architecture.md` | `5. Client 1 → Server: \{ "type": "move", "gameCode": "ABC123", "row": 1, "col": 1 \}`                                                                                   | L1083 |
+| `docs/architecture.md` | `6. Client 2 → Server: \{ "type": "move", "gameCode": "ABC123", "row": 0, "col": 0 \}`                                                                                   | L1087 |
+| `docs/architecture.md` | `8. Client 1 → Server: \{ "type": "move", "gameCode": "ABC123", "row": 2, "col": 0 \}`                                                                                   | L1093 |
+| `docs/architecture.md` | `**Move Validation Errors:**`                                                                                                                                            | L1112 |
+| `docs/architecture.md` | `- Indexed as `board[row][col]` where row and col are 0-2`                                                                                                               | L1141 |
+| `docs/architecture.md` | `2. Move made on Server A → Updates Redis → Publishes to channel`                                                                                                        | L1175 |
+| `docs/architecture.md` | `- Validate moves server-side (never trust client)`                                                                                                                      | L1207 |
+| `docs/architecture.md` | `- Prevent concurrent move conflicts`                                                                                                                                    | L1208 |
+| `docs/architecture.md` | `export interface MakeMoveMessage \{`                                                                                                                                    | L1347 |
+| `docs/architecture.md` | `type: 'move';`                                                                                                                                                          | L1348 |
+| `docs/architecture.md` | `export type ClientMessage = JoinGameMessage \| MakeMoveMessage;`                                                                                                        | L1354 |
+| `docs/architecture.md` | `export interface BoardPosition \{`                                                                                                                                      | L1430 |
+| `docs/architecture.md` | `INVALID_MOVE = 'INVALID_MOVE',`                                                                                                                                         | L1445 |
+| `docs/architecture.md` | `- Simulates game creation, joining, moves, win/draw detection`                                                                                                          | L1469 |
+| `docs/architecture.md` | `- Must validate moves according to game rules`                                                                                                                          | L1485 |
+| `docs/architecture.md` | `│   │       └── SubmitMoveUseCase.ts`                                                                                                                                   | L1536 |
+| `docs/architecture.md` | `- Accept user input (row, col coordinates)`                                                                                                                             | L1552 |
+| `docs/architecture.md` | `Enter move (row col): 1 1`                                                                                                                                              | L1575 |
+| `docs/architecture.md` | `Waiting for opponent's move...`                                                                                                                                         | L1578 |
+| `docs/architecture.md` | `[Board updates when opponent moves]`                                                                                                                                    | L1580 |
+| `docs/architecture.md` | `Enter move (row col): 0 0`                                                                                                                                              | L1582 |
 
 </details>
 </tool-use>
@@ -8251,14 +8090,10 @@ Output mode: content
 
 ---
 
-
-
 ---
-
 
 Updating the architecture to use a Move object. Checking where Move and makeMove are defined:
 
-
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
@@ -8277,13 +8112,9 @@ Updating the architecture to use a Move object. Checking where Move and makeMove
 
 ---
 
-
-
 ---
-
 
 Updating the architecture to use a Move object. Updating relevant sections:
-
 
 ---
 
@@ -8298,7 +8129,7 @@ Lines added: 21, lines removed: undefined
 @@ -1432,4 +1432,25 @@
     col: number;  // 0-2
   }
-+ 
++
 + export class Move {
 +   constructor(
 +     public readonly row: number,
@@ -8310,16 +8141,16 @@ Lines added: 21, lines removed: undefined
 +       throw new Error(&#39;Move position must be between 0 and 2&#39;);
 +     }
 +   }
-+ 
++
 +   toPosition(): BoardPosition {
 +     return { row: this.row, col: this.col };
 +   }
-+ 
++
 +   equals(other: Move): boolean {
 +     return this.row === other.row &amp;&amp; this.col === other.col;
 +   }
 + }
-  
+
   export const BOARD_SIZE = 3;
 ```
 
@@ -8345,7 +8176,7 @@ Lines added: 29, lines removed: undefined
     updatedAt: Date;
   }
 + &#96;&#96;&#96;
-+ 
++
 + **Move Entity (Value Object):**
 + &#96;&#96;&#96;typescript
 + class Move {
@@ -8357,23 +8188,23 @@ Lines added: 29, lines removed: undefined
 +   ) {
 +     this.validate();
 +   }
-+ 
++
 +   private validate(): void {
 +     if (this.row &lt; 0 || this.row &gt; 2 || this.col &lt; 0 || this.col &gt; 2) {
 +       throw new Error(&#39;Move position must be between 0 and 2&#39;);
 +     }
 +   }
-+ 
++
 +   toPosition(): BoardPosition {
 +     return { row: this.row, col: this.col };
 +   }
-+ 
++
 +   equals(other: Move): boolean {
 +     return this.row === other.row &amp;&amp; this.col === other.col;
 +   }
 + }
   &#96;&#96;&#96;
-  
+
 ```
 
 </details>
@@ -8388,29 +8219,23 @@ Lines added: 29, lines removed: undefined
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `docs/architecture.md` | `│   │   │   │   │   ├── IGameStateService.ts` | L68 |
-| `docs/architecture.md` | `│   │   │   │       ├── MakeMoveUseCase.ts` | L81 |
+| File                   | Content                                                                                                                                                                  | Line |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
+| `docs/architecture.md` | `│   │   │   │   │   ├── IGameStateService.ts`                                                                                                                           | L68  |
+| `docs/architecture.md` | `│   │   │   │       ├── MakeMoveUseCase.ts`                                                                                                                             | L81  |
 | `docs/architecture.md` | `\| Gameplay \| `application/services/MoveValidationService.ts`<br>`application/use-cases/MakeMoveUseCase.ts` \| MoveValidationService, MakeMoveUseCase, Game entity \|` | L183 |
-| `docs/architecture.md` | `- Use cases suffix with `UseCase`: `CreateGameUseCase`, `MakeMoveUseCase`` | L278 |
-| `docs/architecture.md` | `- camelCase: `gameCode`, `makeMove()`, `validateMove()`` | L282 |
-| `docs/architecture.md` | `- Verb-noun pattern: `makeMove()`, `getGameState()`, `updateBoard()`` | L425 |
-
+| `docs/architecture.md` | `- Use cases suffix with `UseCase`: `CreateGameUseCase`, `MakeMoveUseCase``                                                                                              | L278 |
+| `docs/architecture.md` | `- camelCase: `gameCode`, `makeMove()`, `validateMove()``                                                                                                                | L282 |
+| `docs/architecture.md` | `- Verb-noun pattern: `makeMove()`, `getGameState()`, `updateBoard()``                                                                                                   | L425 |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Updating interfaces and method signatures to use the Move object:
-
 
 ---
 
@@ -8440,7 +8265,7 @@ Lines added: 1, lines removed: 1
 - logger.error(&#39;Invalid move&#39;, { gameCode, row, col, error: error.message });
 + logger.error(&#39;Invalid move&#39;, { gameCode, move: move.toPosition(), error: error.message });
   &#96;&#96;&#96;
-  
+
 ```
 
 </details>
@@ -8458,7 +8283,7 @@ Lines added: 9, lines removed: 7
 
 ```diff
 @@ -395,11 +395,13 @@
-  
+
   **Server-to-Server Sync:**
 - 1. Server A receives move from client
 - 2. Server A validates move
@@ -8476,7 +8301,7 @@ Lines added: 9, lines removed: 7
 + 7. Server B reconstructs Move object from sync data
 + 8. Server B updates local state (if needed)
 + 9. Server B broadcasts update to connected clients
-  
+
   **State Management:**
 ```
 
@@ -8497,23 +8322,23 @@ Lines added: 12, lines removed: undefined
 @@ -858,8 +858,20 @@
   - Cell must be empty
   - Game must be in &#39;playing&#39; status
-+ 
++
 + **Server Processing:**
 + 1. Server receives WebSocket message with &#96;row&#96; and &#96;col&#96;
 + 2. Server creates &#96;Move&#96; object: &#96;new Move(row, col, currentPlayer)&#96;
 + 3. Server calls &#96;makeMove(gameCode, move)&#96; with Move object
 + 4. Move object encapsulates position, player, and timestamp
 + 5. Business logic operates on Move object (easier to test and extend)
-  
+
   **Server Response:**
   - Success: &#96;update&#96;, &#96;win&#96;, or &#96;draw&#96; message
   - Error: &#96;error&#96; message with appropriate code
-+ 
++
 + **Note:** WebSocket protocol uses &#96;row&#96;/&#96;col&#96; for simplicity, but internally the server uses &#96;Move&#96; objects. This allows:
 + - Easy presentation changes (e.g., convert &quot;a1&quot; notation to Move internally)
 + - Move history tracking (Move objects stored in Game.moves array)
 + - Better encapsulation and testability
-  
+
   ---
 ```
 
@@ -8523,13 +8348,9 @@ Lines added: 12, lines removed: undefined
 
 ---
 
-
-
 ---
 
-
 Searching for where IGameStateService is defined:
-
 
 ---
 
@@ -8538,7 +8359,6 @@ Searching for where IGameStateService is defined:
 <summary>Tool use: **grep** • Grep for "interface IGameStateService" in "docs/architecture.md" • 0 matches</summary>
 
 Output mode: content
-
 
 _No matches found_
 
@@ -8555,13 +8375,9 @@ _No matches found_
 
 ---
 
-
-
 ---
 
-
 Updating both files and adding a section on presentation flexibility:
-
 
 ---
 
@@ -8589,12 +8405,12 @@ Lines added: 5, lines removed: undefined
 @@ -177,4 +177,9 @@
   **Purpose:** Game state operations and business rules
   **Implementations:** Application service layer
-+ 
++
 + **Note:** &#96;makeMove&#96; accepts a &#96;Move&#96; object instead of separate parameters. This encapsulation:
 + - Makes presentation changes easier (e.g., algebraic notation &quot;a1&quot; → Move)
 + - Enables move history tracking
 + - Improves testability and maintainability
-  
+
   #### IRedisClient
 ```
 
@@ -8615,7 +8431,7 @@ Lines added: 28, lines removed: undefined
 @@ -250,4 +250,32 @@
     | { type: &#39;error&#39;; code: ErrorCode; message: string; details?: unknown };
   &#96;&#96;&#96;
-+ 
++
 + #### Move (Value Object)
 + &#96;&#96;&#96;typescript
 + class Move {
@@ -8627,23 +8443,23 @@ Lines added: 28, lines removed: undefined
 +   ) {
 +     this.validate();
 +   }
-+ 
++
 +   private validate(): void {
 +     if (this.row &lt; 0 || this.row &gt; 2 || this.col &lt; 0 || this.col &gt; 2) {
 +       throw new Error(&#39;Move position must be between 0 and 2&#39;);
 +     }
 +   }
-+ 
++
 +   toPosition(): BoardPosition {
 +     return { row: this.row, col: this.col };
 +   }
-+ 
++
 +   equals(other: Move): boolean {
 +     return this.row === other.row &amp;&amp; this.col === other.col;
 +   }
 + }
 + &#96;&#96;&#96;
-  
+
   #### GameState
 ```
 
@@ -8682,26 +8498,20 @@ Lint results
 
 Lint errors for `docs/architecture-summary.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
-| "hget": Unknown word. | 190:3-190:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
-| "hset": Unknown word. | 191:3-191:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
+| Message                  | Range        | Severity                        |
+| ------------------------ | ------------ | ------------------------------- |
+| "hget": Unknown word.    | 190:3-190:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
+| "hset": Unknown word.    | 191:3-191:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hgetall": Unknown word. | 192:3-192:10 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Finding where to add the presentation flexibility section:
-
 
 ---
 
@@ -8711,11 +8521,9 @@ Finding where to add the presentation flexibility section:
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
+| File                   | Content                                                       | Line |
+| ---------------------- | ------------------------------------------------------------- | ---- |
 | `docs/architecture.md` | `3. Server calls `makeMove(gameCode, move)` with Move object` | L864 |
-
 
 </details>
 </tool-use>
@@ -8730,13 +8538,9 @@ Output mode: content
 
 ---
 
-
-
 ---
 
-
 Adding a presentation flexibility section:
-
 
 ---
 
@@ -8759,17 +8563,17 @@ Lines added: 44, lines removed: undefined
 @@ -874,4 +874,48 @@
   - Move history tracking (Move objects stored in Game.moves array)
   - Better encapsulation and testability
-+ 
++
 + **Presentation Flexibility:**
-+ 
++
 + The &#96;Move&#96; object encapsulation enables easy presentation changes without modifying business logic:
-+ 
++
 + &#96;&#96;&#96;typescript
 + // Example: Client can accept different input formats
-+ 
++
 + // Format 1: Row/Col (current CLI)
 + const move1 = new Move(1, 1, &#39;X&#39;);
-+ 
++
 + // Format 2: Algebraic notation (future enhancement)
 + class Move {
 +   static fromAlgebraic(notation: string, player: PlayerSymbol): Move {
@@ -8781,7 +8585,7 @@ Lines added: 44, lines removed: undefined
 +     return new Move(row, col, player);
 +   }
 + }
-+ 
++
 + // Format 3: Index-based (future enhancement)
 + class Move {
 +   static fromIndex(index: number, player: PlayerSymbol): Move {
@@ -8791,19 +8595,19 @@ Lines added: 44, lines removed: undefined
 +     return new Move(row, col, player);
 +   }
 + }
-+ 
++
 + // All formats create same Move object
 + // makeMove(gameCode, move) works with any format
 + // Business logic unchanged regardless of input format
 + &#96;&#96;&#96;
-+ 
++
 + **Benefits:**
 + - Presentation layer converts user input → Move object
 + - Business logic only deals with Move objects (single responsibility)
 + - Easy to add new input formats without changing core logic
 + - Move history naturally stored as &#96;Game.moves: Move[]&#96;
 + - Testing simplified (test with Move objects directly)
-  
+
   ---
 ```
 
@@ -8823,57 +8627,60 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 Updated the architecture to encapsulate `row` and `col` into a `Move` object. Summary of changes:
 
 ## Changes Made
 
 ### 1. **Move Entity/Value Object Created**
+
 - Encapsulates `row`, `col`, `player`, and `timestamp`
 - Includes validation and helper methods (`toPosition()`, `equals()`)
 - Defined in both `packages/shared/src/types/game.ts` and domain layer
 
 ### 2. **Updated Method Signatures**
+
 - `IGameStateService.makeMove()` now accepts `Move` object instead of separate parameters
 - `makeMove(gameCode: string, move: Move): Promise<Game>`
 - All business logic methods now work with `Move` objects
 
 ### 3. **Updated Game Entity**
+
 - Added `moves: Move[]` array to track move history
 - Game state now includes complete move history
 
 ### 4. **Presentation Flexibility Section Added**
+
 Shows how this makes presentation changes easier:
 
 ```typescript
 // Current: Row/Col format
-new Move(1, 1, 'X')
+new Move(1, 1, 'X');
 
 // Future: Algebraic notation
-Move.fromAlgebraic('b2', 'X')  // "b2" → row:1, col:1
+Move.fromAlgebraic('b2', 'X'); // "b2" → row:1, col:1
 
 // Future: Index-based
-Move.fromIndex(4, 'X')  // index 4 → row:1, col:1
+Move.fromIndex(4, 'X'); // index 4 → row:1, col:1
 ```
 
 ### 5. **Updated Flow Documentation**
+
 - WebSocket protocol still uses `row`/`col` (for simplicity)
 - Server converts to `Move` object internally
 - Business logic operates on `Move` objects
 - Makes it easy to change input formats without changing core logic
 
 ### Benefits
+
 - Presentation flexibility: Easy to add new input formats (algebraic notation, index-based, etc.)
 - Better encapsulation: Single object instead of multiple parameters
 - Move history: Natural storage as `Game.moves: Move[]`
@@ -8886,21 +8693,15 @@ The architecture now supports different presentation formats while keeping the b
 
 _**User (2025-11-20 13:18Z)**_
 
-defint Board Type which is now BoadCell[][] and use it 
-
-
+defint Board Type which is now BoadCell[][] and use it
 
 ---
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Defining a Board type to replace `BoardCell[][]` for better type safety and encapsulation. Updating the architecture documents:
-
 
 ---
 
@@ -8910,21 +8711,19 @@ Defining a Board type to replace `BoardCell[][]` for better type safety and enca
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `docs/architecture.md` | `board: BoardCell[][]; // 3x3 array` | L510 |
-| `docs/architecture.md` | `board: BoardCell[][],        // 3x3 array: '', 'X', or 'O'` | L934 |
-| `docs/architecture.md` | `board: BoardCell[][],` | L973 |
-| `docs/architecture.md` | `board: BoardCell[][],` | L1011 |
-| `docs/architecture.md` | `board: BoardCell[][]` | L1046 |
-| `docs/architecture.md` | `board: BoardCell[][];` | L1447 |
-| `docs/architecture.md` | `board: BoardCell[][];` | L1456 |
-| `docs/architecture.md` | `board: BoardCell[][];` | L1464 |
-| `docs/architecture.md` | `board: BoardCell[][];` | L1471 |
-| `docs/architecture.md` | `cells: BoardCell[][];  // 3x3 array` | L1500 |
-| `docs/architecture.md` | `board: BoardCell[][];` | L1505 |
-
+| File                   | Content                                                      | Line  |
+| ---------------------- | ------------------------------------------------------------ | ----- |
+| `docs/architecture.md` | `board: BoardCell[][]; // 3x3 array`                         | L510  |
+| `docs/architecture.md` | `board: BoardCell[][],        // 3x3 array: '', 'X', or 'O'` | L934  |
+| `docs/architecture.md` | `board: BoardCell[][],`                                      | L973  |
+| `docs/architecture.md` | `board: BoardCell[][],`                                      | L1011 |
+| `docs/architecture.md` | `board: BoardCell[][]`                                       | L1046 |
+| `docs/architecture.md` | `board: BoardCell[][];`                                      | L1447 |
+| `docs/architecture.md` | `board: BoardCell[][];`                                      | L1456 |
+| `docs/architecture.md` | `board: BoardCell[][];`                                      | L1464 |
+| `docs/architecture.md` | `board: BoardCell[][];`                                      | L1471 |
+| `docs/architecture.md` | `cells: BoardCell[][];  // 3x3 array`                        | L1500 |
+| `docs/architecture.md` | `board: BoardCell[][];`                                      | L1505 |
 
 </details>
 </tool-use>
@@ -8937,30 +8736,24 @@ Output mode: content
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `docs/architecture-summary.md` | `checkWinCondition(board: BoardCell[][]): PlayerSymbol \| null;` | L172 |
-| `docs/architecture-summary.md` | `checkDrawCondition(board: BoardCell[][]): boolean;` | L173 |
+| File                           | Content                                                                                                                                        | Line |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| `docs/architecture-summary.md` | `checkWinCondition(board: BoardCell[][]): PlayerSymbol \| null;`                                                                               | L172 |
+| `docs/architecture-summary.md` | `checkDrawCondition(board: BoardCell[][]): boolean;`                                                                                           | L173 |
 | `docs/architecture-summary.md` | `\| \{ type: 'joined'; gameCode: string; board: BoardCell[][]; currentPlayer: PlayerSymbol; status: GameStatus; playerSymbol: PlayerSymbol \}` | L246 |
-| `docs/architecture-summary.md` | `\| \{ type: 'update'; gameCode: string; board: BoardCell[][]; currentPlayer: PlayerSymbol; status: 'playing' \}` | L247 |
-| `docs/architecture-summary.md` | `\| \{ type: 'win'; gameCode: string; board: BoardCell[][]; winner: PlayerSymbol \}` | L248 |
-| `docs/architecture-summary.md` | `\| \{ type: 'draw'; gameCode: string; board: BoardCell[][] \}` | L249 |
-| `docs/architecture-summary.md` | `board: BoardCell[][];  // 3x3 array` | L285 |
-
+| `docs/architecture-summary.md` | `\| \{ type: 'update'; gameCode: string; board: BoardCell[][]; currentPlayer: PlayerSymbol; status: 'playing' \}`                              | L247 |
+| `docs/architecture-summary.md` | `\| \{ type: 'win'; gameCode: string; board: BoardCell[][]; winner: PlayerSymbol \}`                                                           | L248 |
+| `docs/architecture-summary.md` | `\| \{ type: 'draw'; gameCode: string; board: BoardCell[][] \}`                                                                                | L249 |
+| `docs/architecture-summary.md` | `board: BoardCell[][];  // 3x3 array`                                                                                                          | L285 |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Updating both documents to define and use a Board type:
-
 
 ---
 
@@ -8982,12 +8775,12 @@ Lines added: 66, lines removed: 3
 ```diff
 @@ -1497,11 +1497,74 @@
   export type GameStatus = &#39;waiting&#39; | &#39;playing&#39; | &#39;finished&#39;;
-  
+
 - export interface Board {
 -   cells: BoardCell[][];  // 3x3 array
 + export class Board {
 +   private readonly cells: BoardCell[][];
-+ 
++
 +   constructor(cells?: BoardCell[][]) {
 +     if (cells) {
 +       this.validateBoard(cells);
@@ -9001,7 +8794,7 @@ Lines added: 66, lines removed: 3
 +       ];
 +     }
 +   }
-+ 
++
 +   private validateBoard(cells: BoardCell[][]): void {
 +     if (cells.length !== 3) {
 +       throw new Error(&#39;Board must be 3x3&#39;);
@@ -9012,46 +8805,46 @@ Lines added: 66, lines removed: 3
 +       }
 +     }
 +   }
-+ 
++
 +   getCell(row: number, col: number): BoardCell {
 +     this.validatePosition(row, col);
 +     return this.cells[row][col];
 +   }
-+ 
++
 +   setCell(row: number, col: number, value: BoardCell): void {
 +     this.validatePosition(row, col);
 +     this.cells[row][col] = value;
 +   }
-+ 
++
 +   isEmpty(row: number, col: number): boolean {
 +     return this.getCell(row, col) === &#39;&#39;;
 +   }
-+ 
++
 +   toArray(): BoardCell[][] {
 +     // Return deep copy to prevent external mutation
 +     return this.cells.map(row =&gt; [...row]);
 +   }
-+ 
++
 +   isFull(): boolean {
 +     return this.cells.every(row =&gt; row.every(cell =&gt; cell !== &#39;&#39;));
 +   }
-+ 
++
 +   private validatePosition(row: number, col: number): void {
 +     if (row &lt; 0 || row &gt; 2 || col &lt; 0 || col &gt; 2) {
 +       throw new Error(&#39;Position must be between 0 and 2&#39;);
 +     }
 +   }
-+ 
++
 +   static fromArray(cells: BoardCell[][]): Board {
 +     return new Board(cells);
 +   }
 + }
-+ 
++
 + export interface BoardPosition {
 +   row: number;  // 0-2
 +   col: number;  // 0-2
   }
-  
+
   export interface GameState {
     gameCode: string;
 -   board: BoardCell[][];
@@ -9067,12 +8860,12 @@ Lines added: undefined, lines removed: 5
 @@ -1514,9 +1577,4 @@
     updatedAt: Date;
   }
-- 
+-
 - export interface BoardPosition {
 -   row: number;  // 0-2
 -   col: number;  // 0-2
 - }
-  
+
   export class Move {
 ```
 
@@ -9115,7 +8908,7 @@ Lines added: 5, lines removed: 2
 ```diff
 @@ -550,6 +550,9 @@
   &#96;&#96;&#96;
-  
+
 - **Board Representation:**
 - - 3x3 array of strings: &#96;&#39;&#39;&#96;, &#96;&#39;X&#39;&#96;, or &#96;&#39;O&#39;&#96;
 + **Board Type:**
@@ -9124,7 +8917,7 @@ Lines added: 5, lines removed: 2
 + - Validates 3x3 size on construction
 + - Prevents external mutation (returns copies)
   - Indexed [row][col] starting at 0
-  
+
 ```
 
 </details>
@@ -9186,7 +8979,7 @@ Lines added: 1, lines removed: 1
 -   board: BoardCell[][];
 +   board: BoardCell[][];  // Serialized as array for JSON (Board.toArray())
   }
-  
+
 ```
 
 </details>
@@ -9213,9 +9006,9 @@ Lines added: 3, lines removed: 1
     playerSymbol: &#39;X&#39; | &#39;O&#39;      // Which symbol this client is playing as
   }
   &#96;&#96;&#96;
-+ 
++
 + **Note:** WebSocket messages use &#96;BoardCell[][]&#96; for JSON serialization. Server converts &#96;Board&#96; object to array using &#96;board.toArray()&#96; before sending.
-  
+
   **Example:**
 ```
 
@@ -9304,42 +9097,42 @@ Lines added: 37, lines removed: 11
 ```diff
 @@ -1228,16 +1228,42 @@
   ### Board State Format
-  
+
 - **Board Representation:**
 - - 3x3 array of strings
 - - Values: &#96;&#39;&#39;&#96; (empty), &#96;&#39;X&#39;&#96;, or &#96;&#39;O&#39;&#96;
 - - Indexed as &#96;board[row][col]&#96; where row and col are 0-2
-- 
+-
 - **Example:**
 + **Board Type Usage:**
-+ 
++
 + **Internal (Server/Client):**
 + &#96;&#96;&#96;typescript
 + // Create empty board
 + const board = new Board();
-+ 
++
 + // Create from array
 + const board = Board.fromArray([
 +   [&quot;X&quot;, &quot;O&quot;, &quot;&quot;],
 +   [&quot;&quot;, &quot;X&quot;, &quot;O&quot;],
 +   [&quot;O&quot;, &quot;&quot;, &quot;X&quot;]
 + ]);
-+ 
++
 + // Access cells
 + const cell = board.getCell(1, 1);  // Returns &#39;X&#39;
 + board.setCell(0, 0, &#39;X&#39;);
 + const isEmpty = board.isEmpty(1, 1);  // false
 + const isFull = board.isFull();  // false
-+ 
++
 + // Serialize for JSON (WebSocket messages)
 + const array = board.toArray();  // Returns BoardCell[][]
 + &#96;&#96;&#96;
-+ 
++
 + **WebSocket Messages (JSON):**
 + - Messages use &#96;BoardCell[][]&#96; for serialization
 + - Server converts: &#96;board.toArray()&#96; before sending
 + - Client converts: &#96;Board.fromArray()&#96; after receiving
-+ 
++
 + **Example JSON:**
   &#96;&#96;&#96;json
 - [
@@ -9355,7 +9148,7 @@ Lines added: 37, lines removed: 11
 +   ]
 + }
   &#96;&#96;&#96;
-  
+
 ```
 
 </details>
@@ -9404,12 +9197,12 @@ Lines added: 61, lines removed: undefined
 @@ -250,4 +250,65 @@
     | { type: &#39;error&#39;; code: ErrorCode; message: string; details?: unknown };
   &#96;&#96;&#96;
-+ 
++
 + #### Board (Value Object)
 + &#96;&#96;&#96;typescript
 + class Board {
 +   private readonly cells: BoardCell[][];
-+ 
++
 +   constructor(cells?: BoardCell[][]) {
 +     if (cells) {
 +       this.validateBoard(cells);
@@ -9423,41 +9216,41 @@ Lines added: 61, lines removed: undefined
 +       ];
 +     }
 +   }
-+ 
++
 +   getCell(row: number, col: number): BoardCell {
 +     this.validatePosition(row, col);
 +     return this.cells[row][col];
 +   }
-+ 
++
 +   setCell(row: number, col: number, value: BoardCell): void {
 +     this.validatePosition(row, col);
 +     this.cells[row][col] = value;
 +   }
-+ 
++
 +   isEmpty(row: number, col: number): boolean {
 +     return this.getCell(row, col) === &#39;&#39;;
 +   }
-+ 
++
 +   toArray(): BoardCell[][] {
 +     // Return deep copy to prevent external mutation
 +     return this.cells.map(row =&gt; [...row]);
 +   }
-+ 
++
 +   isFull(): boolean {
 +     return this.cells.every(row =&gt; row.every(cell =&gt; cell !== &#39;&#39;));
 +   }
-+ 
++
 +   static fromArray(cells: BoardCell[][]): Board {
 +     return new Board(cells);
 +   }
-+ 
++
 +   private validateBoard(cells: BoardCell[][]): void {
 +     if (cells.length !== 3) throw new Error(&#39;Board must be 3x3&#39;);
 +     for (const row of cells) {
 +       if (row.length !== 3) throw new Error(&#39;Board must be 3x3&#39;);
 +     }
 +   }
-+ 
++
 +   private validatePosition(row: number, col: number): void {
 +     if (row &lt; 0 || row &gt; 2 || col &lt; 0 || col &gt; 2) {
 +       throw new Error(&#39;Position must be between 0 and 2&#39;);
@@ -9465,7 +9258,7 @@ Lines added: 61, lines removed: undefined
 +   }
 + }
 + &#96;&#96;&#96;
-  
+
   #### Move (Value Object)
 ```
 
@@ -9499,11 +9292,11 @@ Lines added: 4, lines removed: undefined
 @@ -250,4 +250,8 @@
     | { type: &#39;error&#39;; code: ErrorCode; message: string; details?: unknown };
   &#96;&#96;&#96;
-+ 
++
 + **Note:** WebSocket messages use &#96;BoardCell[][]&#96; for JSON serialization. Internally, code uses &#96;Board&#96; type:
 + - Server: Converts &#96;Board&#96; → &#96;BoardCell[][]&#96; using &#96;board.toArray()&#96; before sending
 + - Client: Converts &#96;BoardCell[][]&#96; → &#96;Board&#96; using &#96;Board.fromArray()&#96; after receiving
-  
+
   #### Board (Value Object)
 ```
 
@@ -9526,26 +9319,20 @@ Lint results
 
 Lint errors for `docs/architecture-summary.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
-| "hget": Unknown word. | 190:3-190:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
-| "hset": Unknown word. | 191:3-191:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
+| Message                  | Range        | Severity                        |
+| ------------------------ | ------------ | ------------------------------- |
+| "hget": Unknown word.    | 190:3-190:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
+| "hset": Unknown word.    | 191:3-191:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hgetall": Unknown word. | 192:3-192:10 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Finding and updating the IGameStateService interface in architecture.md:
-
 
 ---
 
@@ -9554,7 +9341,6 @@ Finding and updating the IGameStateService interface in architecture.md:
 <summary>Tool use: **grep** • Grep for "interface IGameStateService|IGameStateService.*\{" in "docs/architecture.md" • 0 matches</summary>
 
 Output mode: content
-
 
 _No matches found_
 
@@ -9571,13 +9357,9 @@ _No matches found_
 
 ---
 
-
-
 ---
 
-
 Adding a section explaining the Board type and its benefits:
-
 
 ---
 
@@ -9603,20 +9385,16 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Checking what's already in the file and adding the Board type definition if needed:
-
 
 ---
 
@@ -9628,13 +9406,9 @@ Checking what's already in the file and adding the Board type definition if need
 
 ---
 
-
-
 ---
 
-
 Adding the full Board class definition:
-
 
 ---
 
@@ -9647,16 +9421,16 @@ Lines added: 97, lines removed: undefined
 
 ```diff
 @@ -501,4 +501,101 @@
-  
+
   ## Data Architecture
-+ 
++
 + ### Board Type
-+ 
++
 + **Board Class (Value Object):**
 + &#96;&#96;&#96;typescript
 + class Board {
 +   private readonly cells: BoardCell[][];
-+ 
++
 +   constructor(cells?: BoardCell[][]) {
 +     if (cells) {
 +       this.validateBoard(cells);
@@ -9670,34 +9444,34 @@ Lines added: 97, lines removed: undefined
 +       ];
 +     }
 +   }
-+ 
++
 +   getCell(row: number, col: number): BoardCell {
 +     this.validatePosition(row, col);
 +     return this.cells[row][col];
 +   }
-+ 
++
 +   setCell(row: number, col: number, value: BoardCell): void {
 +     this.validatePosition(row, col);
 +     this.cells[row][col] = value;
 +   }
-+ 
++
 +   isEmpty(row: number, col: number): boolean {
 +     return this.getCell(row, col) === &#39;&#39;;
 +   }
-+ 
++
 +   toArray(): BoardCell[][] {
 +     // Return deep copy to prevent external mutation
 +     return this.cells.map(row =&gt; [...row]);
 +   }
-+ 
++
 +   isFull(): boolean {
 +     return this.cells.every(row =&gt; row.every(cell =&gt; cell !== &#39;&#39;));
 +   }
-+ 
++
 +   static fromArray(cells: BoardCell[][]): Board {
 +     return new Board(cells);
 +   }
-+ 
++
 +   private validateBoard(cells: BoardCell[][]): void {
 +     if (cells.length !== 3) {
 +       throw new Error(&#39;Board must be 3x3&#39;);
@@ -9708,7 +9482,7 @@ Lines added: 97, lines removed: undefined
 +       }
 +     }
 +   }
-+ 
++
 +   private validatePosition(row: number, col: number): void {
 +     if (row &lt; 0 || row &gt; 2 || col &lt; 0 || col &gt; 2) {
 +       throw new Error(&#39;Position must be between 0 and 2&#39;);
@@ -9716,7 +9490,7 @@ Lines added: 97, lines removed: undefined
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Benefits of Board Type:**
 + - **Encapsulation**: Hides internal &#96;BoardCell[][]&#96; structure
 + - **Type Safety**: Prevents using raw arrays incorrectly
@@ -9724,29 +9498,29 @@ Lines added: 97, lines removed: undefined
 + - **Immutability**: &#96;toArray()&#96; returns copies, prevents external mutation
 + - **Semantic Methods**: &#96;isEmpty()&#96;, &#96;isFull()&#96;, &#96;getCell()&#96;, &#96;setCell()&#96;
 + - **Serialization**: Easy conversion to/from JSON arrays for WebSocket messages
-+ 
++
 + **Usage Examples:**
 + &#96;&#96;&#96;typescript
 + // Create empty board
 + const board = new Board();
-+ 
++
 + // Create from array
 + const board = Board.fromArray([
 +   [&quot;X&quot;, &quot;O&quot;, &quot;&quot;],
 +   [&quot;&quot;, &quot;X&quot;, &quot;O&quot;],
 +   [&quot;O&quot;, &quot;&quot;, &quot;X&quot;]
 + ]);
-+ 
++
 + // Access cells
 + const cell = board.getCell(1, 1);  // Returns &#39;X&#39;
 + board.setCell(0, 0, &#39;X&#39;);
 + const isEmpty = board.isEmpty(1, 1);  // false
 + const isFull = board.isFull();  // false
-+ 
++
 + // Serialize for JSON (WebSocket messages)
 + const array = board.toArray();  // Returns BoardCell[][]
 + &#96;&#96;&#96;
-  
+
   ### Game State Model
 ```
 
@@ -9770,14 +9544,14 @@ Lines added: undefined, lines removed: 7
 @@ -549,11 +646,4 @@
   }
   &#96;&#96;&#96;
-- 
+-
 - **Board Type:**
 - - Encapsulated as &#96;Board&#96; class (not raw &#96;BoardCell[][]&#96;)
 - - Provides methods: &#96;getCell()&#96;, &#96;setCell()&#96;, &#96;isEmpty()&#96;, &#96;isFull()&#96;, &#96;toArray()&#96;
 - - Validates 3x3 size on construction
 - - Prevents external mutation (returns copies)
 - - Indexed [row][col] starting at 0
-  
+
   **Player Assignment:**
 ```
 
@@ -9797,8 +9571,8 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
@@ -9812,13 +9586,9 @@ you can mention use of DTO boardDTO
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Adding a BoardDTO section to document its use for data transfer (WebSocket messages, Redis storage) while Board is used internally:
-
 
 ---
 
@@ -9836,27 +9606,21 @@ Adding a BoardDTO section to document its use for data transfer (WebSocket messa
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `docs/architecture.md` | `- **Serialization**: Easy conversion to/from JSON arrays for WebSocket messages` | L577 |
-| `docs/architecture.md` | `**Note:** WebSocket messages use `BoardCell[][]` for JSON serialization. Server converts `Board` object to array using `board.toArray()` before sending.` | L1034 |
-| `docs/architecture.md` | `- Messages use `BoardCell[][]` for serialization` | L1345 |
-| `docs/architecture.md` | `- Efficient board state serialization` | L1436 |
-
+| File                   | Content                                                                                                                                                | Line  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| `docs/architecture.md` | `- **Serialization**: Easy conversion to/from JSON arrays for WebSocket messages`                                                                      | L577  |
+| `docs/architecture.md` | `**Note:** WebSocket messages use `BoardCell[][]`for JSON serialization. Server converts`Board`object to array using`board.toArray()` before sending.` | L1034 |
+| `docs/architecture.md` | `- Messages use `BoardCell[][]` for serialization`                                                                                                     | L1345 |
+| `docs/architecture.md` | `- Efficient board state serialization`                                                                                                                | L1436 |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Adding a BoardDTO section explaining its use for data transfer:
-
 
 ---
 
@@ -9872,63 +9636,63 @@ Lines added: 56, lines removed: undefined
   // Serialize for JSON (WebSocket messages)
   const array = board.toArray();  // Returns BoardCell[][]
 + &#96;&#96;&#96;
-+ 
++
 + ### BoardDTO (Data Transfer Object)
-+ 
++
 + **Purpose:** DTO for serialization and data transfer (WebSocket messages, Redis storage)
-+ 
++
 + **BoardDTO Type:**
 + &#96;&#96;&#96;typescript
 + // DTO for data transfer (WebSocket, Redis)
 + export type BoardDTO = BoardCell[][];
-+ 
++
 + // Conversion methods
-+ export class BoardMapper {
++ export class BoardUtils {
 +   static toDTO(board: Board): BoardDTO {
 +     return board.toArray();
 +   }
-+ 
++
 +   static fromDTO(dto: BoardDTO): Board {
 +     return Board.fromArray(dto);
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Usage:**
 + - **WebSocket Messages**: Use &#96;BoardDTO&#96; (serialized as &#96;BoardCell[][]&#96;)
 + - **Redis Storage**: Use &#96;BoardDTO&#96; (JSON serialization)
 + - **Domain Logic**: Use &#96;Board&#96; (domain object with methods)
-+ - **Conversion**: &#96;BoardMapper.toDTO()&#96; and &#96;BoardMapper.fromDTO()&#96;
-+ 
++ - **Conversion**: &#96;BoardUtils.toDTO()&#96; and &#96;BoardUtils.fromDTO()&#96;
++
 + **Why Use DTOs:**
 + - **Separation of Concerns**: Domain objects (&#96;Board&#96;) separate from transfer format (&#96;BoardDTO&#96;)
 + - **Serialization**: DTOs are plain data structures, easy to serialize/deserialize
 + - **API Contract**: DTOs define the external interface (WebSocket messages)
 + - **Storage**: DTOs used for Redis persistence (simple JSON)
 + - **Flexibility**: Can change domain object without changing API contract
-+ 
++
 + **Flow Example:**
 + &#96;&#96;&#96;typescript
 + // Domain layer: Work with Board object
 + const board = new Board();
 + board.setCell(1, 1, &#39;X&#39;);
-+ 
++
 + // Presentation layer: Convert to DTO for WebSocket
-+ const boardDTO = BoardMapper.toDTO(board);
++ const boardDTO = BoardUtils.toDTO(board);
 + const message = {
 +   type: &#39;update&#39;,
 +   gameCode: &#39;ABC123&#39;,
 +   board: boardDTO  // BoardCell[][]
 + };
-+ 
++
 + // Redis storage: Store as DTO
 + await redis.hset(&#96;game:${gameCode}&#96;, &#39;board&#39;, JSON.stringify(boardDTO));
-+ 
++
 + // Redis retrieval: Convert DTO back to Board
 + const storedDTO = JSON.parse(await redis.hget(&#96;game:${gameCode}&#96;, &#39;board&#39;));
-+ const board = BoardMapper.fromDTO(storedDTO);
++ const board = BoardUtils.fromDTO(storedDTO);
   &#96;&#96;&#96;
-  
+
 ```
 
 </details>
@@ -9947,20 +9711,20 @@ Lines added: 8, lines removed: 1
 ```diff
 @@ -1019,8 +1019,15 @@
   - Error: &#96;error&#96; message with appropriate code
-  
+
 - **Note:** WebSocket protocol uses &#96;row&#96;/&#96;col&#96; for simplicity, but internally the server uses &#96;Move&#96; objects. This allows:
-+ **Note:** 
++ **Note:**
 + - WebSocket protocol uses &#96;row&#96;/&#96;col&#96; for simplicity, but internally the server uses &#96;Move&#96; objects
 + - WebSocket messages use &#96;BoardDTO&#96; (BoardCell[][]) for serialization
-+ - Server converts: &#96;Board&#96; → &#96;BoardDTO&#96; using &#96;BoardMapper.toDTO()&#96; before sending
-+ - Server converts: &#96;BoardDTO&#96; → &#96;Board&#96; using &#96;BoardMapper.fromDTO()&#96; after receiving
-+ 
++ - Server converts: &#96;Board&#96; → &#96;BoardDTO&#96; using &#96;BoardUtils.toDTO()&#96; before sending
++ - Server converts: &#96;BoardDTO&#96; → &#96;Board&#96; using &#96;BoardUtils.fromDTO()&#96; after receiving
++
 + This allows:
   - Easy presentation changes (e.g., convert &quot;a1&quot; notation to Move internally)
   - Move history tracking (Move objects stored in Game.moves array)
   - Better encapsulation and testability
 + - Clean separation between domain objects and transfer objects
-  
+
   **Presentation Flexibility:**
 ```
 
@@ -9980,10 +9744,10 @@ Lines added: 1, lines removed: 1
 ```diff
 @@ -1095,5 +1095,5 @@
   &#96;&#96;&#96;
-  
+
 - **Note:** WebSocket messages use &#96;BoardCell[][]&#96; for JSON serialization. Server converts &#96;Board&#96; object to array using &#96;board.toArray()&#96; before sending.
-+ **Note:** WebSocket messages use &#96;BoardDTO&#96; (which is &#96;BoardCell[][]&#96;) for JSON serialization. Server converts &#96;Board&#96; → &#96;BoardDTO&#96; using &#96;BoardMapper.toDTO()&#96; before sending. Client converts &#96;BoardDTO&#96; → &#96;Board&#96; using &#96;BoardMapper.fromDTO()&#96; after receiving.
-  
++ **Note:** WebSocket messages use &#96;BoardDTO&#96; (which is &#96;BoardCell[][]&#96;) for JSON serialization. Server converts &#96;Board&#96; → &#96;BoardDTO&#96; using &#96;BoardUtils.toDTO()&#96; before sending. Client converts &#96;BoardDTO&#96; → &#96;Board&#96; using &#96;BoardUtils.fromDTO()&#96; after receiving.
+
   **Example:**
 ```
 
@@ -10003,7 +9767,7 @@ Lines added: 2, lines removed: 2
 ```diff
 @@ -369,9 +369,9 @@
   &#96;&#96;&#96;
-  
+
 - **Redis Game State:**
 + **Redis Game State (using BoardDTO):**
   &#96;&#96;&#96;json
@@ -10022,12 +9786,12 @@ Lines added: 5, lines removed: undefined
 @@ -383,4 +383,9 @@
   }
   &#96;&#96;&#96;
-+ 
++
 + **Note:** Redis stores &#96;BoardDTO&#96; (serialized as JSON). When loading from Redis:
 + 1. Parse JSON to get &#96;BoardDTO&#96; (BoardCell[][])
-+ 2. Convert to domain object: &#96;BoardMapper.fromDTO(boardDTO)&#96; → &#96;Board&#96;
++ 2. Convert to domain object: &#96;BoardUtils.fromDTO(boardDTO)&#96; → &#96;Board&#96;
 + 3. Use &#96;Board&#96; object in domain logic
-  
+
   ### Communication Patterns
 ```
 
@@ -10047,7 +9811,7 @@ Lines added: 1, lines removed: 1
 ```diff
 @@ -255,5 +255,5 @@
   - Client: Converts &#96;BoardCell[][]&#96; → &#96;Board&#96; using &#96;Board.fromArray()&#96; after receiving
-  
+
 - #### Board (Value Object)
 + #### Board (Domain Value Object)
   &#96;&#96;&#96;typescript
@@ -10061,30 +9825,30 @@ Lines added: 23, lines removed: undefined
 @@ -315,4 +315,27 @@
   }
   &#96;&#96;&#96;
-+ 
++
 + #### BoardDTO (Data Transfer Object)
 + &#96;&#96;&#96;typescript
 + // DTO for serialization and data transfer
 + export type BoardDTO = BoardCell[][];
-+ 
++
 + // Mapper for conversion between Board and BoardDTO
-+ export class BoardMapper {
++ export class BoardUtils {
 +   static toDTO(board: Board): BoardDTO {
 +     return board.toArray();
 +   }
-+ 
++
 +   static fromDTO(dto: BoardDTO): Board {
 +     return Board.fromArray(dto);
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Usage:**
 + - **Domain Logic**: Use &#96;Board&#96; (domain object with methods)
 + - **WebSocket Messages**: Use &#96;BoardDTO&#96; (serialized as &#96;BoardCell[][]&#96;)
 + - **Redis Storage**: Use &#96;BoardDTO&#96; (JSON serialization)
-+ - **Conversion**: &#96;BoardMapper.toDTO()&#96; and &#96;BoardMapper.fromDTO()&#96;
-  
++ - **Conversion**: &#96;BoardUtils.toDTO()&#96; and &#96;BoardUtils.fromDTO()&#96;
+
   #### Move (Value Object)
 ```
 
@@ -10107,35 +9871,27 @@ Lint results
 
 Lint errors for `docs/architecture.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
+| Message               | Range         | Severity                        |
+| --------------------- | ------------- | ------------------------------- |
 | "hset": Unknown word. | 655:13-655:17 | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hget": Unknown word. | 658:42-658:46 | DIAGNOSTIC_SEVERITY_INFORMATION |
 
-
 Lint errors for `docs/architecture-summary.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
-| "hget": Unknown word. | 190:3-190:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
-| "hset": Unknown word. | 191:3-191:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
+| Message                  | Range        | Severity                        |
+| ------------------------ | ------------ | ------------------------------- |
+| "hget": Unknown word.    | 190:3-190:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
+| "hset": Unknown word.    | 191:3-191:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hgetall": Unknown word. | 192:3-192:10 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Updating the shared types section to include BoardDTO:
-
 
 ---
 
@@ -10163,26 +9919,20 @@ Lint results
 
 Lint errors for `docs/architecture.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
+| Message               | Range         | Severity                        |
+| --------------------- | ------------- | ------------------------------- |
 | "hset": Unknown word. | 655:13-655:17 | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hget": Unknown word. | 658:42-658:46 | DIAGNOSTIC_SEVERITY_INFORMATION |
 
-
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 Finding where Board is defined in the shared types section and adding BoardDTO:
 
-
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
@@ -10193,14 +9943,10 @@ Finding where Board is defined in the shared types section and adding BoardDTO:
 
 ---
 
-
-
 ---
-
 
 Searching for the Board definition in the shared types section:
 
-
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
@@ -10211,13 +9957,9 @@ Searching for the Board definition in the shared types section:
 
 ---
 
-
-
 ---
 
-
 Updating the shared types section to include BoardDTO:
-
 
 ---
 
@@ -10286,7 +10028,7 @@ Lines added: 1, lines removed: 1
 -   board: BoardCell[][];  // Serialized as array for JSON (Board.toArray())
 +   board: BoardDTO;  // BoardDTO (BoardCell[][]) for JSON serialization
   }
-  
+
 ```
 
 </details>
@@ -10307,25 +10049,19 @@ Lint results
 
 Lint errors for `docs/architecture.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
+| Message               | Range         | Severity                        |
+| --------------------- | ------------- | ------------------------------- |
 | "hset": Unknown word. | 655:13-655:17 | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hget": Unknown word. | 658:42-658:46 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Adding BoardDTO to the shared types section:
-
 
 ---
 
@@ -10340,21 +10076,21 @@ Lines added: 14, lines removed: undefined
 @@ -1747,4 +1747,18 @@
     }
   }
-+ 
++
 + // DTO for data transfer (WebSocket, Redis)
 + export type BoardDTO = BoardCell[][];
-+ 
++
 + // Mapper for conversion between Board (domain) and BoardDTO (transfer)
-+ export class BoardMapper {
++ export class BoardUtils {
 +   static toDTO(board: Board): BoardDTO {
 +     return board.toArray();
 +   }
-+ 
++
 +   static fromDTO(dto: BoardDTO): Board {
 +     return Board.fromArray(dto);
 +   }
 + }
-  
+
   export interface BoardPosition {
 ```
 
@@ -10389,48 +10125,49 @@ Lint results
 
 Lint errors for `docs/architecture.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
+| Message               | Range         | Severity                        |
+| --------------------- | ------------- | ------------------------------- |
 | "hset": Unknown word. | 655:13-655:17 | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hget": Unknown word. | 658:42-658:46 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 Added BoardDTO documentation to the architecture. Summary:
 
 ## Changes Made
 
 ### 1. **BoardDTO Type Definition**
+
 - Added `BoardDTO` type: `export type BoardDTO = BoardCell[][]`
 - Defined in `packages/shared/src/types/game.ts`
 
-### 2. **BoardMapper Class**
+### 2. **BoardUtils Class**
+
 - Conversion utilities between `Board` (domain) and `BoardDTO` (transfer)
-- `BoardMapper.toDTO(board: Board): BoardDTO` - Convert domain to DTO
-- `BoardMapper.fromDTO(dto: BoardDTO): Board` - Convert DTO to domain
+- `BoardUtils.toDTO(board: Board): BoardDTO` - Convert domain to DTO
+- `BoardUtils.fromDTO(dto: BoardDTO): Board` - Convert DTO to domain
 
 ### 3. **Updated Message Types**
+
 - WebSocket messages use `BoardDTO` instead of `BoardCell[][]`
 - Clearer intent: DTOs are for data transfer
 
 ### 4. **Usage Documentation**
+
 Added examples showing:
+
 - Domain logic uses `Board` objects
 - WebSocket messages use `BoardDTO`
 - Redis storage uses `BoardDTO`
-- Conversion flow: `Board` ↔ `BoardDTO` using `BoardMapper`
+- Conversion flow: `Board` ↔ `BoardDTO` using `BoardUtils`
 
 ### 5. **Benefits Explained**
+
 - Separation of concerns: Domain objects separate from transfer format
 - Serialization: DTOs are plain data structures
 - API contract: DTOs define external interface
@@ -10438,13 +10175,14 @@ Added examples showing:
 - Flexibility: Can change domain object without changing API contract
 
 ### Flow Example Added:
+
 ```typescript
 // Domain: Work with Board
 const board = new Board();
 board.setCell(1, 1, 'X');
 
 // Convert to DTO for WebSocket
-const boardDTO = BoardMapper.toDTO(board);
+const boardDTO = BoardUtils.toDTO(board);
 const message = { type: 'update', board: boardDTO };
 
 // Redis: Store as DTO
@@ -10452,7 +10190,7 @@ await redis.hset(`game:${gameCode}`, 'board', JSON.stringify(boardDTO));
 
 // Redis: Retrieve and convert back
 const storedDTO = JSON.parse(await redis.hget(`game:${gameCode}`, 'board'));
-const board = BoardMapper.fromDTO(storedDTO);
+const board = BoardUtils.fromDTO(storedDTO);
 ```
 
 The architecture now documents the use of `BoardDTO` for data transfer while keeping `Board` as the domain object for business logic.
@@ -10467,13 +10205,9 @@ describe dependeancy graph between layers and components so it will be used for 
 
 _**Agent (model composer-1, mode Agent)**_
 
-
-
 ---
 
-
 Adding a dependency graph section covering layer and component dependencies, development order, and rules to prevent bugs:
-
 
 ---
 
@@ -10491,42 +10225,36 @@ Adding a dependency graph section covering layer and component dependencies, dev
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `docs/architecture.md` | `This architecture defines a stateless, real-time multiplayer Tic-Tac-Toe game system using TypeScript, WebSocket servers, Redis for state synchronization, and Docker Compose deployment. The system demonstrates distributed architecture principles with two independent server instances behind a load balancer, maintaining real-time game state consistency across servers through Redis pub/sub.` | L5 |
-| `docs/architecture.md` | `\| Server Framework \| NestJS \| Latest \| All \| TypeScript-first, built-in WebSocket support, dependency injection, perfect for SOLID/DRY principles \|` | L34 |
-| `docs/architecture.md` | `\| Architecture Pattern \| Layered Architecture \| - \| All \| Enables SOLID/DRY principles, separation of concerns \|` | L37 |
-| `docs/architecture.md` | `│   │   │   ├── domain/` | L61 |
-| `docs/architecture.md` | `│   │   │   │   │   ├── Player.ts` | L64 |
-| `docs/architecture.md` | `│   │   │   ├── application/` | L73 |
-| `docs/architecture.md` | `│   │   │   ├── infrastructure/` | L83 |
-| `docs/architecture.md` | `│   │   │   ├── presentation/` | L90 |
-| `docs/architecture.md` | `│   │   │   │   ├── domain/` | L99 |
-| `docs/architecture.md` | `│   │   │   │   ├── application/` | L100 |
-| `docs/architecture.md` | `│   │   │   │   └── infrastructure/` | L101 |
-| `docs/architecture.md` | `│   │   │   ├── domain/` | L114 |
-| `docs/architecture.md` | `│   │   │   ├── application/` | L119 |
-| `docs/architecture.md` | `│   │   │   ├── infrastructure/` | L126 |
-| `docs/architecture.md` | `│   │   │   └── presentation/` | L131 |
-| `docs/architecture.md` | `\| Game Management \| `application/services/GameService.ts`<br>`infrastructure/redis/RedisGameRepository.ts` \| GameService, RedisGameRepository, CreateGameUseCase, JoinGameUseCase \|` | L182 |
-| `docs/architecture.md` | `\| Gameplay \| `application/services/MoveValidationService.ts`<br>`application/use-cases/MakeMoveUseCase.ts` \| MoveValidationService, MakeMoveUseCase, Game entity \|` | L183 |
-| `docs/architecture.md` | `\| Real-Time Synchronization \| `infrastructure/redis/RedisClient.ts`<br>`application/use-cases/SyncGameStateUseCase.ts` \| Redis pub/sub, SyncGameStateUseCase, WebSocketHandler \|` | L184 |
-| `docs/architecture.md` | `\| Client Interface \| `presentation/handlers/WebSocketMessageHandler.ts`<br>`infrastructure/websocket/WebSocketServer.ts` \| WebSocketServer, WebSocketMessageHandler \|` | L185 |
-
+| File                   | Content                                                                                                                                                                                                                                                                                                                                                                                                  | Line |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| `docs/architecture.md` | `This architecture defines a stateless, real-time multiplayer Tic-Tac-Toe game system using TypeScript, WebSocket servers, Redis for state synchronization, and Docker Compose deployment. The system demonstrates distributed architecture principles with two independent server instances behind a load balancer, maintaining real-time game state consistency across servers through Redis pub/sub.` | L5   |
+| `docs/architecture.md` | `\| Server Framework \| NestJS \| Latest \| All \| TypeScript-first, built-in WebSocket support, dependency injection, perfect for SOLID/DRY principles \|`                                                                                                                                                                                                                                              | L34  |
+| `docs/architecture.md` | `\| Architecture Pattern \| Layered Architecture \| - \| All \| Enables SOLID/DRY principles, separation of concerns \|`                                                                                                                                                                                                                                                                                 | L37  |
+| `docs/architecture.md` | `│   │   │   ├── domain/`                                                                                                                                                                                                                                                                                                                                                                                | L61  |
+| `docs/architecture.md` | `│   │   │   │   │   ├── Player.ts`                                                                                                                                                                                                                                                                                                                                                                      | L64  |
+| `docs/architecture.md` | `│   │   │   ├── application/`                                                                                                                                                                                                                                                                                                                                                                           | L73  |
+| `docs/architecture.md` | `│   │   │   ├── infrastructure/`                                                                                                                                                                                                                                                                                                                                                                        | L83  |
+| `docs/architecture.md` | `│   │   │   ├── presentation/`                                                                                                                                                                                                                                                                                                                                                                          | L90  |
+| `docs/architecture.md` | `│   │   │   │   ├── domain/`                                                                                                                                                                                                                                                                                                                                                                            | L99  |
+| `docs/architecture.md` | `│   │   │   │   ├── application/`                                                                                                                                                                                                                                                                                                                                                                       | L100 |
+| `docs/architecture.md` | `│   │   │   │   └── infrastructure/`                                                                                                                                                                                                                                                                                                                                                                    | L101 |
+| `docs/architecture.md` | `│   │   │   ├── domain/`                                                                                                                                                                                                                                                                                                                                                                                | L114 |
+| `docs/architecture.md` | `│   │   │   ├── application/`                                                                                                                                                                                                                                                                                                                                                                           | L119 |
+| `docs/architecture.md` | `│   │   │   ├── infrastructure/`                                                                                                                                                                                                                                                                                                                                                                        | L126 |
+| `docs/architecture.md` | `│   │   │   └── presentation/`                                                                                                                                                                                                                                                                                                                                                                          | L131 |
+| `docs/architecture.md` | `\| Game Management \| `application/services/game.service.ts`<br>`infrastructure/redis/RedisGameRepository.ts` \| GameService, RedisGameRepository, CreateGameUseCase, JoinGameUseCase \|`                                                                                                                                                                                                                | L182 |
+| `docs/architecture.md` | `\| Gameplay \| `application/services/MoveValidationService.ts`<br>`application/use-cases/MakeMoveUseCase.ts` \| MoveValidationService, MakeMoveUseCase, Game entity \|`                                                                                                                                                                                                                                 | L183 |
+| `docs/architecture.md` | `\| Real-Time Synchronization \| `infrastructure/redis/RedisClient.ts`<br>`application/use-cases/SyncGameStateUseCase.ts` \| Redis pub/sub, SyncGameStateUseCase, WebSocketHandler \|`                                                                                                                                                                                                                   | L184 |
+| `docs/architecture.md` | `\| Client Interface \| `presentation/handlers/WebSocketMessageHandler.ts`<br>`infrastructure/websocket/WebSocketServer.ts` \| WebSocketServer, WebSocketMessageHandler \|`                                                                                                                                                                                                                              | L185 |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Adding a dependency graph section after the project structure:
-
 
 ---
 
@@ -10549,11 +10277,11 @@ Lines added: 506, lines removed: undefined
 @@ -298,4 +298,510 @@
   - Infrastructure → Domain (implements domain interfaces)
   - Application depends on domain interfaces, not implementations
-+ 
++
 + ## Dependency Graph &amp; Development Order
-+ 
++
 + ### Layer Dependency Graph
-+ 
++
 + &#96;&#96;&#96;
 + ┌─────────────────────────────────────────────────────────────┐
 + │                    EXTERNAL SYSTEMS                         │
@@ -10582,7 +10310,7 @@ Lines added: 506, lines removed: undefined
 + │  └──────────────┘  └──────────────┘  └──────────────┘      │
 + │                                                               │
 + │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-+ │  │IGameRepository│ │IGameStateService│ │IRedisClient │      │
++ │  │GameRepositoryInterface│ │IGameStateService│ │IRedisClient │      │
 + │  │   Interface   │  │   Interface   │  │  Interface  │      │
 + │  └──────────────┘  └──────────────┘  └──────────────┘      │
 + └───────────┬─────────────────────────────────────────────────┘
@@ -10616,140 +10344,140 @@ Lines added: 506, lines removed: undefined
 + │  └──────────────────┘  └──────────────────┘                   │
 + └────────────────────────────────────────────────────────────────┘
 + &#96;&#96;&#96;
-+ 
++
 + ### Component Dependency Details
-+ 
++
 + #### Domain Layer (No Dependencies)
-+ 
++
 + **Components:**
 + - &#96;Game&#96; entity
 + - &#96;Move&#96; entity
 + - &#96;Board&#96; value object
 + - &#96;GameCode&#96; value object
 + - &#96;BoardPosition&#96; value object
-+ - &#96;IGameRepository&#96; interface
++ - &#96;GameRepositoryInterface&#96; interface
 + - &#96;IGameStateService&#96; interface
 + - &#96;IRedisClient&#96; interface
-+ 
++
 + **Dependencies:** NONE (pure TypeScript types and classes)
-+ 
++
 + **Development Order:** Can be developed first, independently
-+ 
++
 + ---
-+ 
++
 + #### Application Layer (Depends on Domain)
-+ 
++
 + **Components:**
-+ - &#96;GameService&#96; → depends on: &#96;IGameRepository&#96;, &#96;IGameStateService&#96;
++ - &#96;GameService&#96; → depends on: &#96;GameRepositoryInterface&#96;, &#96;IGameStateService&#96;
 + - &#96;MoveValidationService&#96; → depends on: &#96;Board&#96;, &#96;Move&#96;
-+ - &#96;GameStateService&#96; → depends on: &#96;IGameRepository&#96;, &#96;Board&#96;, &#96;Move&#96;
-+ - &#96;CreateGameUseCase&#96; → depends on: &#96;GameService&#96;, &#96;IGameRepository&#96;
-+ - &#96;JoinGameUseCase&#96; → depends on: &#96;GameService&#96;, &#96;IGameRepository&#96;
++ - &#96;GameStateService&#96; → depends on: &#96;GameRepositoryInterface&#96;, &#96;Board&#96;, &#96;Move&#96;
++ - &#96;CreateGameUseCase&#96; → depends on: &#96;GameService&#96;, &#96;GameRepositoryInterface&#96;
++ - &#96;JoinGameUseCase&#96; → depends on: &#96;GameService&#96;, &#96;GameRepositoryInterface&#96;
 + - &#96;MakeMoveUseCase&#96; → depends on: &#96;GameService&#96;, &#96;MoveValidationService&#96;, &#96;Move&#96;
 + - &#96;SyncGameStateUseCase&#96; → depends on: &#96;GameStateService&#96;, &#96;IRedisClient&#96;
-+ 
++
 + **Dependencies:**
-+ - Domain interfaces (&#96;IGameRepository&#96;, &#96;IGameStateService&#96;, &#96;IRedisClient&#96;)
++ - Domain interfaces (&#96;GameRepositoryInterface&#96;, &#96;IGameStateService&#96;, &#96;IRedisClient&#96;)
 + - Domain entities (&#96;Game&#96;, &#96;Move&#96;, &#96;Board&#96;)
-+ 
++
 + **Development Order:** After Domain layer is complete
-+ 
++
 + ---
-+ 
++
 + #### Infrastructure Layer (Implements Domain Interfaces)
-+ 
++
 + **Components:**
 + - &#96;RedisService&#96; → implements: &#96;IRedisClient&#96;
-+ - &#96;RedisGameRepository&#96; → implements: &#96;IGameRepository&#96;
++ - &#96;RedisGameRepository&#96; → implements: &#96;GameRepositoryInterface&#96;
 + - &#96;RedisModule&#96; → provides: &#96;RedisService&#96;, &#96;RedisGameRepository&#96;
 + - &#96;ConfigModule&#96; → provides: Environment configuration
-+ 
++
 + **Dependencies:**
 + - Domain interfaces (implements them)
 + - External: &#96;ioredis&#96; library
 + - External: Redis server
-+ 
++
 + **Development Order:** Can be developed in parallel with Application layer (both depend on Domain)
-+ 
++
 + ---
-+ 
++
 + #### Presentation Layer (Depends on Application)
-+ 
++
 + **Components:**
 + - &#96;GameGateway&#96; → depends on: &#96;GameService&#96;, &#96;MakeMoveUseCase&#96;, &#96;JoinGameUseCase&#96;
 + - &#96;GameController&#96; → depends on: Health check utilities
 + - &#96;GameModule&#96; → wires: Gateway, Controller, Services
-+ 
++
 + **Dependencies:**
 + - Application services (&#96;GameService&#96;, use cases)
 + - Infrastructure (via dependency injection)
 + - External: NestJS WebSocket Gateway
 + - External: WebSocket connections
-+ 
++
 + **Development Order:** After Application and Infrastructure layers
-+ 
++
 + ---
-+ 
++
 + ### Dependency Rules (Prevent Bugs)
-+ 
++
 + #### ✅ Allowed Dependencies
-+ 
++
 + 1. **Presentation → Application → Domain**
 +    &#96;&#96;&#96;
-+    GameGateway → GameService → IGameRepository
++    GameGateway → GameService → GameRepositoryInterface
 +    &#96;&#96;&#96;
-+ 
++
 + 2. **Infrastructure → Domain (implements interfaces)**
 +    &#96;&#96;&#96;
-+    RedisGameRepository → implements IGameRepository
++    RedisGameRepository → implements GameRepositoryInterface
 +    &#96;&#96;&#96;
-+ 
++
 + 3. **Application → Domain (uses interfaces, not implementations)**
 +    &#96;&#96;&#96;
-+    GameService → IGameRepository (interface, not RedisGameRepository)
++    GameService → GameRepositoryInterface (interface, not RedisGameRepository)
 +    &#96;&#96;&#96;
-+ 
++
 + 4. **Within same layer (coordination only)**
 +    &#96;&#96;&#96;
 +    MakeMoveUseCase → GameService (both in Application layer)
 +    &#96;&#96;&#96;
-+ 
++
 + #### ❌ Forbidden Dependencies (Will Cause Bugs)
-+ 
++
 + 1. **Domain → Any other layer**
 +    &#96;&#96;&#96;
 +    ❌ Game → RedisService (Domain must have NO dependencies)
 +    ❌ Move → GameService (Domain must be pure)
 +    &#96;&#96;&#96;
-+ 
++
 + 2. **Application → Infrastructure (direct)**
 +    &#96;&#96;&#96;
 +    ❌ GameService → RedisGameRepository (use interface instead)
-+    ✅ GameService → IGameRepository (correct)
++    ✅ GameService → GameRepositoryInterface (correct)
 +    &#96;&#96;&#96;
-+ 
++
 + 3. **Domain → Domain (circular)**
 +    &#96;&#96;&#96;
 +    ❌ Game → Move → Game (circular dependency)
 +    &#96;&#96;&#96;
-+ 
++
 + 4. **Presentation → Domain (bypass Application)**
 +    &#96;&#96;&#96;
 +    ❌ GameGateway → Game entity directly (use Application layer)
 +    ✅ GameGateway → GameService → Game (correct)
 +    &#96;&#96;&#96;
-+ 
++
 + 5. **Infrastructure → Application**
 +    &#96;&#96;&#96;
 +    ❌ RedisService → GameService (wrong direction)
 +    &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Development Order (Prevent Dependency Issues)
-+ 
++
 + #### Phase 1: Foundation (No Dependencies)
-+ 
++
 + **1. Domain Layer - Value Objects**
 + &#96;&#96;&#96;
 + 1. BoardPosition
@@ -10758,7 +10486,7 @@ Lines added: 506, lines removed: undefined
 + 4. Move (value object)
 + &#96;&#96;&#96;
 + **Why First:** No dependencies, pure TypeScript
-+ 
++
 + **2. Domain Layer - Entities**
 + &#96;&#96;&#96;
 + 5. Game entity
@@ -10766,27 +10494,27 @@ Lines added: 506, lines removed: undefined
 + 7. Move entity (if separate from value object)
 + &#96;&#96;&#96;
 + **Why Second:** Depends only on value objects
-+ 
++
 + **3. Domain Layer - Interfaces**
 + &#96;&#96;&#96;
-+ 8. IGameRepository
++ 8. GameRepositoryInterface
 + 9. IGameStateService
 + 10. IRedisClient
 + &#96;&#96;&#96;
 + **Why Third:** Define contracts before implementations
-+ 
++
 + ---
-+ 
++
 + #### Phase 2: Core Logic (Depends on Domain)
-+ 
++
 + **4. Application Layer - Services**
 + &#96;&#96;&#96;
 + 11. MoveValidationService (depends on Board, Move)
-+ 12. GameStateService (depends on IGameRepository, Board, Move)
-+ 13. GameService (depends on IGameRepository, IGameStateService)
++ 12. GameStateService (depends on GameRepositoryInterface, Board, Move)
++ 13. GameService (depends on GameRepositoryInterface, IGameStateService)
 + &#96;&#96;&#96;
 + **Why Fourth:** Business logic depends on domain
-+ 
++
 + **5. Application Layer - Use Cases**
 + &#96;&#96;&#96;
 + 14. CreateGameUseCase (depends on GameService)
@@ -10795,23 +10523,23 @@ Lines added: 506, lines removed: undefined
 + 17. SyncGameStateUseCase (depends on GameStateService, IRedisClient)
 + &#96;&#96;&#96;
 + **Why Fifth:** Orchestrates services
-+ 
++
 + ---
-+ 
++
 + #### Phase 3: Infrastructure (Implements Domain)
-+ 
++
 + **6. Infrastructure Layer - Redis**
 + &#96;&#96;&#96;
 + 18. RedisService (implements IRedisClient)
-+ 19. RedisGameRepository (implements IGameRepository)
++ 19. RedisGameRepository (implements GameRepositoryInterface)
 + 20. RedisModule (wires Redis components)
 + &#96;&#96;&#96;
 + **Why Sixth:** Can develop in parallel with Application (both depend on Domain)
-+ 
++
 + ---
-+ 
++
 + #### Phase 4: Presentation (Depends on Application)
-+ 
++
 + **7. Presentation Layer**
 + &#96;&#96;&#96;
 + 21. GameGateway (depends on use cases)
@@ -10820,11 +10548,11 @@ Lines added: 506, lines removed: undefined
 + 24. main.ts (bootstrap)
 + &#96;&#96;&#96;
 + **Why Last:** Depends on all other layers
-+ 
++
 + ---
-+ 
++
 + ### Dependency Injection Flow (NestJS)
-+ 
++
 + &#96;&#96;&#96;
 + main.ts
 +   └─&gt; AppModule
@@ -10832,87 +10560,87 @@ Lines added: 506, lines removed: undefined
 +             ├─&gt; GameGateway (Presentation)
 +             │    └─&gt; MakeMoveUseCase (Application)
 +             │         ├─&gt; GameService (Application)
-+             │         │    ├─&gt; IGameRepository (Domain interface)
++             │         │    ├─&gt; GameRepositoryInterface (Domain interface)
 +             │         │    └─&gt; IGameStateService (Domain interface)
 +             │         └─&gt; MoveValidationService (Application)
 +             │              └─&gt; Board, Move (Domain)
 +             │
 +             └─&gt; RedisModule (Infrastructure)
 +                  └─&gt; RedisGameRepository (Infrastructure)
-+                       └─&gt; implements IGameRepository (Domain)
++                       └─&gt; implements GameRepositoryInterface (Domain)
 + &#96;&#96;&#96;
-+ 
++
 + **Dependency Injection Rules:**
 + - **Provide interfaces** in Domain layer
 + - **Implement interfaces** in Infrastructure layer
 + - **Inject interfaces** in Application layer (not implementations)
 + - **Wire implementations** in NestJS modules
-+ 
++
 + ---
-+ 
++
 + ### Testing Order (Follows Dependency Order)
-+ 
++
 + **1. Domain Tests (No Mocks Needed)**
 + &#96;&#96;&#96;typescript
 + // Test Board, Move, Game entities
 + // Pure unit tests, no dependencies
 + &#96;&#96;&#96;
-+ 
++
 + **2. Application Tests (Mock Domain Interfaces)**
 + &#96;&#96;&#96;typescript
-+ // Mock IGameRepository, IGameStateService
++ // Mock GameRepositoryInterface, IGameStateService
 + // Test GameService, Use Cases
 + &#96;&#96;&#96;
-+ 
++
 + **3. Infrastructure Tests (Mock External Systems)**
 + &#96;&#96;&#96;typescript
 + // Mock Redis client
 + // Test RedisGameRepository
 + &#96;&#96;&#96;
-+ 
++
 + **4. Integration Tests (Real Dependencies)**
 + &#96;&#96;&#96;typescript
 + // Test full flow: Gateway → Use Case → Service → Repository → Redis
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Common Dependency Violations to Avoid
-+ 
++
 + #### ❌ Violation 1: Domain Importing Infrastructure
 + &#96;&#96;&#96;typescript
 + // ❌ WRONG
 + import { RedisService } from &#39;../infrastructure/redis/redis.service&#39;;
-+ 
++
 + class Game {
 +   // Domain should never know about infrastructure
 + }
 + &#96;&#96;&#96;
-+ 
++
 + #### ❌ Violation 2: Application Importing Concrete Implementation
 + &#96;&#96;&#96;typescript
 + // ❌ WRONG
 + import { RedisGameRepository } from &#39;../infrastructure/redis/redis-game.repository&#39;;
-+ 
++
 + class GameService {
 +   constructor(private repo: RedisGameRepository) {} // Wrong!
 + }
 + &#96;&#96;&#96;
-+ 
++
 + &#96;&#96;&#96;typescript
 + // ✅ CORRECT
-+ import { IGameRepository } from &#39;../domain/interfaces/IGameRepository&#39;;
-+ 
++ import { GameRepositoryInterface } from &#39;../domain/interfaces/GameRepositoryInterface&#39;;
++
 + class GameService {
-+   constructor(private repo: IGameRepository) {} // Correct!
++   constructor(private repo: GameRepositoryInterface) {} // Correct!
 + }
 + &#96;&#96;&#96;
-+ 
++
 + #### ❌ Violation 3: Presentation Bypassing Application
 + &#96;&#96;&#96;typescript
 + // ❌ WRONG
 + import { Game } from &#39;../domain/entities/Game&#39;;
-+ 
++
 + @WebSocketGateway()
 + export class GameGateway {
 +   handleMove(game: Game) { // Bypassing Application layer
@@ -10920,21 +10648,21 @@ Lines added: 506, lines removed: undefined
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + &#96;&#96;&#96;typescript
 + // ✅ CORRECT
 + import { MakeMoveUseCase } from &#39;../application/use-cases/MakeMoveUseCase&#39;;
-+ 
++
 + @WebSocketGateway()
 + export class GameGateway {
 +   constructor(private makeMoveUseCase: MakeMoveUseCase) {}
-+   
++
 +   handleMove(move: Move) {
 +     this.makeMoveUseCase.execute(move); // Use Application layer
 +   }
 + }
 + &#96;&#96;&#96;
-+ 
++
 + #### ❌ Violation 4: Circular Dependencies
 + &#96;&#96;&#96;typescript
 + // ❌ WRONG
@@ -10943,14 +10671,14 @@ Lines added: 506, lines removed: undefined
 + class Game {
 +   makeMove(move: Move) {}
 + }
-+ 
++
 + // Move.ts
 + import { Game } from &#39;./Game&#39;;
 + class Move {
 +   applyTo(game: Game) {} // Circular dependency!
 + }
 + &#96;&#96;&#96;
-+ 
++
 + &#96;&#96;&#96;typescript
 + // ✅ CORRECT
 + // Game.ts
@@ -10958,19 +10686,19 @@ Lines added: 506, lines removed: undefined
 + class Game {
 +   makeMove(move: Move) {}
 + }
-+ 
++
 + // Move.ts (no import of Game)
 + class Move {
 +   // Move doesn&#39;t need to know about Game
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Dependency Checklist (Before Adding New Code)
-+ 
++
 + **Before creating a new component, check:**
-+ 
++
 + - [ ] Does it follow layer dependency rules?
 + - [ ] Are dependencies injected via interfaces (not concrete classes)?
 + - [ ] Does Domain layer have zero dependencies?
@@ -10979,20 +10707,20 @@ Lines added: 506, lines removed: undefined
 + - [ ] Does Presentation depend on Application (not Domain directly)?
 + - [ ] Are there any circular dependencies?
 + - [ ] Can the component be tested independently with mocks?
-+ 
++
 + ---
-+ 
++
 + ### Development Workflow
-+ 
++
 + **Step 1: Define Domain Interfaces**
 + &#96;&#96;&#96;typescript
-+ // domain/interfaces/IGameRepository.ts
-+ export interface IGameRepository {
++ // domain/interfaces/game-repository.interface.ts
++ export interface GameRepositoryInterface {
 +   create(game: Game): Promise&lt;Game&gt;;
 +   findByCode(code: string): Promise&lt;Game | null&gt;;
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Step 2: Implement Domain Entities**
 + &#96;&#96;&#96;typescript
 + // domain/entities/Game.ts
@@ -11001,27 +10729,27 @@ Lines added: 506, lines removed: undefined
 +   // No external dependencies
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Step 3: Create Application Services**
 + &#96;&#96;&#96;typescript
-+ // application/services/GameService.ts
++ // application/services/game.service.ts
 + export class GameService {
 +   constructor(
-+     private gameRepo: IGameRepository, // Interface, not implementation
++     private gameRepo: GameRepositoryInterface, // Interface, not implementation
 +     private gameStateService: IGameStateService
 +   ) {}
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Step 4: Implement Infrastructure**
 + &#96;&#96;&#96;typescript
 + // infrastructure/redis/RedisGameRepository.ts
-+ export class RedisGameRepository implements IGameRepository {
++ export class RedisGameRepository implements GameRepositoryInterface {
 +   // Implements domain interface
 +   // Uses RedisService (infrastructure)
 + }
 + &#96;&#96;&#96;
-+ 
++
 + **Step 5: Wire in Presentation**
 + &#96;&#96;&#96;typescript
 + // presentation/game/game.gateway.ts
@@ -11032,30 +10760,30 @@ Lines added: 506, lines removed: undefined
 +   ) {}
 + }
 + &#96;&#96;&#96;
-+ 
++
 + ---
-+ 
++
 + ### Visual Dependency Matrix
-+ 
++
 + | Component | Domain | Application | Infrastructure | Presentation | External |
 + |-----------|--------|------------|----------------|--------------|----------|
 + | **Domain** | ✅ | ❌ | ❌ | ❌ | ❌ |
 + | **Application** | ✅ | ✅ | ❌ | ❌ | ❌ |
 + | **Infrastructure** | ✅ | ❌ | ✅ | ❌ | ✅ |
 + | **Presentation** | ❌ | ✅ | ✅* | ✅ | ✅ |
-+ 
++
 + *Infrastructure accessed via dependency injection, not direct import
-+ 
++
 + ---
-+ 
++
 + ### Key Principles
-+ 
++
 + 1. **Domain Independence**: Domain layer has ZERO dependencies
 + 2. **Interface-Based**: Application depends on interfaces, not implementations
 + 3. **Dependency Inversion**: High-level modules don&#39;t depend on low-level modules
 + 4. **Single Direction**: Dependencies flow in one direction only
 + 5. **Testability**: Each layer can be tested independently with mocks
-  
+
   **Test Organization:**
 ```
 
@@ -11077,25 +10805,19 @@ Lint results
 
 Lint errors for `docs/architecture.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
+| Message               | Range           | Severity                        |
+| --------------------- | --------------- | ------------------------------- |
 | "hset": Unknown word. | 1161:13-1161:17 | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hget": Unknown word. | 1164:42-1164:46 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Adding a condensed version to the architecture summary:
-
 
 ---
 
@@ -11123,26 +10845,20 @@ Lint results
 
 Lint errors for `docs/architecture-summary.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
-| "hget": Unknown word. | 190:3-190:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
-| "hset": Unknown word. | 191:3-191:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
+| Message                  | Range        | Severity                        |
+| ------------------------ | ------------ | ------------------------------- |
+| "hget": Unknown word.    | 190:3-190:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
+| "hset": Unknown word.    | 191:3-191:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hgetall": Unknown word. | 192:3-192:10 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Reading the architecture summary to find the exact location:
-
 
 ---
 
@@ -11165,11 +10881,11 @@ Lines added: 44, lines removed: undefined
 @@ -384,4 +384,48 @@
   }
   &#96;&#96;&#96;
-+ 
++
 + ## Dependency Graph &amp; Development Order
-+ 
++
 + ### Layer Dependency Flow
-+ 
++
 + &#96;&#96;&#96;
 + Presentation Layer
 +        ↓ (depends on)
@@ -11179,37 +10895,37 @@ Lines added: 44, lines removed: undefined
 +        ↑ (implements)
 + Infrastructure Layer
 + &#96;&#96;&#96;
-+ 
++
 + ### Development Order
-+ 
++
 + **Phase 1: Domain (Foundation)**
 + 1. Value Objects: &#96;Board&#96;, &#96;Move&#96;, &#96;BoardPosition&#96;
 + 2. Entities: &#96;Game&#96;, &#96;Player&#96;
-+ 3. Interfaces: &#96;IGameRepository&#96;, &#96;IGameStateService&#96;, &#96;IRedisClient&#96;
-+ 
++ 3. Interfaces: &#96;GameRepositoryInterface&#96;, &#96;IGameStateService&#96;, &#96;IRedisClient&#96;
++
 + **Phase 2: Application (Business Logic)**
 + 4. Services: &#96;MoveValidationService&#96;, &#96;GameStateService&#96;, &#96;GameService&#96;
 + 5. Use Cases: &#96;CreateGameUseCase&#96;, &#96;JoinGameUseCase&#96;, &#96;MakeMoveUseCase&#96;
-+ 
++
 + **Phase 3: Infrastructure (External Systems)**
 + 6. Redis: &#96;RedisService&#96;, &#96;RedisGameRepository&#96;
-+ 
++
 + **Phase 4: Presentation (API Layer)**
 + 7. Gateway: &#96;GameGateway&#96;, &#96;GameController&#96;
-+ 
++
 + ### Dependency Rules
-+ 
++
 + **✅ Allowed:**
 + - Presentation → Application → Domain
 + - Infrastructure → Domain (implements interfaces)
 + - Application → Domain (uses interfaces)
-+ 
++
 + **❌ Forbidden:**
 + - Domain → Any other layer
 + - Application → Infrastructure (direct, use interface)
 + - Presentation → Domain (bypass Application)
 + - Circular dependencies
-  
+
   ## Component Interaction Diagram
 ```
 
@@ -11274,35 +10990,33 @@ Lint results
 
 Lint errors for `docs/architecture-summary.md`
 
-
-| Message | Range | Severity |
-|-------|-------|----------|
-| "hget": Unknown word. | 190:3-190:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
-| "hset": Unknown word. | 191:3-191:7 | DIAGNOSTIC_SEVERITY_INFORMATION |
+| Message                  | Range        | Severity                        |
+| ------------------------ | ------------ | ------------------------------- |
+| "hget": Unknown word.    | 190:3-190:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
+| "hset": Unknown word.    | 191:3-191:7  | DIAGNOSTIC_SEVERITY_INFORMATION |
 | "hgetall": Unknown word. | 192:3-192:10 | DIAGNOSTIC_SEVERITY_INFORMATION |
-
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 Added a dependency graph section to the architecture document. Summary:
 
 ## Dependency Graph Section Added
 
 ### 1. **Visual Layer Dependency Graph**
+
 - ASCII diagram showing layer relationships
 - External systems → Infrastructure → Domain ← Application ← Presentation
 - Clear dependency flow direction
 
 ### 2. **Component Dependency Details**
+
 For each layer:
+
 - **Domain Layer**: No dependencies (foundation)
 - **Application Layer**: Depends on Domain interfaces
 - **Infrastructure Layer**: Implements Domain interfaces
@@ -11311,45 +11025,55 @@ For each layer:
 ### 3. **Development Order (4 Phases)**
 
 **Phase 1: Domain (Foundation)**
+
 - Value Objects → Entities → Interfaces
 - Can be developed first, independently
 
 **Phase 2: Application (Business Logic)**
+
 - Services → Use Cases
 - Depends on Domain being complete
 
 **Phase 3: Infrastructure (External Systems)**
+
 - Can develop in parallel with Application (both depend on Domain)
 
 **Phase 4: Presentation (API Layer)**
+
 - Depends on Application and Infrastructure
 
 ### 4. **Dependency Rules**
 
 **✅ Allowed:**
+
 - Presentation → Application → Domain
 - Infrastructure → Domain (implements interfaces)
 - Application → Domain (uses interfaces)
 
 **❌ Forbidden:**
+
 - Domain → Any other layer
 - Application → Infrastructure (direct)
 - Presentation → Domain (bypass Application)
 - Circular dependencies
 
 ### 5. **Common Violations to Avoid**
+
 - Examples of wrong patterns with corrections
 - Shows how to fix dependency violations
 
 ### 6. **Dependency Checklist**
+
 - Checklist before adding new code
 - Ensures dependencies follow rules
 
 ### 7. **Development Workflow**
+
 - Step-by-step workflow showing proper dependency order
 - From interfaces → entities → services → implementations
 
 ### 8. **Dependency Matrix**
+
 - Table showing allowed dependencies between layers
 - Quick reference for what can depend on what
 
@@ -11364,4 +11088,3 @@ For each layer:
 The dependency graph helps plan development order and prevents dependency-related bugs by making layer boundaries and rules explicit.
 
 ---
-

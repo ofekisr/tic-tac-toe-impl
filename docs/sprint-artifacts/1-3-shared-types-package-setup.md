@@ -19,7 +19,7 @@ So that client and server can implement against the same protocol.
    - Test script configured for Jest
 
 2. **And** `packages/shared/src/types/` directory contains:
-   - `messages.ts` with WebSocket message type definitions (JoinGameMessage, MakeMoveMessage, JoinedMessage, UpdateMessage, WinMessage, DrawMessage, ErrorMessage)
+   - `server-messages.ts` with WebSocket message type definitions (JoinGameMessage, MakeMoveMessage, JoinedMessage, UpdateMessage, WinMessage, DrawMessage, ErrorMessage)
    - `game.ts` with game state types (Board, BoardDTO, Move, GameState, PlayerSymbol, GameStatus)
    - `errors.ts` with ErrorCode enum and error types
    - `index.ts` exporting all types
@@ -37,7 +37,7 @@ So that client and server can implement against the same protocol.
   - [x] Test: Verify package.json is valid JSON
 
 - [x] Task 2: Create WebSocket message types (AC: #2)
-  - [x] Create `packages/shared/src/types/messages.ts`
+  - [x] Create `packages/shared/src/types/server-messages.ts`
   - [x] Define `JoinGameMessage` interface (type: 'join', gameCode: string)
   - [x] Define `MakeMoveMessage` interface (type: 'move', gameCode: string, row: number, col: number)
   - [x] Define `ClientMessage` union type
@@ -65,7 +65,7 @@ So that client and server can implement against the same protocol.
     - `static fromArray(cells): Board`
     - Validation methods (validateBoard, validatePosition)
   - [x] Define `BoardDTO` type: `BoardCell[][]`
-  - [x] Create `BoardMapper` class with `toDTO()` and `fromDTO()` methods
+  - [x] Create `BoardUtils` class with `toDTO()` and `fromDTO()` methods
   - [x] Define `BoardPosition` interface (row, col)
   - [x] Define `GameState` interface (gameCode, board, currentPlayer, status, winner, players, createdAt, updatedAt)
   - [x] Implement `Move` class with:
@@ -76,7 +76,7 @@ So that client and server can implement against the same protocol.
   - [x] Export constants: `BOARD_SIZE = 3`, `EMPTY_CELL = ''`
   - [x] Test: Write unit tests for Board class (constructor, getCell, setCell, isEmpty, isFull, toArray, fromArray, validation)
   - [x] Test: Write unit tests for Move class (constructor, toPosition, equals, validation)
-  - [x] Test: Write unit tests for BoardMapper (toDTO, fromDTO)
+  - [x] Test: Write unit tests for BoardUtils (toDTO, fromDTO)
 
 - [x] Task 4: Create error types (AC: #2)
   - [x] Create `packages/shared/src/types/errors.ts`
@@ -88,7 +88,7 @@ So that client and server can implement against the same protocol.
 
 - [x] Task 5: Create index exports (AC: #2, #3)
   - [x] Create `packages/shared/src/index.ts`
-  - [x] Export all types from `messages.ts`
+  - [x] Export all types from `server-messages.ts`
   - [x] Export all types from `game.ts`
   - [x] Export all types from `errors.ts`
   - [x] Test: Verify other packages can import types via `@fusion-tic-tac-toe/shared`
@@ -111,7 +111,7 @@ So that client and server can implement against the same protocol.
 ### Project Structure Notes
 
 - Shared types package located at `packages/shared/`
-- Types organized by domain: `messages.ts`, `game.ts`, `errors.ts`
+- Types organized by domain: `server-messages.ts`, `game.ts`, `errors.ts`
 - All types exported via `index.ts` for clean imports
 - Package name follows workspace convention: `@fusion-tic-tac-toe/shared`
 
@@ -158,10 +158,9 @@ So that client and server can implement against the same protocol.
 - packages/shared/package.json (updated with Jest dependencies)
 - packages/shared/jest.config.js (created)
 - packages/shared/src/index.ts (updated with exports)
-- packages/shared/src/types/messages.ts (created)
-- packages/shared/src/types/messages.test.ts (created)
+- packages/shared/src/types/server-messages.ts (created)
+- packages/shared/src/types/guards.test.ts (created)
 - packages/shared/src/types/game.ts (created)
 - packages/shared/src/types/game.test.ts (created)
 - packages/shared/src/types/errors.ts (created)
-- packages/shared/src/types/errors.test.ts (created)
-
+- packages/shared/src/types/errors.spec.ts (created)

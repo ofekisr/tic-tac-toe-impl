@@ -47,7 +47,7 @@ So that I can play against the game creator.
 
 - [x] Task 1: Implement JoinGameUseCase (AC: #1)
   - [x] Create `packages/server/src/application/use-cases/JoinGameUseCase.ts`
-  - [x] Inject `IGameRepository`
+  - [x] Inject `GameRepositoryInterface`
   - [x] Implement `execute(gameCode: string, connectionId: string): Promise<JoinedGameResult>`
   - [x] Load game from repository by game code
   - [x] Validate game exists (throw error if not found)
@@ -75,7 +75,7 @@ So that I can play against the game creator.
   - [x] Test: Verify error handling for full game
 
 - [x] Task 3: Implement connection tracking (AC: #1)
-  - [x] ConnectionManager already exists in `packages/server/src/application/services/ConnectionManager.ts`
+  - [x] ConnectionManagerService already exists in `packages/server/src/application/services/ConnectionManagerService.ts`
   - [x] Track connection ID to game code mapping
   - [x] Track connection ID to player symbol mapping
   - [x] Methods exist: `registerConnection(connectionId, gameCode, playerSymbol)`, `getGameCode(connectionId)`, `getPlayerSymbol(connectionId)`
@@ -89,7 +89,7 @@ So that I can play against the game creator.
   - [x] Test: Verify error types compile correctly
 
 - [x] Task 5: Update message types (AC: #1)
-  - [x] Open `packages/shared/src/types/messages.ts`
+  - [x] Open `packages/shared/src/types/server-messages.ts`
   - [x] Verify `UpdateMessage` type includes all required fields (already correct)
   - [x] Verify `ErrorMessage` type includes code field (already correct)
   - [x] Test: Verify message types match specification
@@ -102,7 +102,7 @@ So that I can play against the game creator.
 
 - **Game Entity**: Game entity exists with initial state structure [Source: docs/sprint-artifacts/2-3-game-creation-with-initial-state.md]
 - **CreateGameUseCase**: CreateGameUseCase implemented for game creation [Source: docs/sprint-artifacts/2-3-game-creation-with-initial-state.md]
-- **Redis Repository**: RedisGameRepository implements IGameRepository for game storage [Source: docs/sprint-artifacts/2-3-game-creation-with-initial-state.md]
+- **Redis Repository**: RedisGameRepository implements GameRepositoryInterface for game storage [Source: docs/sprint-artifacts/2-3-game-creation-with-initial-state.md]
 - **Message Types**: JoinGameMessage and JoinedMessage types defined in shared package [Source: docs/sprint-artifacts/2-3-game-creation-with-initial-state.md]
 - **Use Existing**: Reuse Game entity, repository, and message types for join flow
 
@@ -118,10 +118,10 @@ So that I can play against the game creator.
 ### Project Structure Notes
 
 - Use case: `packages/server/src/application/use-cases/JoinGameUseCase.ts`
-- Connection manager: `packages/server/src/application/services/ConnectionManager.ts`
+- Connection manager: `packages/server/src/application/services/ConnectionManagerService.ts`
 - Gateway: `packages/server/src/presentation/game/game.gateway.ts`
 - Error types: `packages/shared/src/types/errors.ts`
-- Message types: `packages/shared/src/types/messages.ts`
+- Message types: `packages/shared/src/types/server-messages.ts`
 - Connection tracking needed for routing messages to correct clients
 
 ### Testing Standards
@@ -154,12 +154,13 @@ So that I can play against the game creator.
 ### Completion Notes List
 
 **Implementation Summary:**
+
 - Created JoinGameUseCase with comprehensive validation (game exists, status is waiting, has space)
 - Updated GameGateway to handle join messages (non-NEW game codes)
 - Added connectionIdToClient mapping for message broadcasting
 - Gateway sends joined message to joining client (O) and update message to first client (X)
 - Error handling for game not found, game full, and game not in waiting status
-- ConnectionManager already existed from Story 2.7, verified and used
+- ConnectionManagerService already existed from Story 2.7, verified and used
 - Error codes and message types already exist in shared package
 - All tests passing (94 tests total, 100% pass rate)
 - Message broadcasting works correctly for both clients
@@ -176,4 +177,3 @@ So that I can play against the game creator.
 
 - 2025-11-20: Story created from Epic 2 breakdown
 - 2025-01-27: Story implementation complete - JoinGameUseCase implemented with validation, Gateway updated to handle join messages and broadcast to both clients. All tests passing (94 tests, 100% pass rate).
-

@@ -6,23 +6,17 @@
 
 _**User (2025-11-20 13:18Z)**_
 
-@dev.mdc 
+@dev.mdc
 
 develop-story 2.5
-
-
 
 ---
 
 _**Agent (model default, mode Agent)**_
 
-
-
 ---
 
-
 Reading the dev agent file to understand the persona and instructions.
-
 
 ---
 
@@ -30,13 +24,9 @@ Error: ENOENT: no such file or directory, stat '/Users/ofeki/.cursor/worktrees/f
 
 ---
 
-
-
 ---
 
-
 Checking the cursor rules path:
-
 
 ---
 
@@ -44,13 +34,9 @@ Error: ENOENT: no such file or directory, stat '/Users/ofeki/.cursor/worktrees/f
 
 ---
 
-
-
 ---
 
-
 Searching for the dev agent file:
-
 
 ---
 
@@ -80,13 +66,9 @@ Could not resolve directory: /Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/H
 
 ---
 
-
-
 ---
 
-
 Checking available workflows and the story 2.5 artifact:
-
 
 ---
 
@@ -129,13 +111,9 @@ Error: ENOENT: no such file or directory, stat '/Users/ofeki/.cursor/worktrees/f
 
 ---
 
-
-
 ---
 
-
 Reading the dev-story workflow instructions:
-
 
 ---
 
@@ -163,13 +141,9 @@ Reading the dev-story workflow instructions:
 
 ---
 
-
-
 ---
 
-
 Activating as the dev agent and loading the config, then executing the develop-story workflow for story 2.5.
-
 
 ---
 
@@ -189,13 +163,9 @@ Error: ENOENT: no such file or directory, stat '/Users/ofeki/.cursor/worktrees/f
 
 ---
 
-
-
 ---
 
-
 Checking the project structure and locating the config:
-
 
 ---
 
@@ -228,18 +198,14 @@ Directory: **/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl** (0 file)
 
 ---
 
-
-
 ---
 
-
 Checking existing shared types to understand what's already implemented:
-
 
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
-<details><summary>Tool use: **read_file** • Read file: packages/shared/src/types/messages.ts</summary>
+<details><summary>Tool use: **read_file** • Read file: packages/shared/src/types/server-messages.ts</summary>
 
 </details>
 </tool-use>
@@ -278,18 +244,14 @@ Checking existing shared types to understand what's already implemented:
 
 ---
 
-
-
 ---
 
-
 Checking for existing tests:
-
 
 ---
 
 <tool-use data-tool-type="read" data-tool-name="read_file">
-<details><summary>Tool use: **read_file** • Read file: packages/shared/src/types/messages.test.ts</summary>
+<details><summary>Tool use: **read_file** • Read file: packages/shared/src/types/guards.test.ts</summary>
 
 </details>
 </tool-use>
@@ -304,13 +266,9 @@ Checking for existing tests:
 
 ---
 
-
-
 ---
 
-
 Implementing Gateway message validation and tests. Updating the Gateway to use the type guards:
-
 
 ---
 
@@ -335,13 +293,9 @@ Implementing Gateway message validation and tests. Updating the Gateway to use t
 
 ---
 
-
-
 ---
 
-
 Updating the Gateway to validate messages using the type guards:
-
 
 ---
 
@@ -357,7 +311,7 @@ Lines added: 1, lines removed: undefined
   } from &#39;@nestjs/websockets&#39;;
   import { Server, WebSocket } from &#39;ws&#39;;
 + import { isClientMessage, ErrorMessage, ErrorCode } from &#39;@shared/types&#39;;
-  
+
   @WebSocketGateway({
 ```
 
@@ -376,7 +330,7 @@ Lines added: 26, lines removed: 5
 
 ```diff
 @@ -28,11 +28,32 @@
-  
+
     /**
 -    * Placeholder message handler structure.
 -    * Message handling will be implemented in Story 2.5 (Message Protocol Implementation).
@@ -399,11 +353,11 @@ Lines added: 26, lines removed: 5
 +       this.sendMessage(client, errorMessage);
 +       return;
 +     }
-+ 
++
 +     // Message is validated - actual handling will be implemented in future stories
 +     // For now, we just validate the message structure
 +   }
-+ 
++
 +   /**
 +    * Send a message to a specific client.
 +    */
@@ -412,7 +366,7 @@ Lines added: 26, lines removed: 5
 +       client.send(JSON.stringify(message));
 +     }
     }
-  
+
 ```
 
 </details>
@@ -421,13 +375,9 @@ Lines added: 26, lines removed: 5
 
 ---
 
-
-
 ---
 
-
 Checking the import path and updating tests:
-
 
 ---
 
@@ -449,20 +399,16 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Checking TypeScript configuration for the import path:
-
 
 ---
 
@@ -488,24 +434,18 @@ Checking TypeScript configuration for the import path:
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/src/presentation/game/game.gateway.ts` | `import \{ isClientMessage, ErrorMessage, ErrorCode \} from '@shared/types';` | L9 |
-
+| File                                                                                                            | Content                                                                       | Line |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---- |
+| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/src/presentation/game/game.gateway.ts` | `import \{ isClientMessage, ErrorMessage, ErrorCode \} from '@shared/types';` | L9   |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Checking the root tsconfig for path mappings:
-
 
 ---
 
@@ -523,26 +463,20 @@ Checking the root tsconfig for path mappings:
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/src/presentation/game/game.gateway.ts` | `import \{ isClientMessage, ErrorMessage, ErrorCode \} from '@shared/types';` | L9 |
-| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/Dockerfile` | `COPY --from=builder /app/packages/shared/package.json ./packages/shared/` | L43 |
-| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/Dockerfile` | `COPY --from=builder /app/packages/shared/dist ./packages/shared/dist` | L47 |
-
+| File                                                                                                            | Content                                                                       | Line |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---- |
+| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/src/presentation/game/game.gateway.ts` | `import \{ isClientMessage, ErrorMessage, ErrorCode \} from '@shared/types';` | L9   |
+| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/Dockerfile`                            | `COPY --from=builder /app/packages/shared/package.json ./packages/shared/`    | L43  |
+| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/server/Dockerfile`                            | `COPY --from=builder /app/packages/shared/dist ./packages/shared/dist`        | L47  |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Checking the root package.json for workspace configuration:
-
 
 ---
 
@@ -578,13 +512,9 @@ Checking the root package.json for workspace configuration:
 
 ---
 
-
-
 ---
 
-
 Updating the import to use the correct package name:
-
 
 ---
 
@@ -601,7 +531,7 @@ Lines added: 1, lines removed: 1
   import { Server, WebSocket } from &#39;ws&#39;;
 - import { isClientMessage, ErrorMessage, ErrorCode } from &#39;@shared/types&#39;;
 + import { isClientMessage, ErrorMessage, ErrorCode } from &#39;@fusion-tic-tac-toe/shared&#39;;
-  
+
   @WebSocketGateway({
 ```
 
@@ -619,13 +549,9 @@ Lines added: 1, lines removed: 1
 
 ---
 
-
-
 ---
 
-
 Checking if the shared package is listed as a dependency and adding tests:
-
 
 ---
 
@@ -634,7 +560,6 @@ Checking if the shared package is listed as a dependency and adding tests:
 <summary>Tool use: **grep** • Grep for "@fusion-tic-tac-toe/shared" in "packages/server/package.json" • 0 matches</summary>
 
 Output mode: content
-
 
 _No matches found_
 
@@ -651,13 +576,9 @@ _No matches found_
 
 ---
 
-
-
 ---
 
-
 Adding tests for message validation and updating the dependency:
-
 
 ---
 
@@ -673,7 +594,7 @@ Lines added: 1, lines removed: undefined
   import { GameModule } from &#39;./game.module&#39;;
   import { WebSocket } from &#39;ws&#39;;
 + import { JoinGameMessage, MakeMoveMessage, ErrorCode } from &#39;@fusion-tic-tac-toe/shared&#39;;
-  
+
   describe(&#39;GameGateway&#39;, () =&gt; {
 ```
 
@@ -693,7 +614,7 @@ Lines added: 105, lines removed: 7
 ```diff
 @@ -51,12 +51,110 @@
     });
-  
+
 -   it(&#39;should have message handler structure&#39;, () =&gt; {
 -     const mockClient = {
 -       readyState: 1,
@@ -704,47 +625,47 @@ Lines added: 105, lines removed: 7
 +         readyState: WebSocket.OPEN,
 +         send: jest.fn(),
 +       } as unknown as WebSocket;
-+ 
++
 +       const validMessage: JoinGameMessage = {
 +         type: &#39;join&#39;,
 +         gameCode: &#39;ABC123&#39;,
 +       };
-+ 
++
 +       gateway.handleMessage(mockClient, validMessage);
-+ 
++
 +       // Should not send error message for valid message
 +       expect(mockClient.send).not.toHaveBeenCalled();
 +     });
-+ 
++
 +     it(&#39;should accept valid MakeMoveMessage&#39;, () =&gt; {
 +       const mockClient = {
 +         readyState: WebSocket.OPEN,
 +         send: jest.fn(),
 +       } as unknown as WebSocket;
-+ 
++
 +       const validMessage: MakeMoveMessage = {
 +         type: &#39;move&#39;,
 +         gameCode: &#39;ABC123&#39;,
 +         row: 1,
 +         col: 1,
 +       };
-+ 
++
 +       gateway.handleMessage(mockClient, validMessage);
-+ 
++
 +       // Should not send error message for valid message
 +       expect(mockClient.send).not.toHaveBeenCalled();
 +     });
-+ 
++
 +     it(&#39;should reject invalid message and send error&#39;, () =&gt; {
 +       const mockClient = {
 +         readyState: WebSocket.OPEN,
 +         send: jest.fn(),
 +       } as unknown as WebSocket;
-+ 
++
 +       const invalidMessage = { type: &#39;invalid&#39; };
-+ 
++
 +       gateway.handleMessage(mockClient, invalidMessage);
-+ 
++
 +       // Should send error message
 +       expect(mockClient.send).toHaveBeenCalledTimes(1);
 +       const sentMessage = JSON.parse(mockClient.send.mock.calls[0][0] as string);
@@ -754,15 +675,15 @@ Lines added: 105, lines removed: 7
 +         message: &#39;Invalid message format&#39;,
 +       });
 +     });
-+ 
++
 +     it(&#39;should reject null message and send error&#39;, () =&gt; {
 +       const mockClient = {
 +         readyState: WebSocket.OPEN,
 +         send: jest.fn(),
 +       } as unknown as WebSocket;
-+ 
++
 +       gateway.handleMessage(mockClient, null);
-+ 
++
 +       // Should send error message
 +       expect(mockClient.send).toHaveBeenCalledTimes(1);
 +       const sentMessage = JSON.parse(mockClient.send.mock.calls[0][0] as string);
@@ -771,17 +692,17 @@ Lines added: 105, lines removed: 7
 +         code: ErrorCode.INVALID_MESSAGE,
 +       });
 +     });
-+ 
++
 +     it(&#39;should reject message without type field and send error&#39;, () =&gt; {
 +       const mockClient = {
 +         readyState: WebSocket.OPEN,
 +         send: jest.fn(),
 +       } as unknown as WebSocket;
-+ 
++
 +       const invalidMessage = { gameCode: &#39;ABC123&#39; };
-+ 
++
 +       gateway.handleMessage(mockClient, invalidMessage);
-+ 
++
 +       // Should send error message
 +       expect(mockClient.send).toHaveBeenCalledTimes(1);
 +       const sentMessage = JSON.parse(mockClient.send.mock.calls[0][0] as string);
@@ -790,20 +711,20 @@ Lines added: 105, lines removed: 7
 +         code: ErrorCode.INVALID_MESSAGE,
 +       });
 +     });
-+ 
++
 +     it(&#39;should not send message if client is not open&#39;, () =&gt; {
 +       const mockClient = {
 +         readyState: WebSocket.CLOSED,
 +         send: jest.fn(),
 +       } as unknown as WebSocket;
-  
+
 -     const mockPayload = { type: &#39;test&#39; };
 -     // Verify the method exists and can be called without error
 -     expect(() =&gt; gateway.handleMessage(mockClient, mockPayload)).not.toThrow();
 +       const invalidMessage = { type: &#39;invalid&#39; };
-+ 
++
 +       gateway.handleMessage(mockClient, invalidMessage);
-+ 
++
 +       // Should not send message if client is closed
 +       expect(mockClient.send).not.toHaveBeenCalled();
 +     });
@@ -825,13 +746,9 @@ Lines added: 105, lines removed: 7
 
 ---
 
-
-
 ---
 
-
 Adding the shared package as a dependency:
-
 
 ---
 
@@ -867,20 +784,16 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Running tests to verify the implementation:
-
 
 ---
 
@@ -909,8 +822,8 @@ cd packages/shared && npm test
 &gt; @fusion-tic-tac-toe/shared@0.0.1 test
 &gt; jest
 
-PASS src/types/errors.test.ts
-PASS src/types/messages.test.ts
+PASS src/types/errors.spec.ts
+PASS src/types/guards.test.ts
 PASS src/types/game.test.ts
 
 Test Suites: 3 passed, 3 total
@@ -920,18 +833,15 @@ Time:        1.214 s
 Ran all test suites.
 
 ```
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Running server tests:
-
 
 ---
 
@@ -946,18 +856,15 @@ cd packages/server && npm test
 (eval):cd:1: no such file or directory: packages/server
 
 ```
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Running server tests from the project root:
-
 
 ---
 
@@ -1007,18 +914,15 @@ npm error command failed
 npm error command sh -c jest
 
 ```
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Building the shared package, then fixing the test mocks:
-
 
 ---
 
@@ -1036,6 +940,7 @@ cd /Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/shared && np
 
 
 ```
+
 </details>
 </tool-use>
 
@@ -1049,13 +954,9 @@ cd /Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/packages/shared && np
 
 ---
 
-
-
 ---
 
-
 Fixing the mock typing in the tests:
-
 
 ---
 
@@ -1076,7 +977,7 @@ Lines added: 2, lines removed: 1
 -         send: jest.fn(),
 +         send: mockSend,
         } as unknown as WebSocket;
-  
+
 ```
 
 **Chunk 2**
@@ -1084,12 +985,12 @@ Lines added: 3, lines removed: 2
 
 ```diff
 @@ -66,11 +67,12 @@
-  
+
         // Should not send error message for valid message
 -       expect(mockClient.send).not.toHaveBeenCalled();
 +       expect(mockSend).not.toHaveBeenCalled();
       });
-  
+
       it(&#39;should accept valid MakeMoveMessage&#39;, () =&gt; {
 +       const mockSend = jest.fn();
         const mockClient = {
@@ -1097,7 +998,7 @@ Lines added: 3, lines removed: 2
 -         send: jest.fn(),
 +         send: mockSend,
         } as unknown as WebSocket;
-  
+
 ```
 
 **Chunk 3**
@@ -1105,12 +1006,12 @@ Lines added: 3, lines removed: 2
 
 ```diff
 @@ -85,11 +87,12 @@
-  
+
         // Should not send error message for valid message
 -       expect(mockClient.send).not.toHaveBeenCalled();
 +       expect(mockSend).not.toHaveBeenCalled();
       });
-  
+
       it(&#39;should reject invalid message and send error&#39;, () =&gt; {
 +       const mockSend = jest.fn();
         const mockClient = {
@@ -1118,7 +1019,7 @@ Lines added: 3, lines removed: 2
 -         send: jest.fn(),
 +         send: mockSend,
         } as unknown as WebSocket;
-  
+
 ```
 
 **Chunk 4**
@@ -1126,7 +1027,7 @@ Lines added: 2, lines removed: 2
 
 ```diff
 @@ -99,6 +102,6 @@
-  
+
         // Should send error message
 -       expect(mockClient.send).toHaveBeenCalledTimes(1);
 -       const sentMessage = JSON.parse(mockClient.send.mock.calls[0][0] as string);
@@ -1141,7 +1042,7 @@ Lines added: 4, lines removed: 3
 
 ```diff
 @@ -109,14 +112,15 @@
-  
+
       it(&#39;should reject null message and send error&#39;, () =&gt; {
 +       const mockSend = jest.fn();
         const mockClient = {
@@ -1149,9 +1050,9 @@ Lines added: 4, lines removed: 3
 -         send: jest.fn(),
 +         send: mockSend,
         } as unknown as WebSocket;
-  
+
         gateway.handleMessage(mockClient, null);
-  
+
         // Should send error message
 -       expect(mockClient.send).toHaveBeenCalledTimes(1);
 -       const sentMessage = JSON.parse(mockClient.send.mock.calls[0][0] as string);
@@ -1166,7 +1067,7 @@ Lines added: 2, lines removed: 1
 
 ```diff
 @@ -126,7 +130,8 @@
-  
+
       it(&#39;should reject message without type field and send error&#39;, () =&gt; {
 +       const mockSend = jest.fn();
         const mockClient = {
@@ -1174,7 +1075,7 @@ Lines added: 2, lines removed: 1
 -         send: jest.fn(),
 +         send: mockSend,
         } as unknown as WebSocket;
-  
+
 ```
 
 **Chunk 7**
@@ -1182,7 +1083,7 @@ Lines added: 2, lines removed: 2
 
 ```diff
 @@ -136,6 +141,6 @@
-  
+
         // Should send error message
 -       expect(mockClient.send).toHaveBeenCalledTimes(1);
 -       const sentMessage = JSON.parse(mockClient.send.mock.calls[0][0] as string);
@@ -1197,7 +1098,7 @@ Lines added: 2, lines removed: 1
 
 ```diff
 @@ -145,7 +150,8 @@
-  
+
       it(&#39;should not send message if client is not open&#39;, () =&gt; {
 +       const mockSend = jest.fn();
         const mockClient = {
@@ -1205,7 +1106,7 @@ Lines added: 2, lines removed: 1
 -         send: jest.fn(),
 +         send: mockSend,
         } as unknown as WebSocket;
-  
+
 ```
 
 **Chunk 9**
@@ -1213,7 +1114,7 @@ Lines added: 1, lines removed: 1
 
 ```diff
 @@ -155,5 +161,5 @@
-  
+
         // Should not send message if client is closed
 -       expect(mockClient.send).not.toHaveBeenCalled();
 +       expect(mockSend).not.toHaveBeenCalled();
@@ -1259,18 +1160,15 @@ Time:        1.061 s
 Ran all test suites.
 
 ```
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 All tests pass. Updating the story file to mark tasks complete:
-
 
 ---
 
@@ -1295,13 +1193,9 @@ All tests pass. Updating the story file to mark tasks complete:
 
 ---
 
-
-
 ---
 
-
 Updating the story file to mark all tasks complete and update status:
-
 
 ---
 
@@ -1319,24 +1213,24 @@ Lines added: 48, lines removed: 48
 ```diff
 @@ -31,57 +31,57 @@
   ## Tasks / Subtasks
-  
+
 - - [ ] Task 1: Define client message types (AC: #1, #2)
--   - [ ] Open &#96;packages/shared/src/types/messages.ts&#96;
+-   - [ ] Open &#96;packages/shared/src/types/server-messages.ts&#96;
 -   - [ ] Define &#96;JoinGameMessage&#96; type: &#96;{ type: &#39;join&#39;, gameCode: string }&#96;
 -   - [ ] Define &#96;MakeMoveMessage&#96; type: &#96;{ type: &#39;move&#39;, gameCode: string, row: number, col: number }&#96;
 -   - [ ] Create union type: &#96;ClientMessage = JoinGameMessage | MakeMoveMessage&#96;
 -   - [ ] Test: Verify types compile correctly
 -   - [ ] Test: Verify type narrowing works with union type
 + - [x] Task 1: Define client message types (AC: #1, #2)
-+   - [x] Open &#96;packages/shared/src/types/messages.ts&#96;
++   - [x] Open &#96;packages/shared/src/types/server-messages.ts&#96;
 +   - [x] Define &#96;JoinGameMessage&#96; type: &#96;{ type: &#39;join&#39;, gameCode: string }&#96;
 +   - [x] Define &#96;MakeMoveMessage&#96; type: &#96;{ type: &#39;move&#39;, gameCode: string, row: number, col: number }&#96;
 +   - [x] Create union type: &#96;ClientMessage = JoinGameMessage | MakeMoveMessage&#96;
 +   - [x] Test: Verify types compile correctly
 +   - [x] Test: Verify type narrowing works with union type
-  
+
 - - [ ] Task 2: Define server message types (AC: #1, #2)
--   - [ ] Continue in &#96;packages/shared/src/types/messages.ts&#96;
+-   - [ ] Continue in &#96;packages/shared/src/types/server-messages.ts&#96;
 -   - [ ] Define &#96;JoinedMessage&#96; type with all required fields
 -   - [ ] Define &#96;UpdateMessage&#96; type with all required fields
 -   - [ ] Define &#96;WinMessage&#96; type with all required fields
@@ -1346,7 +1240,7 @@ Lines added: 48, lines removed: 48
 -   - [ ] Test: Verify all message types compile correctly
 -   - [ ] Test: Verify type narrowing works with union type
 + - [x] Task 2: Define server message types (AC: #1, #2)
-+   - [x] Continue in &#96;packages/shared/src/types/messages.ts&#96;
++   - [x] Continue in &#96;packages/shared/src/types/server-messages.ts&#96;
 +   - [x] Define &#96;JoinedMessage&#96; type with all required fields
 +   - [x] Define &#96;UpdateMessage&#96; type with all required fields
 +   - [x] Define &#96;WinMessage&#96; type with all required fields
@@ -1355,7 +1249,7 @@ Lines added: 48, lines removed: 48
 +   - [x] Create union type: &#96;ServerMessage = JoinedMessage | UpdateMessage | WinMessage | DrawMessage | ErrorMessage&#96;
 +   - [x] Test: Verify all message types compile correctly
 +   - [x] Test: Verify type narrowing works with union type
-  
+
 - - [ ] Task 3: Import required types (AC: #2)
 -   - [ ] Import &#96;BoardDTO&#96; from &#96;./game.ts&#96; (or define if needed)
 -   - [ ] Import &#96;PlayerSymbol&#96; from &#96;./game.ts&#96;
@@ -1368,7 +1262,7 @@ Lines added: 48, lines removed: 48
 +   - [x] Import &#96;GameStatus&#96; from &#96;./game.ts&#96;
 +   - [x] Import &#96;ErrorCode&#96; from &#96;./errors.ts&#96;
 +   - [x] Test: Verify all imports resolve correctly
-  
+
 - - [ ] Task 4: Implement type guards (AC: #1)
 -   - [ ] Implement &#96;isClientMessage(message: unknown): message is ClientMessage&#96;
 -   - [ ] Check message has &#96;type&#96; field
@@ -1393,18 +1287,18 @@ Lines added: 48, lines removed: 48
 +   - [x] Test: Verify type guards correctly identify valid messages
 +   - [x] Test: Verify type guards reject invalid messages
 +   - [x] Test: Verify type guards work with runtime validation
-  
+
 - - [ ] Task 5: Export types and guards (AC: #1)
--   - [ ] Export all message types from &#96;messages.ts&#96;
--   - [ ] Export type guards from &#96;messages.ts&#96;
+-   - [ ] Export all message types from &#96;server-messages.ts&#96;
+-   - [ ] Export type guards from &#96;server-messages.ts&#96;
 -   - [ ] Update &#96;packages/shared/src/index.ts&#96; to export message types
 -   - [ ] Test: Verify types can be imported by server and client packages
 + - [x] Task 5: Export types and guards (AC: #1)
-+   - [x] Export all message types from &#96;messages.ts&#96;
-+   - [x] Export type guards from &#96;messages.ts&#96;
++   - [x] Export all message types from &#96;server-messages.ts&#96;
++   - [x] Export type guards from &#96;server-messages.ts&#96;
 +   - [x] Update &#96;packages/shared/src/index.ts&#96; to export message types
 +   - [x] Test: Verify types can be imported by server and client packages
-  
+
 - - [ ] Task 6: Use type guards in Gateway (AC: #3)
 -   - [ ] Open &#96;packages/server/src/presentation/game/game.gateway.ts&#96;
 -   - [ ] Import &#96;isClientMessage&#96; from shared types
@@ -1421,7 +1315,7 @@ Lines added: 48, lines removed: 48
 +   - [x] Send error message if validation fails
 +   - [x] Test: Verify Gateway validates messages correctly
 +   - [x] Test: Verify invalid messages are rejected
-  
+
   ## Dev Notes
 ```
 
@@ -1440,25 +1334,25 @@ Lines added: 14, lines removed: undefined
 
 ```diff
 @@ -145,6 +145,20 @@
-  
+
   ### Completion Notes List
-+ 
-+ - All message types were already defined in &#96;packages/shared/src/types/messages.ts&#96; from previous work
++
++ - All message types were already defined in &#96;packages/shared/src/types/server-messages.ts&#96; from previous work
 + - Type guards &#96;isClientMessage()&#96; and &#96;isServerMessage()&#96; were already implemented
 + - Added Gateway message validation using &#96;isClientMessage()&#96; type guard
 + - Implemented &#96;sendMessage()&#96; helper method in Gateway for sending error messages
 + - Added comprehensive tests for Gateway message validation (9 tests total)
 + - Added &#96;@fusion-tic-tac-toe/shared&#96; dependency to server package.json
 + - All tests passing: shared package (52 tests), server package (9 tests)
-  
+
   ### File List
-+ 
-+ - &#96;packages/shared/src/types/messages.ts&#96; - Message types and type guards (already existed, verified complete)
++
++ - &#96;packages/shared/src/types/server-messages.ts&#96; - Message types and type guards (already existed, verified complete)
 + - &#96;packages/shared/src/index.ts&#96; - Exports message types (already existed, verified complete)
 + - &#96;packages/server/src/presentation/game/game.gateway.ts&#96; - Updated to use type guards for validation
 + - &#96;packages/server/src/presentation/game/game.gateway.spec.ts&#96; - Added message validation tests
 + - &#96;packages/server/package.json&#96; - Added shared package dependency
-  
+
   ## Change Log
 ```
 
@@ -1477,11 +1371,11 @@ Lines added: 1, lines removed: undefined
 
 ```diff
 @@ -165,4 +165,5 @@
-  
+
   - 2025-11-20: Story created from Epic 2 breakdown
 + - 2025-01-27: Story implementation completed - Gateway message validation added, all tests passing
-  
-  
+
+
 ```
 
 </details>
@@ -1498,13 +1392,9 @@ Lines added: 1, lines removed: undefined
 
 ---
 
-
-
 ---
 
-
 Updating the sprint status file:
-
 
 ---
 
@@ -1552,13 +1442,9 @@ Lines added: 1, lines removed: 1
 
 ---
 
-
-
 ---
 
-
 Fixing the status in the story file:
-
 
 ---
 
@@ -1576,24 +1462,18 @@ Fixing the status in the story file:
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/docs/sprint-artifacts/2-5-websocket-message-protocol-implementation.md` | `Status: drafted` | L3 |
-
+| File                                                                                                                             | Content           | Line |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---- |
+| `/Users/ofeki/.cursor/worktrees/fusion-tic-tac-toe/HnuLl/docs/sprint-artifacts/2-5-websocket-message-protocol-implementation.md` | `Status: drafted` | L3   |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Updating the status:
-
 
 ---
 
@@ -1607,10 +1487,10 @@ Lines added: 1, lines removed: 1
 ```diff
 @@ -1,5 +1,5 @@
   # Story 2.5: WebSocket Message Protocol Implementation
-  
+
 - Status: drafted
 + Status: review
-  
+
   ## Story
 ```
 
@@ -1677,18 +1557,16 @@ Ran all test suites.
 &gt; jest
 
 PASS src/types/game.test.ts
-PASS src/types/messages.test.ts
+PASS src/types/guards.test.ts
 
 ```
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 ## Story 2.5 Implementation Complete
 
@@ -1737,4 +1615,3 @@ Story status updated to **review** in both the story file and sprint status.
 Ready for code review. All acceptance criteria are satisfied and tests are passing.
 
 ---
-

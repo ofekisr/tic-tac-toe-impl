@@ -61,7 +61,7 @@ So that games end correctly when the board is full with no winner.
   - [ ] Test: Verify both players receive draw message
 
 - [ ] Task 4: Add DrawMessage type to shared types (AC: #2)
-  - [ ] Open `packages/shared/src/types/messages.ts`
+  - [ ] Open `packages/shared/src/types/server-messages.ts`
   - [ ] Ensure `DrawMessage` type exists: `{ type: 'draw', gameCode: string, board: BoardDTO }`
   - [ ] Export DrawMessage type
   - [ ] Test: Verify DrawMessage type compiles correctly
@@ -92,7 +92,7 @@ So that games end correctly when the board is full with no winner.
 
 - Service: `packages/server/src/application/services/GameStateService.ts`
 - Gateway: `packages/server/src/presentation/game/game.gateway.ts`
-- Shared types: `packages/shared/src/types/messages.ts`
+- Shared types: `packages/shared/src/types/server-messages.ts`
 - Tests: `packages/server/src/application/services/GameStateService.test.ts`
 - Draw detection runs after win check in makeMove()
 
@@ -128,4 +128,3 @@ So that games end correctly when the board is full with no winner.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

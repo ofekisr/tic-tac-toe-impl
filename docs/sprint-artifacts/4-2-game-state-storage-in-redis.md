@@ -23,7 +23,7 @@ So that multiple servers can access the same game data.
 
 2. **And** game state has TTL: 3600 seconds (1 hour) for automatic cleanup
 
-3. **And** `RedisGameRepository` implements `IGameRepository` interface:
+3. **And** `RedisGameRepository` implements `GameRepositoryInterface` interface:
    - `create(game: Game): Promise<Game>`
    - `findByCode(gameCode: string): Promise<Game | null>`
    - `update(game: Game): Promise<Game>`
@@ -32,8 +32,8 @@ So that multiple servers can access the same game data.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Define IGameRepository interface (AC: #3)
-  - [ ] Create `packages/server/src/domain/interfaces/IGameRepository.ts`
+- [ ] Task 1: Define GameRepositoryInterface interface (AC: #3)
+  - [ ] Create `packages/server/src/domain/interfaces/game-repository.interface.ts`
   - [ ] Define `create(game: Game): Promise<Game>`
   - [ ] Define `findByCode(gameCode: string): Promise<Game | null>`
   - [ ] Define `update(game: Game): Promise<Game>`
@@ -85,7 +85,7 @@ So that multiple servers can access the same game data.
 
 ### Architecture Patterns and Constraints
 
-- **Repository Pattern**: RedisGameRepository implements IGameRepository interface (Dependency Inversion) [Source: docs/architecture.md#Project-Structure]
+- **Repository Pattern**: RedisGameRepository implements GameRepositoryInterface interface (Dependency Inversion) [Source: docs/architecture.md#Project-Structure]
 - **Redis Hash Structure**: Game state stored as Redis hash for efficient access [Source: docs/epics.md#Story-4.2]
 - **TTL Management**: Games expire after 1 hour to prevent abandoned games [Source: docs/epics.md#Story-4.2]
 - **Serialization**: BoardDTO used for JSON serialization (BoardCell[][]) [Source: docs/architecture.md#Project-Structure]
@@ -93,7 +93,7 @@ So that multiple servers can access the same game data.
 ### Project Structure Notes
 
 - Repository lives in `packages/server/src/infrastructure/redis/redis-game.repository.ts`
-- Interface defined in `packages/server/src/domain/interfaces/IGameRepository.ts`
+- Interface defined in `packages/server/src/domain/interfaces/game-repository.interface.ts`
 - Repository depends on RedisService (infrastructure layer)
 - Serialization/deserialization handles domain ↔ Redis conversion
 
@@ -132,4 +132,3 @@ So that multiple servers can access the same game data.
 ### File List
 
 <!-- Will be filled during implementation -->
-

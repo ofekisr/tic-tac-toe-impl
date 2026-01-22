@@ -134,4 +134,3 @@ So that I can make moves easily even if I make input mistakes.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

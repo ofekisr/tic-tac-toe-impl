@@ -134,4 +134,3 @@ So that I can participate in games.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

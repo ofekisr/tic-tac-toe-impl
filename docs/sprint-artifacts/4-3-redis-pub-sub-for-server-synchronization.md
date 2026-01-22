@@ -134,4 +134,3 @@ So that other servers are notified when game state changes.
 ### File List
 
 <!-- Will be filled during implementation -->
-

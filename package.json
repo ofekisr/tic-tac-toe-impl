@@ -3,23 +3,20 @@
   "version": "1.0.0",
   "description": "Real-time multiplayer Tic-Tac-Toe game with distributed WebSocket servers",
   "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
-    "clean": "npm run clean --workspaces",
-    "build": "npm run build --workspace=packages/shared && npm run build --workspace=packages/client && npm run build --workspace=packages/mock-server && npm run build --workspace=packages/server",
-    "test": "npm run test --workspaces",
-    "test:unit": "npm run test:unit --workspace=packages/server",
-    "test:integration": "npm run test:integration --workspace=packages/server",
-    "test:all": "npm run test:all --workspace=packages/server",
-    "dev:server": "npm run dev --workspace=packages/server",
-    "dev:client": "npm run dev --workspace=packages/client",
-    "dev:mock-server": "npm run dev --workspace=packages/mock-server",
-    "run:client": "npm run run --workspace=packages/client",
-    "run:client:server1": "npm run run:server1 --workspace=packages/client",
-    "run:client:server2": "npm run run:server2 --workspace=packages/client",
-    "run:client:docker": "npm run run:docker --workspace=packages/client"
+    "build": "pnpm -r run build",
+    "build:watch": "pnpm -r --parallel run build:watch",
+    "test": "pnpm run test",
+    "test:unit": "pnpm run test:unit -F */server",
+    "test:integration": "pnpm run test:integration -F */server",
+    "test:all": "pnpm run test:all -F */server",
+    "dev:server": "pnpm run dev -F */server",
+    "dev:client": "pnpm run -F '*/client' dev" ,
+    "dev:mock-server": "pnpm run dev -F */mock-server",
+    "run:client": "pnpm run run -F */client",
+    "run:client:server1": "pnpm run run:server1 -F */client",
+    "run:client:server2": "pnpm run run:server2 -F */client",
+    "run:client:docker": "pnpm run run:docker -F */client"
   },
   "keywords": [
     "tic-tac-toe",
@@ -32,6 +29,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "prettier": "^3.7.4",
     "typescript": "^5.9.3"
   }
 }

@@ -3,31 +3,32 @@
   "version": "0.0.1",
   "description": "CLI client application",
   "main": "dist/index.js",
-  "private": true,
   "scripts": {
     "clean": "rm -rf dist tsconfig.tsbuildinfo coverage",
     "build": "tsc",
+    "build:watch": "tsc --watch",
     "start": "node dist/index.js",
     "dev": "nodemon --exec ts-node src/index.ts",
-    "run": "npm run build && npm start",
-    "run:server1": "npm run build && SERVER_URL=ws://localhost:3001 node dist/index.js",
-    "run:server2": "npm run build && SERVER_URL=ws://localhost:3002 node dist/index.js",
-    "run:docker": "npm run build && SERVER_URL=ws://localhost:80 node dist/index.js",
+    "run": "pnpm run build && pnpm start",
+    "run:server1": "pnpm run build && SERVER_URL=ws://localhost:3001 node dist/index.js",
+    "run:server2": "pnpm run build && SERVER_URL=ws://localhost:3002 node dist/index.js",
+    "run:docker": "pnpm run build && SERVER_URL=ws://localhost:80 node dist/index.js",
     "test": "jest"
   },
   "dependencies": {
-    "ws": "^8.16.0",
-    "@fusion-tic-tac-toe/shared": "*"
+    "@fusion-tic-tac-toe/shared": "workspace:*",
+    "logform": "^2.7.0",
+    "winston": "^3.19.0",
+    "zod": "^4.3.5"
   },
   "devDependencies": {
-    "typescript": "^5.0.0",
-    "@types/node": "^20.0.0",
-    "@types/ws": "^8.5.10",
-    "ts-node": "^10.9.0",
-    "nodemon": "^3.0.0",
-    "jest": "^29.5.0",
     "@types/jest": "^29.5.0",
-    "ts-jest": "^29.1.0"
+    "@types/node": "^20.19.25",
+    "@types/ws": "^8.5.10",
+    "jest": "^29.5.0",
+    "nodemon": "^3.0.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
   }
 }
-

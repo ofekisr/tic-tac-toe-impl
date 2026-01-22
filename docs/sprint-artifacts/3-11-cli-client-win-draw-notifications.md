@@ -133,4 +133,3 @@ So that I know if I won, lost, or drew.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

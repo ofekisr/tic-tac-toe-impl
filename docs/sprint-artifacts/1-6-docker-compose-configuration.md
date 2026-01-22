@@ -143,4 +143,3 @@ So that I can run the complete system locally with proper orchestration.
 - `packages/server/.dockerignore` (new)
 - `packages/server/src/main.ts` (modified)
 - `docs/docker-build-context-optimization.md` (new)
-

@@ -50,7 +50,7 @@ So that they receive game state updates from other servers.
 
 - [ ] Task 3: Create message handler service (AC: #2)
   - [ ] Create `packages/server/src/application/services/SyncService.ts` or similar
-  - [ ] Inject `RedisService` and `IGameRepository`
+  - [ ] Inject `RedisService` and `GameRepositoryInterface`
   - [ ] Implement sync message processing logic
   - [ ] Handle message parsing errors
   - [ ] Test: Test message handling with sample messages
@@ -144,4 +144,3 @@ So that they receive game state updates from other servers.
 ### File List
 
 <!-- Will be filled during implementation -->
-

@@ -1,10 +1,23 @@
-// Shared types package entry point
-// Export all types from messages.ts
-export * from './types/messages';
+import * as gameConsts from './constants/game'
+import {ERROR_CODE} from './constants/errors'
 
-// Export all types from game.ts
-export * from './types/game';
+import * as coreSchemas from './schemas/core';
+import * as statesSchemas from './schemas/games-states';
+import * as serverSchemas from './schemas/server-messages';
+import * as clientSchemas from './schemas/client-messages';
+export const constants = {...gameConsts, ERROR_CODE: ERROR_CODE.enum} as const
+export const schemas = {
+   ...serverSchemas,
+   ...statesSchemas,
+   ...clientSchemas,
+   ...coreSchemas
+}
 
-// Export all types from errors.ts
+export * from './utils/result-pattern'
 export * from './types/errors';
+export * from './types/game';
+export * from './types/messages';
+export * as guards  from './utils/guards';
+export * as logging from './infrastructure/logging'
+
 

@@ -4,17 +4,23 @@
   "description": "Shared TypeScript types and contracts",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "private": true,
   "scripts": {
     "clean": "rm -rf dist tsconfig.tsbuildinfo coverage",
     "build": "tsc",
+    "build:watch": "tsc --watch",
     "test": "jest"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
-    "jest": "^29.7.0",
     "@types/jest": "^29.5.12",
-    "ts-jest": "^29.1.2"
+    "@types/ramda": "^0.31.1",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "logform": "^2.7.0",
+    "ramda": "^0.32.0",
+    "winston": "^3.19.0",
+    "zod": "^4.3.5"
   }
 }
-

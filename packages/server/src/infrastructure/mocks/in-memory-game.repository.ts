@@ -1,19 +1,19 @@
 import { Injectable } from '@nestjs/common';
-import { IGameRepository } from '../../domain/interfaces/IGameRepository';
+import { GameRepositoryInterface } from '../../domain/interfaces/game-repository.interface';
 import { GameState } from '@fusion-tic-tac-toe/shared';
 
 /**
- * In-memory implementation of IGameRepository for development/testing.
+ * In-memory implementation of GameRepositoryInterface for development/testing.
  * This is a temporary implementation until Redis is integrated (Epic 4).
- * 
+ *
  * Note: This implementation does NOT persist data across server restarts
  * and is NOT suitable for production use with multiple server instances.
  */
 @Injectable()
-export class InMemoryGameRepository implements IGameRepository {
+export class InMemoryGameRepository implements GameRepositoryInterface {
   private readonly games: Map<string, GameState> = new Map();
 
-  async create(game: GameState, ttl?: number): Promise<GameState> {
+  async store(game: GameState, ttl?: number): Promise<GameState> {
     this.games.set(game.gameCode, { ...game });
     // Note: TTL is ignored in in-memory implementation
     return { ...game };
@@ -36,4 +36,3 @@ export class InMemoryGameRepository implements IGameRepository {
     return this.games.has(gameCode);
   }
 }
-

@@ -1,52 +1,38 @@
-import WebSocket from 'ws';
-import {
-  ClientMessage,
-  ServerMessage,
-  isServerMessage,
-} from '@fusion-tic-tac-toe/shared';
+import {ClientMessage, ServerMessage, guards, schemas} from '@fusion-tic-tac-toe/shared';
+import { Logger } from './LoggerUtility';
+const logger = Logger.build()
 
-/**
- * WebSocketClient handles WebSocket connections to the game server.
- * 
- * Provides:
- * - Connection management
- * - Message sending/receiving
- * - Event handling (open, error, close, message)
- */
+const messageSchema = schemas.ServerMessageSchema
+
 export class WebSocketClient {
   private ws: WebSocket | null = null;
   private messageHandlers: Array<(message: ServerMessage) => void> = [];
-  private errorHandlers: Array<(error: Error) => void> = [];
+  private errorHandlers: Array<(error: Event) => void> = [];
   private closeHandlers: Array<() => void> = [];
 
-  /**
-   * Connect to a WebSocket server.
-   * 
-   * @param url - WebSocket server URL (e.g., 'ws://localhost:3001')
-   * @returns Promise that resolves when connection is established
-   */
   async connect(url: string): Promise<void> {
     return new Promise((resolve, reject) => {
       try {
         this.ws = new WebSocket(url);
 
-        this.ws.on('open', () => {
+        this.ws.addEventListener('open', () => {
           resolve();
         });
 
-        this.ws.on('error', (error: Error) => {
-          this.errorHandlers.forEach((handler) => handler(error));
-          reject(error);
+        this.ws.addEventListener('error', (event: Event) => {
+          this.errorHandlers.forEach((handler) => handler(event));
+          reject(event);
         });
 
-        this.ws.on('close', () => {
+        this.ws.addEventListener('close', () => {
           this.closeHandlers.forEach((handler) => handler());
         });
 
-        this.ws.on('message', (data: WebSocket.Data) => {
+        this.ws.addEventListener('message', (event: MessageEvent) => {
           try {
-            const message = JSON.parse(data.toString());
-            if (isServerMessage(message)) {
+            const message = JSON.parse(event.data);
+
+            if (guards.isServerMessage(message)) {
               this.messageHandlers.forEach((handler) => handler(message));
             } else {
               console.error('Invalid server message received:', message);
@@ -61,9 +47,6 @@ export class WebSocketClient {
     });
   }
 
-  /**
-   * Disconnect from the WebSocket server.
-   */
   async disconnect(): Promise<void> {
     if (this.ws) {
       this.ws.close();
@@ -71,53 +54,31 @@ export class WebSocketClient {
     }
   }
 
-  /**
-   * Send a message to the server.
-   * 
-   * @param message - Client message to send
-   */
   send(message: ClientMessage): void {
+    const serializedMessage = JSON.stringify({event: "player_messages", data: message});
+    logger.debug(JSON.stringify(serializedMessage));
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
       throw new Error('WebSocket is not connected');
     }
 
-    this.ws.send(JSON.stringify(message));
+    this.ws.send(serializedMessage);
   }
 
-  /**
-   * Register a handler for incoming messages.
-   * 
-   * @param handler - Function to call when a message is received
-   */
   onMessage(handler: (message: ServerMessage) => void): void {
     this.messageHandlers.push(handler);
   }
 
-  /**
-   * Register a handler for connection errors.
-   * 
-   * @param handler - Function to call when an error occurs
-   */
-  onError(handler: (error: Error) => void): void {
+
+  onError(handler: (error: Event) => void): void {
     this.errorHandlers.push(handler);
   }
 
-  /**
-   * Register a handler for connection close events.
-   * 
-   * @param handler - Function to call when connection closes
-   */
+
   onClose(handler: () => void): void {
     this.closeHandlers.push(handler);
   }
 
-  /**
-   * Check if the client is connected.
-   * 
-   * @returns true if connected, false otherwise
-   */
   isConnected(): boolean {
     return this.ws !== null && this.ws.readyState === WebSocket.OPEN;
   }
 }
-

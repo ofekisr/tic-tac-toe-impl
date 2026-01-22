@@ -8,21 +8,15 @@ _**User (2025-11-20 13:18Z)**_
 
 @dev
 
-
-
-code-review for 2.3 - make it fast 
+code-review for 2.3 - make it fast
 
 ---
 
 _**Agent (model default, mode Agent)**_
 
-
-
 ---
 
-
 Reviewing story 2.3 code. Checking the story doc and related code.
-
 
 ---
 
@@ -67,70 +61,64 @@ Reviewing story 2.3 code. Checking the story doc and related code.
 
 Output mode: content
 
-
-| File | Content | Line |
-|------|------|------|
-| `packages/server/src/presentation/game/game.gateway.spec.ts` | `import \{ CreateGameUseCase \} from '../../application/use-cases/CreateGameUseCase';` | L5 |
-| `packages/server/src/presentation/game/game.gateway.spec.ts` | `let createGameUseCase: CreateGameUseCase;` | L16 |
-| `packages/server/src/presentation/game/game.gateway.spec.ts` | `provide: CreateGameUseCase,` | L38 |
-| `packages/server/src/presentation/game/game.gateway.spec.ts` | `new CreateGameUseCase(repo, gameService, connMgr),` | L40 |
-| `packages/server/src/presentation/game/game.gateway.spec.ts` | `createGameUseCase = module.get<CreateGameUseCase>(CreateGameUseCase);` | L54 |
-| `packages/server/src/presentation/game/game.gateway.spec.ts` | `// Mock CreateGameUseCase for game creation` | L125 |
-| `packages/server/src/presentation/game/game.gateway.spec.ts` | `jest.spyOn(createGameUseCase, 'execute').mockResolvedValue(\{` | L126 |
-| `packages/server/src/presentation/game/game.module.ts` | `import \{ CreateGameUseCase \} from '../../application/use-cases/CreateGameUseCase';` | L5 |
-| `packages/server/src/presentation/game/game.module.ts` | `CreateGameUseCase,` | L19 |
-| `packages/server/src/presentation/game/game.gateway.ts` | `import \{ CreateGameUseCase \} from '../../application/use-cases/CreateGameUseCase';` | L20 |
-| `packages/server/src/presentation/game/game.gateway.ts` | `private readonly createGameUseCase: CreateGameUseCase,` | L40 |
-| `packages/server/src/presentation/game/game.gateway.ts` | `* If gameCode is 'NEW', creates a new game.` | L105 |
-| `packages/server/src/presentation/game/game.gateway.ts` | `const gameState = await this.createGameUseCase.execute(connectionId);` | L117 |
-| `packages/server/src/presentation/game/game.gateway.ts` | ``Game created: gameCode=$\{gameState.gameCode\}, connectionId=$\{connectionId\}`,` | L131 |
-| `packages/server/src/infrastructure/redis/redis-game.repository.spec.ts` | `const result = await repository.create(game, 3600);` | L55 |
-| `packages/server/src/infrastructure/redis/redis-game.repository.spec.ts` | `await repository.create(game);` | L82 |
-| `packages/server/src/infrastructure/redis/redis-game.repository.ts` | `createdAt: game.createdAt.toISOString(),` | L73 |
-| `packages/server/src/infrastructure/redis/redis-game.repository.ts` | `async create(game: GameState, ttl?: number): Promise<GameState> \{` | L101 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `import \{ CreateGameUseCase \} from './CreateGameUseCase';` | L2 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `describe('CreateGameUseCase', () => \{` | L8 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `let useCase: CreateGameUseCase;` | L9 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `CreateGameUseCase,` | L37 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `useCase = module.get<CreateGameUseCase>(CreateGameUseCase);` | L56 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `it('should create a game with correct initial state', async () => \{` | L60 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `mockRepository.create.mockImplementation(async (game: GameState) => game);` | L65 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `it('should create game with empty 3x3 board', async () => \{` | L93 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `mockRepository.create.mockImplementation(async (game: GameState) => game);` | L98 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `mockRepository.create.mockImplementation(async (game: GameState) => game);` | L114 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts` | `mockRepository.create.mockImplementation(async (game: GameState) => game);` | L129 |
-| `packages/server/src/domain/entities/Game.spec.ts` | `it('should create a game with default initial state', () => \{` | L6 |
-| `packages/server/src/domain/entities/Game.spec.ts` | `it('should create a game with empty 3x3 board', () => \{` | L19 |
-| `packages/server/src/domain/entities/Game.spec.ts` | `it('should create a game with provided board', () => \{` | L29 |
-| `packages/server/src/domain/entities/Game.spec.ts` | `it('should create a game with provided properties', () => \{` | L40 |
-| `packages/server/src/domain/entities/Game.spec.ts` | `it('should create Game from GameState DTO', () => \{` | L97 |
-| `packages/server/src/domain/entities/Game.spec.ts` | `it('should create Game from DTO with winner', () => \{` | L126 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.ts` | `* 2. Creates game state with empty 3x3 board, status 'waiting', currentPlayer 'X'` | L13 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.ts` | `export class CreateGameUseCase \{` | L19 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.ts` | `private readonly logger = new Logger(CreateGameUseCase.name);` | L20 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.ts` | `// Create Game entity with initial state` | L42 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.ts` | `CreateGameUseCase.GAME_TTL_SECONDS,` | L58 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.ts` | ``Game state stored in Redis: gameCode=$\{gameCode\}, ttl=$\{CreateGameUseCase.GAME_TTL_SECONDS\}s`,` | L61 |
-| `packages/server/src/application/use-cases/CreateGameUseCase.ts` | `this.logger.log(`Game created successfully: gameCode=$\{gameCode\}`);` | L70 |
-| `packages/server/src/domain/entities/Game.ts` | `* Creates a Game entity from a GameState DTO.` | L71 |
-| `packages/server/src/domain/interfaces/IGameRepository.ts` | `* Create a new game in the repository.` | L9 |
-| `packages/server/src/domain/interfaces/IGameRepository.ts` | `* @returns Created game state` | L12 |
-| `packages/server/src/domain/interfaces/IGameRepository.ts` | `create(game: GameState, ttl?: number): Promise<GameState>;` | L14 |
-| `packages/server/src/infrastructure/mocks/in-memory-game.repository.ts` | `async create(game: GameState, ttl?: number): Promise<GameState> \{` | L16 |
-
+| File                                                                     | Content                                                                                               | Line |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ---- |
+| `packages/server/src/presentation/game/game.gateway.spec.ts`             | `import \{ CreateGameUseCase \} from '../../application/use-cases/CreateGameUseCase';`                | L5   |
+| `packages/server/src/presentation/game/game.gateway.spec.ts`             | `let createGameUseCase: CreateGameUseCase;`                                                           | L16  |
+| `packages/server/src/presentation/game/game.gateway.spec.ts`             | `provide: CreateGameUseCase,`                                                                         | L38  |
+| `packages/server/src/presentation/game/game.gateway.spec.ts`             | `new CreateGameUseCase(repo, gameService, connMgr),`                                                  | L40  |
+| `packages/server/src/presentation/game/game.gateway.spec.ts`             | `createGameUseCase = module.get<CreateGameUseCase>(CreateGameUseCase);`                               | L54  |
+| `packages/server/src/presentation/game/game.gateway.spec.ts`             | `// Mock CreateGameUseCase for game creation`                                                         | L125 |
+| `packages/server/src/presentation/game/game.gateway.spec.ts`             | `jest.spyOn(createGameUseCase, 'execute').mockResolvedValue(\{`                                       | L126 |
+| `packages/server/src/presentation/game/game.module.ts`                   | `import \{ CreateGameUseCase \} from '../../application/use-cases/CreateGameUseCase';`                | L5   |
+| `packages/server/src/presentation/game/game.module.ts`                   | `CreateGameUseCase,`                                                                                  | L19  |
+| `packages/server/src/presentation/game/game.gateway.ts`                  | `import \{ CreateGameUseCase \} from '../../application/use-cases/CreateGameUseCase';`                | L20  |
+| `packages/server/src/presentation/game/game.gateway.ts`                  | `private readonly createGameUseCase: CreateGameUseCase,`                                              | L40  |
+| `packages/server/src/presentation/game/game.gateway.ts`                  | `* If gameCode is 'NEW', creates a new game.`                                                         | L105 |
+| `packages/server/src/presentation/game/game.gateway.ts`                  | `const gameState = await this.createGameUseCase.execute(connectionId);`                               | L117 |
+| `packages/server/src/presentation/game/game.gateway.ts`                  | ``Game created: gameCode=$\{gameState.gameCode\}, connectionId=$\{connectionId\}`,`                   | L131 |
+| `packages/server/src/infrastructure/redis/redis-game.repository.spec.ts` | `const result = await repository.create(game, 3600);`                                                 | L55  |
+| `packages/server/src/infrastructure/redis/redis-game.repository.spec.ts` | `await repository.create(game);`                                                                      | L82  |
+| `packages/server/src/infrastructure/redis/redis-game.repository.ts`      | `createdAt: game.createdAt.toISOString(),`                                                            | L73  |
+| `packages/server/src/infrastructure/redis/redis-game.repository.ts`      | `async create(game: GameState, ttl?: number): Promise<GameState> \{`                                  | L101 |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `import \{ CreateGameUseCase \} from './CreateGameUseCase';`                                          | L2   |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `describe('CreateGameUseCase', () => \{`                                                              | L8   |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `let useCase: CreateGameUseCase;`                                                                     | L9   |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `CreateGameUseCase,`                                                                                  | L37  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `useCase = module.get<CreateGameUseCase>(CreateGameUseCase);`                                         | L56  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `it('should create a game with correct initial state', async () => \{`                                | L60  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `mockRepository.create.mockImplementation(async (game: GameState) => game);`                          | L65  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `it('should create game with empty 3x3 board', async () => \{`                                        | L93  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `mockRepository.create.mockImplementation(async (game: GameState) => game);`                          | L98  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `mockRepository.create.mockImplementation(async (game: GameState) => game);`                          | L114 |
+| `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`    | `mockRepository.create.mockImplementation(async (game: GameState) => game);`                          | L129 |
+| `packages/server/src/domain/entities/Game.spec.ts`                       | `it('should create a game with default initial state', () => \{`                                      | L6   |
+| `packages/server/src/domain/entities/Game.spec.ts`                       | `it('should create a game with empty 3x3 board', () => \{`                                            | L19  |
+| `packages/server/src/domain/entities/Game.spec.ts`                       | `it('should create a game with provided board', () => \{`                                             | L29  |
+| `packages/server/src/domain/entities/Game.spec.ts`                       | `it('should create a game with provided properties', () => \{`                                        | L40  |
+| `packages/server/src/domain/entities/Game.spec.ts`                       | `it('should create Game from GameState DTO', () => \{`                                                | L97  |
+| `packages/server/src/domain/entities/Game.spec.ts`                       | `it('should create Game from DTO with winner', () => \{`                                              | L126 |
+| `packages/server/src/application/use-cases/CreateGameUseCase.ts`         | `* 2. Creates game state with empty 3x3 board, status 'waiting', currentPlayer 'X'`                   | L13  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.ts`         | `export class CreateGameUseCase \{`                                                                   | L19  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.ts`         | `private readonly logger = new Logger(CreateGameUseCase.name);`                                       | L20  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.ts`         | `// Create Game entity with initial state`                                                            | L42  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.ts`         | `CreateGameUseCase.GAME_TTL_SECONDS,`                                                                 | L58  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.ts`         | ``Game state stored in Redis: gameCode=$\{gameCode\}, ttl=$\{CreateGameUseCase.GAME_TTL_SECONDS\}s`,` | L61  |
+| `packages/server/src/application/use-cases/CreateGameUseCase.ts`         | `this.logger.log(`Game created successfully: gameCode=$\{gameCode\}`);`                               | L70  |
+| `packages/server/src/domain/entities/Game.ts`                            | `* Creates a Game entity from a GameState DTO.`                                                       | L71  |
+| `packages/server/src/domain/interfaces/game-repository.interface.ts`               | `* Create a new game in the repository.`                                                              | L9   |
+| `packages/server/src/domain/interfaces/game-repository.interface.ts`               | `* @returns Created game state`                                                                       | L12  |
+| `packages/server/src/domain/interfaces/game-repository.interface.ts`               | `create(game: GameState, ttl?: number): Promise<GameState>;`                                          | L14  |
+| `packages/server/src/infrastructure/mocks/in-memory-game.repository.ts`  | `async create(game: GameState, ttl?: number): Promise<GameState> \{`                                  | L16  |
 
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
 
-
 Reviewing the key implementation files:
-
 
 ---
 
@@ -174,13 +162,9 @@ Reviewing the key implementation files:
 
 ---
 
-
-
 ---
 
-
 Checking repository and gateway tests:
-
 
 ---
 
@@ -210,17 +194,14 @@ Lint paths:
 
 Lint results
 
-
 **No lint errors found**
+
 </details>
 </tool-use>
 
 ---
 
-
-
 ---
-
 
 ## Code Review: Story 2.3 - Game Creation with Initial State
 
@@ -234,22 +215,26 @@ Lint results
 ### ⚠️ Issues Found
 
 1. CreateGameUseCase.ts — Missing constructor parameter:
+
 ```23:28:packages/server/src/application/use-cases/CreateGameUseCase.ts
   constructor(
-    @Inject('IGameRepository')
-    private readonly gameRepository: IGameRepository,
+    @Inject('GameRepositoryInterface')
+    private readonly gameRepository: GameRepositoryInterface,
     private readonly gameService: GameService,
-    private readonly connectionManager: ConnectionManager,
+    private readonly connectionManager: ConnectionManagerService,
   ) {}
 ```
+
 Missing `gameService` injection. Line 26 shows a comma but no `gameService` parameter.
 
 2. RedisGameRepository — Error handling: `deserializeGame` could throw on malformed JSON. Consider validating before parsing.
 
 3. GameGateway — Hardcoded player symbol:
+
 ```126:126:packages/server/src/presentation/game/game.gateway.ts
           playerSymbol: 'X', // Creating player is always 'X'
 ```
+
 This is correct per AC, but consider deriving from `gameState.players` for consistency.
 
 ### 🔍 Minor Observations
@@ -275,4 +260,3 @@ Approved with minor fix needed. The missing `gameService` parameter in the const
 Should I fix the constructor issue?
 
 ---
-

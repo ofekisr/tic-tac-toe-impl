@@ -115,7 +115,7 @@ So that I can build the WebSocket server with dependency injection and clean arc
   - Application layer: `application/services/`, `application/use-cases/`
   - Infrastructure layer: `infrastructure/redis/`
   - Presentation layer: `presentation/game/`
-  All directories verified to exist.
+    All directories verified to exist.
 
 - **Task 3 Complete**: Created minimal NestJS application with `main.ts` bootstrap file and `AppModule` class. Application configured to listen on port 3001 (configurable via PORT environment variable). Build succeeds, code compiles without errors, and application structure follows NestJS patterns.
 
@@ -136,4 +136,3 @@ So that I can build the WebSocket server with dependency injection and clean arc
 - `packages/server/src/infrastructure/redis/` (created)
 - `packages/server/src/presentation/` (created)
 - `packages/server/src/presentation/game/` (created)
-

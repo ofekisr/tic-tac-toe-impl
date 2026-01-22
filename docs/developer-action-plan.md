@@ -20,18 +20,22 @@ This document identifies all missing implementations, incomplete stories, and is
 ## Priority Order
 
 **Phase 1: Complete Epic 2 Reviews** (High Priority)
+
 - Finish review items to get Epic 2 to 100% done
 - Ensures game creation/joining is solid before gameplay
 
 **Phase 2: Complete Epic 3 Core Gameplay** (Critical)
+
 - Enables actual gameplay (players can make moves)
 - Required for MVP validation
 
 **Phase 3: Complete Epic 4 Multi-Server Sync** (High Value)
+
 - Enables the core innovation (cross-server synchronization)
 - Required for full MVP
 
 **Phase 4: Code Quality & Testing** (Ongoing)
+
 - Ensure all tests pass
 - Fix any architectural violations
 - Complete missing test coverage
@@ -41,10 +45,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ## Phase 1: Complete Epic 2 Reviews
 
 ### Story 2.3: Game Creation with Initial State
+
 **Status:** `review`  
 **Location:** `docs/sprint-artifacts/2-3-game-creation-with-initial-state.md`
 
 **Issues to Verify:**
+
 - [ ] Verify `CreateGameUseCase` creates game with correct initial state
 - [ ] Verify TTL (3600 seconds) is set correctly
 - [ ] Verify `joined` message includes all required fields (board, currentPlayer, status, playerSymbol)
@@ -54,6 +60,7 @@ This document identifies all missing implementations, incomplete stories, and is
 - [ ] Update sprint status to `done` after verification
 
 **Files to Review:**
+
 - `packages/server/src/application/use-cases/CreateGameUseCase.ts`
 - `packages/server/src/application/use-cases/CreateGameUseCase.spec.ts`
 - `packages/server/src/presentation/game/game.gateway.ts` (handleJoinMessage method)
@@ -61,10 +68,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 2.4: Game Joining with Validation
+
 **Status:** `review`  
 **Location:** `docs/sprint-artifacts/2-4-game-joining-with-validation.md`
 
 **Issues to Verify:**
+
 - [ ] Verify game code validation (game exists)
 - [ ] Verify game status validation (must be 'waiting')
 - [ ] Verify game capacity validation (only one player)
@@ -77,6 +86,7 @@ This document identifies all missing implementations, incomplete stories, and is
 - [ ] Update sprint status to `done` after verification
 
 **Files to Review:**
+
 - `packages/server/src/application/use-cases/JoinGameUseCase.ts`
 - `packages/server/src/application/use-cases/JoinGameUseCase.spec.ts`
 - `packages/server/src/presentation/game/game.gateway.ts` (handleJoinMessage method)
@@ -84,10 +94,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 2.6: Message Validation and Error Handling
+
 **Status:** `review`  
 **Location:** `docs/sprint-artifacts/2-6-message-validation-and-error-handling.md`
 
 **Issues to Verify:**
+
 - [ ] Verify JSON validation (malformed JSON)
 - [ ] Verify required field validation (type, gameCode, row, col)
 - [ ] Verify message type validation (only 'join' and 'move' allowed)
@@ -97,6 +109,7 @@ This document identifies all missing implementations, incomplete stories, and is
 - [ ] Update sprint status to `done` after verification
 
 **Files to Review:**
+
 - `packages/server/src/application/services/MessageValidator.ts`
 - `packages/server/src/application/services/MessageValidator.spec.ts`
 - `packages/server/src/application/utils/ErrorResponseBuilder.ts`
@@ -104,10 +117,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 2.7: Connection Management and Cleanup
+
 **Status:** `review`  
 **Location:** `docs/sprint-artifacts/2-7-connection-management-and-cleanup.md`
 
 **Issues to Verify:**
+
 - [ ] Verify disconnection detection works
 - [ ] Verify connection cleanup removes connection from tracking
 - [ ] Verify game state is updated on disconnection (if needed)
@@ -117,7 +132,8 @@ This document identifies all missing implementations, incomplete stories, and is
 - [ ] Update sprint status to `done` after verification
 
 **Files to Review:**
-- `packages/server/src/application/services/ConnectionManager.ts`
+
+- `packages/server/src/application/services/connection-manager.service.ts`
 - `packages/server/src/application/use-cases/UpdateGameOnDisconnectionUseCase.ts`
 - `packages/server/src/presentation/game/game.gateway.ts` (handleDisconnect method)
 
@@ -126,14 +142,17 @@ This document identifies all missing implementations, incomplete stories, and is
 ### Epic 1 Stories in Review
 
 #### Story 1.1: Project Structure
+
 **Status:** `review`  
 **Action:** Verify project structure matches requirements, update to `done`
 
 #### Story 1.3: Shared Types Package Setup
+
 **Status:** `review`  
 **Action:** Verify all types are exported correctly, update to `done`
 
 #### Story 1.6: Docker Compose Configuration
+
 **Status:** `review`  
 **Action:** Verify docker-compose.yml works, update to `done`
 
@@ -142,10 +161,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ## Phase 2: Complete Epic 3 Core Gameplay
 
 ### Story 3.1: Domain Layer - Board and Move Value Objects
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.1)
 
 **Tasks:**
+
 - [ ] Verify Board class exists in `packages/shared/src/types/game.ts`
 - [ ] Verify Board has all required methods: `getCell()`, `setCell()`, `isEmpty()`, `isFull()`, `toArray()`, `fromArray()`
 - [ ] Verify Move class exists in `packages/shared/src/types/game.ts`
@@ -162,10 +183,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.2: Move Validation Service
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.2)
 
 **Tasks:**
+
 - [ ] Verify `MoveValidationService` exists: `packages/server/src/application/services/MoveValidationService.ts`
 - [ ] Verify validation checks:
   - [ ] Game exists and is in 'playing' status
@@ -184,18 +207,20 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.3: Turn Management and Move Processing
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.3)
 
 **CRITICAL ISSUE:** `MakeMoveUseCase` does not exist, but `GameGateway` calls `gameStateService.makeMove()` directly. This violates the use case pattern.
 
 **Tasks:**
+
 - [ ] **Create `MakeMoveUseCase`:** `packages/server/src/application/use-cases/MakeMoveUseCase.ts`
-  - [ ] Inject dependencies: `IGameRepository`, `GameService`, `MoveValidationService`, `GameStateService`, `ConnectionManager`, `GameSyncService`
+  - [ ] Inject dependencies: `GameRepositoryInterface`, `GameService`, `MoveValidationService`, `GameStateService`, `ConnectionManagerService`, `GameSyncService`
   - [ ] Implement `execute(gameCode: string, move: Move, playerSymbol: PlayerSymbol): Promise<GameState>`
   - [ ] Validate move using `MoveValidationService`
   - [ ] Update game state using `GameStateService`
-  - [ ] Save to Redis using `IGameRepository`
+  - [ ] Save to Redis using `GameRepositoryInterface`
   - [ ] Publish sync message using `GameSyncService`
   - [ ] Return updated `GameState`
 - [ ] **Update `GameGateway`:** Replace direct `gameStateService.makeMove()` call with `MakeMoveUseCase.execute()`
@@ -212,10 +237,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.4: Win Condition Detection
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.4)
 
 **Tasks:**
+
 - [ ] Verify `GameStateService.checkWinCondition()` exists
 - [ ] Verify win detection checks:
   - [ ] Horizontal wins (3 rows)
@@ -235,10 +262,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.5: Draw Condition Detection
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.5)
 
 **Tasks:**
+
 - [ ] Verify draw detection exists in `GameStateService`
 - [ ] Verify draw detection checks:
   - [ ] Board is full (`board.isFull()`)
@@ -256,10 +285,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.6: CLI Client - WebSocket Connection
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.6)
 
 **Tasks:**
+
 - [ ] Verify `WebSocketClient` exists: `packages/client/src/infrastructure/websocket/WebSocketClient.ts`
 - [ ] Verify all required methods:
   - [ ] `connect(url: string): Promise<void>`
@@ -280,10 +311,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.7: CLI Client - Initial Board Display
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.7)
 
 **Tasks:**
+
 - [ ] Verify `BoardRenderer` exists: `packages/client/src/presentation/cli/BoardRenderer.ts`
 - [ ] Verify `renderBoard(board: BoardDTO): string` method
 - [ ] Verify `displayBoard(board: BoardDTO): void` method
@@ -300,10 +333,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.8: CLI Client - User Input Handling with Validation
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.8)
 
 **Tasks:**
+
 - [ ] Verify `InputHandler` exists: `packages/client/src/presentation/cli/InputHandler.ts`
 - [ ] Verify `parseInput(input: string): { row: number, col: number } | null`
 - [ ] Verify `validateInput(row: number, col: number): boolean`
@@ -325,10 +360,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.9: CLI Client - Turn-Based Input Control
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.9)
 
 **Tasks:**
+
 - [ ] Verify turn state tracking in `GameClient`
 - [ ] Verify input is ignored when `currentPlayer !== playerSymbol`
 - [ ] Verify "Waiting for opponent's move..." message shown
@@ -344,10 +381,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.10: CLI Client - Real-Time Board Updates
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.10)
 
 **Tasks:**
+
 - [ ] Verify board updates on `update` message
 - [ ] Verify board updates on `win` message
 - [ ] Verify board updates on `draw` message
@@ -364,10 +403,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 3.11: CLI Client - Win/Draw Notifications
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 3.11)
 
 **Tasks:**
+
 - [ ] Verify win notification displays correctly
 - [ ] Verify "You won!" message when `winner === playerSymbol`
 - [ ] Verify "You lost!" message when `winner !== playerSymbol`
@@ -386,10 +427,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ## Phase 3: Complete Epic 4 Multi-Server Synchronization
 
 ### Story 4.1: Redis Integration Setup
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 4.1)
 
 **Tasks:**
+
 - [ ] Verify `RedisService` exists: `packages/server/src/infrastructure/redis/redis.service.ts`
 - [ ] Verify all required methods:
   - [ ] `get()`, `set()`, `hget()`, `hset()`, `hgetall()`
@@ -406,12 +449,14 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 4.2: Game State Storage in Redis
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 4.2)
 
 **Tasks:**
+
 - [ ] Verify `RedisGameRepository` exists: `packages/server/src/infrastructure/redis/redis-game.repository.ts`
-- [ ] Verify implements `IGameRepository` interface
+- [ ] Verify implements `GameRepositoryInterface` interface
 - [ ] Verify game state stored as hash at `game:{gameCode}`
 - [ ] Verify all fields stored correctly:
   - [ ] `board`: JSON string of BoardDTO
@@ -431,11 +476,13 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 4.3: Redis Pub/Sub for Server Synchronization
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 4.3)
 
 **Tasks:**
-- [ ] Verify `GameSyncService` exists: `packages/server/src/application/services/GameSyncService.ts`
+
+- [ ] Verify `GameSyncService` exists: `packages/server/src/application/services/game-sync.service.ts`
 - [ ] Verify `publishGameUpdate()` method exists
 - [ ] Verify publishes to channel `game:sync:{gameCode}`
 - [ ] Verify message format: `{ gameCode: string, event: 'move' | 'join' | 'win' | 'draw', state: GameStateDTO }`
@@ -449,15 +496,17 @@ This document identifies all missing implementations, incomplete stories, and is
 - [ ] Update sprint status to `done`
 
 **Reference:** `docs/epics.md` lines 1190-1220  
-**Current Implementation:** `packages/server/src/application/services/GameSyncService.ts` exists, verify completeness
+**Current Implementation:** `packages/server/src/application/services/game-sync.service.ts` exists, verify completeness
 
 ---
 
 ### Story 4.4: Server Subscription to Sync Channels
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 4.4)
 
 **Tasks:**
+
 - [ ] Verify `GameSyncSubscriptionService` exists: `packages/server/src/application/services/GameSyncSubscriptionService.ts`
 - [ ] Verify subscribes to pattern `game:sync:*` on module init
 - [ ] Verify unsubscribes on module destroy
@@ -476,10 +525,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 4.5: Cross-Server State Consistency
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 4.5)
 
 **Tasks:**
+
 - [ ] **Integration Test:** Player X on Server A, Player O on Server B
 - [ ] Verify move on Server A appears on Server B client
 - [ ] Verify both servers have identical game state after sync
@@ -496,10 +547,12 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 ### Story 4.6: Synchronization Error Handling
+
 **Status:** `backlog`  
 **Location:** `docs/epics.md` (Story 4.6)
 
 **Tasks:**
+
 - [ ] Verify error handling for Redis connection failures
 - [ ] Verify error handling for pub/sub subscription failures
 - [ ] Verify error handling for message parsing errors
@@ -520,12 +573,14 @@ This document identifies all missing implementations, incomplete stories, and is
 ### Architectural Issues
 
 #### Issue 1: Missing MakeMoveUseCase
+
 **Severity:** High  
 **Location:** `packages/server/src/presentation/game/game.gateway.ts` line 322
 
 **Problem:** `GameGateway` calls `gameStateService.makeMove()` directly, violating the use case pattern.
 
 **Fix:**
+
 1. Create `MakeMoveUseCase` (see Story 3.3 tasks)
 2. Update `GameGateway` to use `MakeMoveUseCase.execute()`
 3. Remove direct dependency on `GameStateService` from Gateway
@@ -533,9 +588,11 @@ This document identifies all missing implementations, incomplete stories, and is
 ---
 
 #### Issue 2: Verify Layered Architecture Compliance
+
 **Severity:** Medium
 
 **Tasks:**
+
 - [ ] Verify no Domain → Infrastructure dependencies
 - [ ] Verify no Application → Infrastructure direct dependencies (use interfaces)
 - [ ] Verify no Presentation → Domain direct dependencies (use Application layer)
@@ -547,7 +604,9 @@ This document identifies all missing implementations, incomplete stories, and is
 ### Testing Gaps
 
 #### Unit Test Coverage
+
 **Tasks:**
+
 - [ ] Verify all domain entities have tests (Game, GameCode, Board, Move)
 - [ ] Verify all application services have tests
 - [ ] Verify all use cases have tests
@@ -556,7 +615,9 @@ This document identifies all missing implementations, incomplete stories, and is
 - [ ] Target: 80%+ coverage overall, 100% for domain layer
 
 #### Integration Tests
+
 **Tasks:**
+
 - [ ] End-to-end test: Create game → Join game → Make moves → Win/draw
 - [ ] Multi-server test: Two clients on different servers → Verify sync
 - [ ] Error scenario tests: Invalid moves, disconnections, Redis failures
@@ -567,6 +628,7 @@ This document identifies all missing implementations, incomplete stories, and is
 ### Documentation Updates
 
 **Tasks:**
+
 - [ ] Update `README.md` with current status
 - [ ] Verify all story files exist in `docs/sprint-artifacts/`
 - [ ] Update `docs/sprint-status.yaml` after each story completion
@@ -578,6 +640,7 @@ This document identifies all missing implementations, incomplete stories, and is
 ## Quick Reference: File Locations
 
 ### Server Implementation
+
 - **Use Cases:** `packages/server/src/application/use-cases/`
 - **Services:** `packages/server/src/application/services/`
 - **Domain:** `packages/server/src/domain/`
@@ -585,15 +648,18 @@ This document identifies all missing implementations, incomplete stories, and is
 - **Presentation:** `packages/server/src/presentation/`
 
 ### Client Implementation
+
 - **CLI:** `packages/client/src/presentation/cli/`
 - **WebSocket:** `packages/client/src/infrastructure/websocket/`
 - **Application:** `packages/client/src/application/`
 - **Domain:** `packages/client/src/domain/`
 
 ### Shared Types
+
 - **Types:** `packages/shared/src/types/`
 
 ### Documentation
+
 - **Epics:** `docs/epics.md`
 - **Stories:** `docs/sprint-artifacts/*.md`
 - **Sprint Status:** `docs/sprint-status.yaml`
@@ -639,6 +705,7 @@ npm run test:integration
 ## Success Criteria
 
 **MVP is complete when:**
+
 - ✅ All Epic 2 stories are `done`
 - ✅ All Epic 3 stories are `done`
 - ✅ All Epic 4 stories are `done`
@@ -663,4 +730,3 @@ npm run test:integration
 
 **Last Updated:** 2025-01-27  
 **Next Review:** After Phase 1 completion
-

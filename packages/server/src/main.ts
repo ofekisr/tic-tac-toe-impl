@@ -1,15 +1,18 @@
 import { NestFactory } from '@nestjs/core';
-import { WsAdapter } from '@nestjs/platform-ws';
-import { AppModule } from './presentation/app.module';
+import { getAvailablePort } from './utils/port-selector';
+import {buildNestService, getLogger} from './infrastructure/logging';
 
+const logger = getLogger('bootstrap');
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.useWebSocketAdapter(new WsAdapter(app));
-  const port = process.env.SERVER_PORT || process.env.PORT || 3001;
-  const serverId = process.env.SERVER_ID || 'server-unknown';
+  logger.info(`Going to create an NestApplication`);
+  const {AppModule} = await import('./presentation/app.module')
+  const {SocketAdapter} = await import('./infrastructure/socket-adapter')
+  const app = await NestFactory.create(AppModule, {logger: buildNestService()});
+  app.useWebSocketAdapter(new SocketAdapter(app));
+  const port = await getAvailablePort(3001);
+  const serverId = process.env.SERVER_ID || `server-${port}`;
   await app.listen(port);
-  console.log(`Server ${serverId} is running on port ${port}`);
+  logger.info(`Server ${serverId} is running on port ${port}`);
 }
 
-bootstrap();
-
+(async()=> await bootstrap())()

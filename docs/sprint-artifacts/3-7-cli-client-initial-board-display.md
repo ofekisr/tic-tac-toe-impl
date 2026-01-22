@@ -13,6 +13,7 @@ So that I know the game has started and can see the empty board.
 1. **Given** a client receives `joined` message from server
    **When** the message includes `board: BoardDTO` (empty 3x3 grid)
    **Then** client displays board in ASCII format:
+
    ```
        0   1   2
    0  [ ] [ ] [ ]
@@ -128,4 +129,3 @@ So that I know the game has started and can see the empty board.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

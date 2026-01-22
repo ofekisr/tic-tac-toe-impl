@@ -39,8 +39,8 @@ So that I understand what went wrong and how to fix it.
   - [x] Check message has `type` field
   - [x] Check message type is recognized ('join' or 'move')
   - [x] Validate required fields based on message type:
-     - JoinGameMessage: requires `gameCode` field
-     - MakeMoveMessage: requires `gameCode`, `row`, `col` fields
+    - JoinGameMessage: requires `gameCode` field
+    - MakeMoveMessage: requires `gameCode`, `row`, `col` fields
   - [x] Return ValidationResult with success/error details
   - [x] Test: Test JSON parsing errors
   - [x] Test: Test missing type field
@@ -144,6 +144,7 @@ So that I understand what went wrong and how to fix it.
 ### Completion Notes List
 
 **Implementation Summary:**
+
 - Created MessageValidator service with comprehensive validation (JSON parsing, type checking, field validation)
 - Created ErrorResponseBuilder utility for standardized error message creation
 - Created GameNotFoundException custom exception for game not found scenarios
@@ -169,4 +170,3 @@ So that I understand what went wrong and how to fix it.
 
 - 2025-11-20: Story created from Epic 2 breakdown
 - 2025-01-27: Story implementation complete - All validation and error handling implemented. MessageValidator provides detailed validation, ErrorResponseBuilder standardizes error messages, GameNotFoundException handles game not found scenarios. All tests passing (89 tests, 100% pass rate).
-

@@ -13,16 +13,16 @@
     "sourceMap": true,
     "outDir": "./dist",
     "rootDir": "./",
+    "baseUrl": ".",
     "composite": true,
     "incremental": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+    "paths": {
+      "@fusion-tic-tac-toe/*": [
+        "packages/*"
+      ]
+    }
   },
-  "exclude": [
-    "node_modules",
-    "dist",
-    "**/*.test.ts",
-    "**/*.spec.ts"
-  ]
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
 }
-

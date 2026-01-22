@@ -69,7 +69,7 @@ So that the game ends correctly when I get three in a row.
   - [ ] Test: Verify both players receive win message
 
 - [ ] Task 4: Add WinMessage type to shared types (AC: #2)
-  - [ ] Open `packages/shared/src/types/messages.ts`
+  - [ ] Open `packages/shared/src/types/server-messages.ts`
   - [ ] Ensure `WinMessage` type exists: `{ type: 'win', gameCode: string, board: BoardDTO, winner: PlayerSymbol }`
   - [ ] Export WinMessage type
   - [ ] Test: Verify WinMessage type compiles correctly
@@ -100,7 +100,7 @@ So that the game ends correctly when I get three in a row.
 
 - Service: `packages/server/src/application/services/GameStateService.ts`
 - Gateway: `packages/server/src/presentation/game/game.gateway.ts`
-- Shared types: `packages/shared/src/types/messages.ts`
+- Shared types: `packages/shared/src/types/server-messages.ts`
 - Tests: `packages/server/src/application/services/GameStateService.test.ts`
 - Win detection runs after board update in makeMove()
 
@@ -136,4 +136,3 @@ So that the game ends correctly when I get three in a row.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

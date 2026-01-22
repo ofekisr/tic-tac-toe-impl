@@ -5,6 +5,7 @@ CLI client for the fusion-tic-tac-toe game.
 ## Quick Start
 
 ### Run Client (Interactive)
+
 ```bash
 npm run dev
 # or
@@ -12,6 +13,7 @@ npm run run
 ```
 
 ### Run Client with Pre-configured Server
+
 ```bash
 # Connect to Server 1 (port 3001)
 npm run run:server1
@@ -24,6 +26,7 @@ npm run run:docker
 ```
 
 ### From Root Directory
+
 ```bash
 # Interactive
 npm run dev:client
@@ -42,13 +45,15 @@ npm run run:client:docker
 ## Usage
 
 1. **Start the client:**
+
    ```bash
    npm run dev
    ```
 
 2. **Enter server URL** (or press Enter for default):
+
    ```
-   Enter server URL (default: ws://localhost:3001): 
+   Enter server URL (default: ws://localhost:3001):
    ```
 
 3. **Enter game code:**
@@ -62,6 +67,7 @@ npm run run:client:docker
 ## Examples
 
 ### Create a New Game
+
 ```bash
 $ npm run dev
 Enter server URL (default: ws://localhost:3001): [Enter]
@@ -69,6 +75,7 @@ Enter game code (or "NEW" to create a game) (default: NEW): [Enter]
 ```
 
 ### Join Existing Game
+
 ```bash
 $ npm run dev
 Enter server URL (default: ws://localhost:3001): [Enter]
@@ -76,6 +83,7 @@ Enter game code (or "NEW" to create a game) (default: NEW): ABC123
 ```
 
 ### Connect to Different Server
+
 ```bash
 $ SERVER_URL=ws://localhost:3002 npm run dev
 # Skips server URL prompt, connects directly
@@ -84,6 +92,7 @@ $ SERVER_URL=ws://localhost:3002 npm run dev
 ## Input Format
 
 Moves can be entered in multiple formats:
+
 - `0 0` (space-separated)
 - `0,0` (comma-separated)
 - `0, 0` (comma with space)
@@ -93,15 +102,17 @@ All formats accept coordinates 0-2 for both row and column.
 ## Troubleshooting
 
 **Input not working:**
+
 - Make sure you're running in a terminal (not in a non-interactive environment)
 - Check that stdin/stdout are available
 
 **Connection failed:**
+
 - Verify server is running
 - Check server URL is correct
 - Ensure firewall/network allows WebSocket connections
 
 **Game not found:**
+
 - Verify game code is correct (case-insensitive)
 - Check that game hasn't expired (games expire after 1 hour)
-

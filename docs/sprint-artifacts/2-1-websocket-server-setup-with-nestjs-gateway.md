@@ -154,6 +154,7 @@ So that clients can establish persistent connections for real-time communication
 ### Completion Notes List
 
 **2025-01-27 - Story Implementation Complete:**
+
 - ✅ WebSocket Gateway created with connection/disconnection handlers
 - ✅ GameModule created and integrated with AppModule
 - ✅ WebSocket adapter configured in main.ts
@@ -169,11 +170,13 @@ So that clients can establish persistent connections for real-time communication
 ### File List
 
 **Created:**
+
 - `packages/server/src/presentation/game/game.gateway.ts` - WebSocket Gateway implementation
 - `packages/server/src/presentation/game/game.module.ts` - Game module
 - `packages/server/src/presentation/game/game.gateway.spec.ts` - Integration tests
 
 **Modified:**
+
 - `packages/server/src/presentation/app.module.ts` - Added GameModule import
 - `packages/server/src/main.ts` - Added WebSocket adapter configuration
 - `tsconfig.json` - Added experimentalDecorators and emitDecoratorMetadata
@@ -245,67 +248,69 @@ Story 2.1 implements the basic WebSocket Gateway structure with connection/disco
 
 ### Acceptance Criteria Coverage
 
-| AC # | Description | Status | Evidence |
-|------|-------------|--------|----------|
-| AC #1 | Gateway exists with `@WebSocketGateway()` decorator configured for port 3001 (or from environment) | **PARTIAL** | ✅ Decorator exists [game.gateway.ts:9-12], ✅ Port from env [game.gateway.ts:10], ❌ Message handling structure missing |
-| AC #1 | `handleConnection()` method that logs new connections | **IMPLEMENTED** | ✅ Method exists [game.gateway.ts:17-20], ✅ Logs connection |
-| AC #1 | `handleDisconnect()` method that logs disconnections | **IMPLEMENTED** | ✅ Method exists [game.gateway.ts:22-25], ✅ Logs disconnection |
-| AC #1 | Basic WebSocket message handling structure | **MISSING** | ❌ No `@SubscribeMessage()` handlers found |
-| AC #2 | `GameModule` exists | **IMPLEMENTED** | ✅ File exists [game.module.ts:1-7] |
-| AC #2 | Imports `WebSocketsModule` from `@nestjs/websockets` | **MISSING** | ❌ Only imports `Module` from `@nestjs/common` [game.module.ts:1-2] |
-| AC #2 | Provides `GameGateway` as a provider | **IMPLEMENTED** | ✅ Provider listed [game.module.ts:5] |
-| AC #2 | Can be imported by `AppModule` | **IMPLEMENTED** | ✅ Imported in AppModule [app.module.ts:2,5] |
-| AC #3 | Server starts successfully and accepts WebSocket connections on configured port | **UNVERIFIED** | ✅ WebSocket adapter configured [main.ts:7], ✅ Port from env [main.ts:8], ❌ No tests to verify functionality |
+| AC #  | Description                                                                                        | Status          | Evidence                                                                                                                 |
+| ----- | -------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| AC #1 | Gateway exists with `@WebSocketGateway()` decorator configured for port 3001 (or from environment) | **PARTIAL**     | ✅ Decorator exists [game.gateway.ts:9-12], ✅ Port from env [game.gateway.ts:10], ❌ Message handling structure missing |
+| AC #1 | `handleConnection()` method that logs new connections                                              | **IMPLEMENTED** | ✅ Method exists [game.gateway.ts:17-20], ✅ Logs connection                                                             |
+| AC #1 | `handleDisconnect()` method that logs disconnections                                               | **IMPLEMENTED** | ✅ Method exists [game.gateway.ts:22-25], ✅ Logs disconnection                                                          |
+| AC #1 | Basic WebSocket message handling structure                                                         | **MISSING**     | ❌ No `@SubscribeMessage()` handlers found                                                                               |
+| AC #2 | `GameModule` exists                                                                                | **IMPLEMENTED** | ✅ File exists [game.module.ts:1-7]                                                                                      |
+| AC #2 | Imports `WebSocketsModule` from `@nestjs/websockets`                                               | **MISSING**     | ❌ Only imports `Module` from `@nestjs/common` [game.module.ts:1-2]                                                      |
+| AC #2 | Provides `GameGateway` as a provider                                                               | **IMPLEMENTED** | ✅ Provider listed [game.module.ts:5]                                                                                    |
+| AC #2 | Can be imported by `AppModule`                                                                     | **IMPLEMENTED** | ✅ Imported in AppModule [app.module.ts:2,5]                                                                             |
+| AC #3 | Server starts successfully and accepts WebSocket connections on configured port                    | **UNVERIFIED**  | ✅ WebSocket adapter configured [main.ts:7], ✅ Port from env [main.ts:8], ❌ No tests to verify functionality           |
 
 **Summary:** 5 of 9 AC requirements fully implemented, 1 partial, 3 missing/unverified
 
 ### Task Completion Validation
 
-| Task | Marked As | Verified As | Evidence |
-|------|-----------|-------------|----------|
-| Task 1: Create WebSocket Gateway class | [ ] Incomplete | **PARTIALLY DONE** | ✅ File exists, ✅ Imports correct, ✅ Interfaces implemented, ✅ Decorator configured, ✅ Handlers implemented, ❌ No tests |
-| Task 1.1: Create `game.gateway.ts` | [ ] Incomplete | **DONE** | ✅ File exists [game.gateway.ts] |
-| Task 1.2: Import decorators/interfaces | [ ] Incomplete | **DONE** | ✅ Imports correct [game.gateway.ts:1-6] |
-| Task 1.3: Import Server from socket.io/ws | [ ] Incomplete | **DONE** | ✅ Imports `Server, WebSocket` from `ws` [game.gateway.ts:7] |
-| Task 1.4: Create GameGateway class | [ ] Incomplete | **DONE** | ✅ Class exists [game.gateway.ts:13] |
-| Task 1.5: Add decorator with port config | [ ] Incomplete | **DONE** | ✅ Decorator configured [game.gateway.ts:9-12] |
-| Task 1.6: Implement handleConnection | [ ] Incomplete | **DONE** | ✅ Method exists [game.gateway.ts:17-20] |
-| Task 1.7: Implement handleDisconnect | [ ] Incomplete | **DONE** | ✅ Method exists [game.gateway.ts:22-25] |
-| Task 1.8: Add basic message handler structure | [ ] Incomplete | **MISSING** | ❌ No message handlers found |
-| Task 1.9: Test gateway compiles | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
-| Task 1.10: Test gateway instantiation | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
-| Task 2: Create Game Module | [ ] Incomplete | **PARTIALLY DONE** | ✅ File exists, ❌ Missing WebSocketsModule import, ❌ No tests |
-| Task 2.1: Create `game.module.ts` | [ ] Incomplete | **DONE** | ✅ File exists [game.module.ts] |
-| Task 2.2: Import Module from @nestjs/common | [ ] Incomplete | **DONE** | ✅ Import exists [game.module.ts:1] |
-| Task 2.3: Import WebSocketsModule | [ ] Incomplete | **MISSING** | ❌ Not imported |
-| Task 2.4: Import GameGateway | [ ] Incomplete | **DONE** | ✅ Import exists [game.module.ts:2] |
-| Task 2.5: Create GameModule class | [ ] Incomplete | **DONE** | ✅ Class exists [game.module.ts:4-7] |
-| Task 2.6: Add imports metadata | [ ] Incomplete | **MISSING** | ❌ WebSocketsModule not in imports |
-| Task 2.7: Add providers metadata | [ ] Incomplete | **DONE** | ✅ GameGateway in providers [game.module.ts:5] |
-| Task 2.8: Test module compiles | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
-| Task 2.9: Test module importable | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
-| Task 3: Integrate Gateway with AppModule | [ ] Incomplete | **PARTIALLY DONE** | ✅ AppModule imports GameModule, ✅ main.ts configures adapter, ❌ No tests |
-| Task 3.1: Open app.module.ts | [ ] Incomplete | **DONE** | ✅ File exists [app.module.ts] |
-| Task 3.2: Import GameModule | [ ] Incomplete | **DONE** | ✅ Import exists [app.module.ts:2,5] |
-| Task 3.3: Add GameModule to imports | [ ] Incomplete | **DONE** | ✅ In imports array [app.module.ts:5] |
-| Task 3.4: Update main.ts for WebSocket adapter | [ ] Incomplete | **DONE** | ✅ WsAdapter configured [main.ts:7] |
-| Task 3.5: Test server starts | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
-| Task 3.6: Test WebSocket connections | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
-| Task 3.7: Test connection/disconnection logging | [ ] Incomplete | **UNVERIFIED** | ❌ No test files found |
-| Task 4: Fix Docker Runtime Issues | [ ] Incomplete | **NOT DONE** | ❌ All subtasks unchecked, no evidence of testing |
-| Task 5: Integration Tests | [ ] Incomplete | **NOT DONE** | ❌ No test files found, all subtasks unchecked |
+| Task                                            | Marked As      | Verified As        | Evidence                                                                                                                     |
+| ----------------------------------------------- | -------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Task 1: Create WebSocket Gateway class          | [ ] Incomplete | **PARTIALLY DONE** | ✅ File exists, ✅ Imports correct, ✅ Interfaces implemented, ✅ Decorator configured, ✅ Handlers implemented, ❌ No tests |
+| Task 1.1: Create `game.gateway.ts`              | [ ] Incomplete | **DONE**           | ✅ File exists [game.gateway.ts]                                                                                             |
+| Task 1.2: Import decorators/interfaces          | [ ] Incomplete | **DONE**           | ✅ Imports correct [game.gateway.ts:1-6]                                                                                     |
+| Task 1.3: Import Server from socket.io/ws       | [ ] Incomplete | **DONE**           | ✅ Imports `Server, WebSocket` from `ws` [game.gateway.ts:7]                                                                 |
+| Task 1.4: Create GameGateway class              | [ ] Incomplete | **DONE**           | ✅ Class exists [game.gateway.ts:13]                                                                                         |
+| Task 1.5: Add decorator with port config        | [ ] Incomplete | **DONE**           | ✅ Decorator configured [game.gateway.ts:9-12]                                                                               |
+| Task 1.6: Implement handleConnection            | [ ] Incomplete | **DONE**           | ✅ Method exists [game.gateway.ts:17-20]                                                                                     |
+| Task 1.7: Implement handleDisconnect            | [ ] Incomplete | **DONE**           | ✅ Method exists [game.gateway.ts:22-25]                                                                                     |
+| Task 1.8: Add basic message handler structure   | [ ] Incomplete | **MISSING**        | ❌ No message handlers found                                                                                                 |
+| Task 1.9: Test gateway compiles                 | [ ] Incomplete | **UNVERIFIED**     | ❌ No test files found                                                                                                       |
+| Task 1.10: Test gateway instantiation           | [ ] Incomplete | **UNVERIFIED**     | ❌ No test files found                                                                                                       |
+| Task 2: Create Game Module                      | [ ] Incomplete | **PARTIALLY DONE** | ✅ File exists, ❌ Missing WebSocketsModule import, ❌ No tests                                                              |
+| Task 2.1: Create `game.module.ts`               | [ ] Incomplete | **DONE**           | ✅ File exists [game.module.ts]                                                                                              |
+| Task 2.2: Import Module from @nestjs/common     | [ ] Incomplete | **DONE**           | ✅ Import exists [game.module.ts:1]                                                                                          |
+| Task 2.3: Import WebSocketsModule               | [ ] Incomplete | **MISSING**        | ❌ Not imported                                                                                                              |
+| Task 2.4: Import GameGateway                    | [ ] Incomplete | **DONE**           | ✅ Import exists [game.module.ts:2]                                                                                          |
+| Task 2.5: Create GameModule class               | [ ] Incomplete | **DONE**           | ✅ Class exists [game.module.ts:4-7]                                                                                         |
+| Task 2.6: Add imports metadata                  | [ ] Incomplete | **MISSING**        | ❌ WebSocketsModule not in imports                                                                                           |
+| Task 2.7: Add providers metadata                | [ ] Incomplete | **DONE**           | ✅ GameGateway in providers [game.module.ts:5]                                                                               |
+| Task 2.8: Test module compiles                  | [ ] Incomplete | **UNVERIFIED**     | ❌ No test files found                                                                                                       |
+| Task 2.9: Test module importable                | [ ] Incomplete | **UNVERIFIED**     | ❌ No test files found                                                                                                       |
+| Task 3: Integrate Gateway with AppModule        | [ ] Incomplete | **PARTIALLY DONE** | ✅ AppModule imports GameModule, ✅ main.ts configures adapter, ❌ No tests                                                  |
+| Task 3.1: Open app.module.ts                    | [ ] Incomplete | **DONE**           | ✅ File exists [app.module.ts]                                                                                               |
+| Task 3.2: Import GameModule                     | [ ] Incomplete | **DONE**           | ✅ Import exists [app.module.ts:2,5]                                                                                         |
+| Task 3.3: Add GameModule to imports             | [ ] Incomplete | **DONE**           | ✅ In imports array [app.module.ts:5]                                                                                        |
+| Task 3.4: Update main.ts for WebSocket adapter  | [ ] Incomplete | **DONE**           | ✅ WsAdapter configured [main.ts:7]                                                                                          |
+| Task 3.5: Test server starts                    | [ ] Incomplete | **UNVERIFIED**     | ❌ No test files found                                                                                                       |
+| Task 3.6: Test WebSocket connections            | [ ] Incomplete | **UNVERIFIED**     | ❌ No test files found                                                                                                       |
+| Task 3.7: Test connection/disconnection logging | [ ] Incomplete | **UNVERIFIED**     | ❌ No test files found                                                                                                       |
+| Task 4: Fix Docker Runtime Issues               | [ ] Incomplete | **NOT DONE**       | ❌ All subtasks unchecked, no evidence of testing                                                                            |
+| Task 5: Integration Tests                       | [ ] Incomplete | **NOT DONE**       | ❌ No test files found, all subtasks unchecked                                                                               |
 
 **Summary:** 18 tasks partially/fully done but not marked complete, 2 tasks completely missing, 0 tasks verified with tests
 
 ### Test Coverage and Gaps
 
 **Test Files Found:** 0
+
 - ❌ No `game.gateway.spec.ts` or `game.gateway.test.ts` found
 - ❌ No integration tests for WebSocket connections
 - ❌ No Docker runtime tests
 - ❌ No tests verifying port configuration
 
 **Test Coverage Required (from AC and Tasks):**
+
 - AC #3: Server starts and accepts connections - **NO TESTS**
 - Task 1.9-1.10: Gateway compilation and instantiation - **NO TESTS**
 - Task 2.8-2.9: Module compilation and importability - **NO TESTS**
@@ -314,6 +319,7 @@ Story 2.1 implements the basic WebSocket Gateway structure with connection/disco
 - Task 5: Integration tests with client-server stubbing - **NOT DONE**
 
 **Gap Analysis:**
+
 - **Critical Gap**: No tests to verify Gateway functionality
 - **Critical Gap**: No Docker runtime verification
 - **Critical Gap**: No integration tests for WebSocket connections
@@ -321,6 +327,7 @@ Story 2.1 implements the basic WebSocket Gateway structure with connection/disco
 ### Architectural Alignment
 
 **Tech Spec Compliance:**
+
 - ✅ Gateway uses NestJS Gateway pattern [tech-spec-epic-2.md:149-157]
 - ✅ Gateway implements `OnGatewayConnection` and `OnGatewayDisconnect` [tech-spec-epic-2.md:151]
 - ✅ Port configuration from environment variable [tech-spec-epic-2.md:150,304]
@@ -328,11 +335,13 @@ Story 2.1 implements the basic WebSocket Gateway structure with connection/disco
 - ❌ **VIOLATION**: `WebSocketsModule` not imported - required for Gateway to function [NestJS documentation]
 
 **Architecture Document Compliance:**
+
 - ✅ Gateway in presentation layer [architecture.md:91-95]
 - ✅ Module structure follows NestJS patterns [architecture.md:221-228]
 - ✅ Port configuration enables multiple server instances [architecture.md:119,248-250]
 
 **Dependency Rules:**
+
 - ✅ Presentation layer depends on Application (via future use cases)
 - ✅ No forbidden dependencies detected
 - ⚠️ **WARNING**: Missing `WebSocketsModule` import violates NestJS module requirements
@@ -348,17 +357,20 @@ Story 2.1 implements the basic WebSocket Gateway structure with connection/disco
 ### Best-Practices and References
 
 **NestJS WebSocket Gateway Best Practices:**
+
 - Reference: [NestJS WebSocket Gateway Documentation](https://docs.nestjs.com/websockets/gateways)
 - **CRITICAL**: `WebSocketsModule` must be imported in the module that provides the Gateway
 - Gateway decorator port configuration should use environment variables (✅ implemented)
 - Connection/disconnection handlers should log events (✅ implemented)
 
 **TypeScript Best Practices:**
+
 - ✅ Strict mode enabled [tsconfig.json:3]
 - ✅ Decorator support enabled [tsconfig.json:18-19]
 - ✅ Type safety for WebSocket types
 
 **Testing Best Practices:**
+
 - Reference: [NestJS Testing Documentation](https://docs.nestjs.com/fundamentals/testing)
 - Integration tests should use `Test.createTestingModule()` with WebSocket test clients
 - Docker runtime tests should verify environment variable passing
@@ -368,9 +380,10 @@ Story 2.1 implements the basic WebSocket Gateway structure with connection/disco
 **Code Changes Required:**
 
 - [ ] [High] Import `WebSocketsModule` in `GameModule` (AC #2) [file: `packages/server/src/presentation/game/game.module.ts:4`]
+
   ```typescript
   import { WebSocketsModule } from '@nestjs/websockets';
-  
+
   @Module({
     imports: [WebSocketsModule],
     providers: [GameGateway],
@@ -432,6 +445,7 @@ Story 2.1 implements the basic WebSocket Gateway structure with connection/disco
 ### Summary
 
 All blocking issues from the initial review have been addressed. The story now has:
+
 - ✅ Integration tests created and passing (4 tests)
 - ✅ Message handler structure added (placeholder for Story 2.5)
 - ✅ WebSocketsModule clarification documented (does not exist for `ws` adapter)
@@ -471,22 +485,23 @@ All blocking issues from the initial review have been addressed. The story now h
 
 ### Acceptance Criteria - Final Status
 
-| AC # | Description | Status | Evidence |
-|------|-------------|--------|----------|
-| AC #1 | Gateway exists with `@WebSocketGateway()` decorator configured for port 3001 (or from environment) | **✅ IMPLEMENTED** | ✅ Decorator exists, ✅ Port from env, ✅ Message handler structure added |
-| AC #1 | `handleConnection()` method that logs new connections | **✅ IMPLEMENTED** | ✅ Method exists, ✅ Logs connection, ✅ Tested |
-| AC #1 | `handleDisconnect()` method that logs disconnections | **✅ IMPLEMENTED** | ✅ Method exists, ✅ Logs disconnection, ✅ Tested |
-| AC #1 | Basic WebSocket message handling structure | **✅ IMPLEMENTED** | ✅ Placeholder handler added |
-| AC #2 | `GameModule` exists | **✅ IMPLEMENTED** | ✅ File exists |
-| AC #2 | Provides `GameGateway` as a provider | **✅ IMPLEMENTED** | ✅ Provider listed |
-| AC #2 | Can be imported by `AppModule` | **✅ IMPLEMENTED** | ✅ Imported in AppModule |
-| AC #3 | Server starts successfully and accepts WebSocket connections on configured port | **✅ VERIFIED** | ✅ WebSocket adapter configured, ✅ Port from env, ✅ Tests verify functionality |
+| AC #  | Description                                                                                        | Status             | Evidence                                                                         |
+| ----- | -------------------------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------- |
+| AC #1 | Gateway exists with `@WebSocketGateway()` decorator configured for port 3001 (or from environment) | **✅ IMPLEMENTED** | ✅ Decorator exists, ✅ Port from env, ✅ Message handler structure added        |
+| AC #1 | `handleConnection()` method that logs new connections                                              | **✅ IMPLEMENTED** | ✅ Method exists, ✅ Logs connection, ✅ Tested                                  |
+| AC #1 | `handleDisconnect()` method that logs disconnections                                               | **✅ IMPLEMENTED** | ✅ Method exists, ✅ Logs disconnection, ✅ Tested                               |
+| AC #1 | Basic WebSocket message handling structure                                                         | **✅ IMPLEMENTED** | ✅ Placeholder handler added                                                     |
+| AC #2 | `GameModule` exists                                                                                | **✅ IMPLEMENTED** | ✅ File exists                                                                   |
+| AC #2 | Provides `GameGateway` as a provider                                                               | **✅ IMPLEMENTED** | ✅ Provider listed                                                               |
+| AC #2 | Can be imported by `AppModule`                                                                     | **✅ IMPLEMENTED** | ✅ Imported in AppModule                                                         |
+| AC #3 | Server starts successfully and accepts WebSocket connections on configured port                    | **✅ VERIFIED**    | ✅ WebSocket adapter configured, ✅ Port from env, ✅ Tests verify functionality |
 
 **Summary:** 9 of 9 AC requirements fully implemented and verified
 
 ### Test Coverage - Final Status
 
 **Test Files Found:** 1
+
 - ✅ `game.gateway.spec.ts` exists with 4 passing tests
 - ✅ Integration tests verify Gateway functionality
 - ✅ Connection/disconnection handlers tested
@@ -494,6 +509,7 @@ All blocking issues from the initial review have been addressed. The story now h
 - ⚠️ Docker runtime tests deferred (acceptable)
 
 **Test Results:**
+
 - ✅ All 4 tests passing
 - ✅ Build successful
 - ✅ No compilation errors
@@ -503,8 +519,8 @@ All blocking issues from the initial review have been addressed. The story now h
 **APPROVED** - All critical issues resolved. The implementation is complete, tested, and ready for review. The only deferred item (Docker runtime testing) is acceptable as it requires external infrastructure and the core functionality is verified through unit/integration tests.
 
 **Recommendations:**
+
 - ✅ Story ready for merge/approval
 - ⚠️ Docker runtime testing can be completed in a follow-up task when Docker is available
 - ✅ All acceptance criteria met
 - ✅ Code quality good, follows NestJS best practices
-

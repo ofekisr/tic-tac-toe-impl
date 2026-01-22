@@ -37,14 +37,14 @@ So that players can share codes to join the same game.
   - [x] Test: Verify codes are case-sensitive (test uppercase/lowercase)
 
 - [x] Task 2: Implement uniqueness check (AC: #1)
-  - [x] Create interface `IGameRepository` with `exists(gameCode: string): Promise<boolean>` method
+  - [x] Create interface `GameRepositoryInterface` with `exists(gameCode: string): Promise<boolean>` method
   - [x] Implement uniqueness check: query Redis (or storage) to verify code doesn't exist
   - [x] Add retry logic: if code exists, generate new code (max 10 retries)
   - [x] Test: Mock repository to test uniqueness validation
   - [x] Test: Verify retry logic works when duplicate code generated
 
 - [x] Task 3: Integrate code generation with game creation (AC: #2, #3)
-  - [x] Create `GameService` class in `packages/server/src/application/services/GameService.ts`
+  - [x] Create `GameService` class in `packages/server/src/application/services/game.service.ts`
   - [x] Add `generateUniqueGameCode()` method that generates code and verifies uniqueness
   - [x] Call `GameCode.generate()` and verify uniqueness via repository
   - [x] Implement retry logic for duplicate codes
@@ -73,8 +73,8 @@ So that players can share codes to join the same game.
 ### Project Structure Notes
 
 - Value object location: `packages/server/src/domain/value-objects/GameCode.ts`
-- Service location: `packages/server/src/application/services/GameService.ts`
-- Repository interface: `packages/server/src/domain/interfaces/IGameRepository.ts`
+- Service location: `packages/server/src/application/services/game.service.ts`
+- Repository interface: `packages/server/src/domain/interfaces/game-repository.interface.ts`
 - GameCode should be a pure domain value object (no infrastructure dependencies)
 - Uniqueness check requires repository interface (will be implemented in infrastructure layer)
 
@@ -111,14 +111,14 @@ So that players can share codes to join the same game.
 
 - `packages/server/src/domain/value-objects/GameCode.ts` - GameCode value object with generate() and validate() methods
 - `packages/server/src/domain/value-objects/GameCode.spec.ts` - Tests for GameCode (10 tests, all passing)
-- `packages/server/src/domain/interfaces/IGameRepository.ts` - Repository interface with exists() method
-- `packages/server/src/application/services/GameService.ts` - GameService with generateUniqueGameCode() method
+- `packages/server/src/domain/interfaces/GameRepositoryInterface.ts` - Repository interface with exists() method
+- `packages/server/src/application/services/game.service.ts` - GameService with generateUniqueGameCode() method
 - `packages/server/src/application/services/GameService.spec.ts` - Tests for GameService (5 tests, all passing)
 
 ## Change Log
 
 - 2025-11-20: Story created from Epic 2 breakdown
-- 2025-01-XX: Story completed - Implemented GameCode value object, IGameRepository interface, and GameService with uniqueness checking and retry logic
+- 2025-01-XX: Story completed - Implemented GameCode value object, GameRepositoryInterface interface, and GameService with uniqueness checking and retry logic
 - 2025-01-27: Senior Developer Review notes appended - Status updated to done
 
 ## Senior Developer Review (AI)
@@ -129,11 +129,12 @@ So that players can share codes to join the same game.
 
 ### Summary
 
-Story 2.2 successfully implements game code generation with all core requirements met. The implementation follows clean architecture principles with a pure domain value object (`GameCode`), proper interface abstraction (`IGameRepository`), and a well-tested application service (`GameService`). All tests pass (15/15), code quality is excellent, and the implementation aligns with architectural constraints. Minor note: AC2 mentions `createGame()` method which will be implemented in Story 2.3, but the current `generateUniqueGameCode()` method correctly provides the foundation for that integration.
+Story 2.2 successfully implements game code generation with all core requirements met. The implementation follows clean architecture principles with a pure domain value object (`GameCode`), proper interface abstraction (`GameRepositoryInterface`), and a well-tested application service (`GameService`). All tests pass (15/15), code quality is excellent, and the implementation aligns with architectural constraints. Minor note: AC2 mentions `createGame()` method which will be implemented in Story 2.3, but the current `generateUniqueGameCode()` method correctly provides the foundation for that integration.
 
 ### Key Findings
 
 **Strengths:**
+
 - ✅ Excellent test coverage (15 tests, all passing)
 - ✅ Clean architecture: Domain value object has zero dependencies
 - ✅ Proper use of crypto.randomBytes for secure random generation
@@ -143,52 +144,54 @@ Story 2.2 successfully implements game code generation with all core requirement
 - ✅ All tasks marked complete are verified as actually implemented
 
 **Minor Observations:**
+
 - ⚠️ AC2 wording mentions `GameService.createGame()` which doesn't exist yet (deferred to Story 2.3) - acceptable for this story's scope
 - ⚠️ AC3 (codes stored with game state) cannot be verified until Story 2.3 - acceptable for this story's scope
 
 ### Acceptance Criteria Coverage
 
-| AC# | Description | Status | Evidence |
-|-----|-------------|--------|----------|
-| AC1 | Game code is 6 alphanumeric, unique, case-sensitive, crypto secure | **IMPLEMENTED** | `GameCode.ts:18-29` (generate), `GameCode.spec.ts:5-46` (tests verify 6 chars, alphanumeric, case-sensitive), `GameService.ts:24-37` (uniqueness check with retry) |
-| AC2 | Implemented in domain value object and application service | **PARTIAL** | ✅ `GameCode.ts` (domain value object exists), ✅ `GameService.generateUniqueGameCode()` exists, ⚠️ `createGame()` mentioned in AC but deferred to Story 2.3 (acceptable) |
-| AC3 | Generated codes stored with game state | **NOT VERIFIABLE** | Cannot verify until Story 2.3 (game creation). Implementation provides `generateUniqueGameCode()` ready for integration. |
+| AC# | Description                                                        | Status             | Evidence                                                                                                                                                                  |
+| --- | ------------------------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC1 | Game code is 6 alphanumeric, unique, case-sensitive, crypto secure | **IMPLEMENTED**    | `GameCode.ts:18-29` (generate), `GameCode.spec.ts:5-46` (tests verify 6 chars, alphanumeric, case-sensitive), `game.service.ts:24-37` (uniqueness check with retry)        |
+| AC2 | Implemented in domain value object and application service         | **PARTIAL**        | ✅ `GameCode.ts` (domain value object exists), ✅ `GameService.generateUniqueGameCode()` exists, ⚠️ `createGame()` mentioned in AC but deferred to Story 2.3 (acceptable) |
+| AC3 | Generated codes stored with game state                             | **NOT VERIFIABLE** | Cannot verify until Story 2.3 (game creation). Implementation provides `generateUniqueGameCode()` ready for integration.                                                  |
 
 **Summary:** 1 of 3 ACs fully implemented, 1 partial (acceptable for scope), 1 not verifiable until Story 2.3.
 
 ### Task Completion Validation
 
-| Task | Marked As | Verified As | Evidence |
-|------|-----------|-------------|----------|
-| Task 1: Create GameCode value object | ✅ Complete | **VERIFIED COMPLETE** | `GameCode.ts` exists with `generate()` and `validate()` methods, uses `crypto.randomBytes`, generates 6 alphanumeric chars, 10 tests passing |
-| Task 1.1: Create GameCode.ts file | ✅ Complete | **VERIFIED COMPLETE** | File exists at `packages/server/src/domain/value-objects/GameCode.ts` |
-| Task 1.2: Implement generate() | ✅ Complete | **VERIFIED COMPLETE** | `GameCode.generate()` implemented at `GameCode.ts:18-29` |
-| Task 1.3: Use crypto.randomBytes | ✅ Complete | **VERIFIED COMPLETE** | Uses `crypto.randomBytes` at `GameCode.ts:19-20` |
-| Task 1.4: Generate alphanumeric | ✅ Complete | **VERIFIED COMPLETE** | Uses `ALPHANUMERIC_CHARS` constant at `GameCode.ts:9-10` |
-| Task 1.5: Ensure 6 characters | ✅ Complete | **VERIFIED COMPLETE** | `CODE_LENGTH = 6` constant at `GameCode.ts:8`, test at `GameCode.spec.ts:5-8` |
-| Task 1.6: Test 6 characters | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameCode.spec.ts:5-8` passes |
-| Task 1.7: Test alphanumeric | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameCode.spec.ts:10-14` passes |
-| Task 1.8: Test case-sensitive | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameCode.spec.ts:16-24` passes |
-| Task 2: Implement uniqueness check | ✅ Complete | **VERIFIED COMPLETE** | `IGameRepository.exists()` interface at `IGameRepository.ts:15`, `GameService.generateUniqueGameCode()` implements uniqueness check with retry |
-| Task 2.1: Create IGameRepository | ✅ Complete | **VERIFIED COMPLETE** | Interface exists at `packages/server/src/domain/interfaces/IGameRepository.ts` |
-| Task 2.2: Implement exists() | ✅ Complete | **VERIFIED COMPLETE** | `exists(gameCode: string): Promise<boolean>` method defined at `IGameRepository.ts:15` |
-| Task 2.3: Add retry logic | ✅ Complete | **VERIFIED COMPLETE** | Retry logic with max 10 attempts at `GameService.ts:25-32`, test at `GameService.spec.ts:43-52` |
-| Task 2.4: Test uniqueness | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:18-27` passes |
-| Task 2.5: Test retry logic | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:29-41` passes |
-| Task 3: Integrate code generation | ✅ Complete | **VERIFIED COMPLETE** | `GameService.generateUniqueGameCode()` integrates `GameCode.generate()` with repository uniqueness check |
-| Task 3.1: Create GameService | ✅ Complete | **VERIFIED COMPLETE** | Class exists at `packages/server/src/application/services/GameService.ts` |
-| Task 3.2: Add generateUniqueGameCode() | ✅ Complete | **VERIFIED COMPLETE** | Method implemented at `GameService.ts:24-37` |
-| Task 3.3: Call GameCode.generate() | ✅ Complete | **VERIFIED COMPLETE** | Calls `GameCode.generate()` at `GameService.ts:26` |
-| Task 3.4: Verify uniqueness | ✅ Complete | **VERIFIED COMPLETE** | Calls `this.gameRepository.exists(code)` at `GameService.ts:28` |
-| Task 3.5: Implement retry | ✅ Complete | **VERIFIED COMPLETE** | Retry loop at `GameService.ts:25-32` |
-| Task 3.6: Test code generation | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:18-27` passes |
-| Task 3.7: Test retry logic | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:29-41` passes |
+| Task                                   | Marked As   | Verified As           | Evidence                                                                                                                                       |
+| -------------------------------------- | ----------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task 1: Create GameCode value object   | ✅ Complete | **VERIFIED COMPLETE** | `GameCode.ts` exists with `generate()` and `validate()` methods, uses `crypto.randomBytes`, generates 6 alphanumeric chars, 10 tests passing   |
+| Task 1.1: Create GameCode.ts file      | ✅ Complete | **VERIFIED COMPLETE** | File exists at `packages/server/src/domain/value-objects/GameCode.ts`                                                                          |
+| Task 1.2: Implement generate()         | ✅ Complete | **VERIFIED COMPLETE** | `GameCode.generate()` implemented at `GameCode.ts:18-29`                                                                                       |
+| Task 1.3: Use crypto.randomBytes       | ✅ Complete | **VERIFIED COMPLETE** | Uses `crypto.randomBytes` at `GameCode.ts:19-20`                                                                                               |
+| Task 1.4: Generate alphanumeric        | ✅ Complete | **VERIFIED COMPLETE** | Uses `ALPHANUMERIC_CHARS` constant at `GameCode.ts:9-10`                                                                                       |
+| Task 1.5: Ensure 6 characters          | ✅ Complete | **VERIFIED COMPLETE** | `CODE_LENGTH = 6` constant at `GameCode.ts:8`, test at `GameCode.spec.ts:5-8`                                                                  |
+| Task 1.6: Test 6 characters            | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameCode.spec.ts:5-8` passes                                                                                                          |
+| Task 1.7: Test alphanumeric            | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameCode.spec.ts:10-14` passes                                                                                                        |
+| Task 1.8: Test case-sensitive          | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameCode.spec.ts:16-24` passes                                                                                                        |
+| Task 2: Implement uniqueness check     | ✅ Complete | **VERIFIED COMPLETE** | `GameRepositoryInterface.exists()` interface at `GameRepositoryInterface.ts:15`, `GameService.generateUniqueGameCode()` implements uniqueness check with retry |
+| Task 2.1: Create GameRepositoryInterface       | ✅ Complete | **VERIFIED COMPLETE** | Interface exists at `packages/server/src/domain/interfaces/game-repository.interface.ts`                                                                 |
+| Task 2.2: Implement exists()           | ✅ Complete | **VERIFIED COMPLETE** | `exists(gameCode: string): Promise<boolean>` method defined at `GameRepositoryInterface.ts:15`                                                         |
+| Task 2.3: Add retry logic              | ✅ Complete | **VERIFIED COMPLETE** | Retry logic with max 10 attempts at `game.service.ts:25-32`, test at `GameService.spec.ts:43-52`                                                |
+| Task 2.4: Test uniqueness              | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:18-27` passes                                                                                                     |
+| Task 2.5: Test retry logic             | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:29-41` passes                                                                                                     |
+| Task 3: Integrate code generation      | ✅ Complete | **VERIFIED COMPLETE** | `GameService.generateUniqueGameCode()` integrates `GameCode.generate()` with repository uniqueness check                                       |
+| Task 3.1: Create GameService           | ✅ Complete | **VERIFIED COMPLETE** | Class exists at `packages/server/src/application/services/game.service.ts`                                                                      |
+| Task 3.2: Add generateUniqueGameCode() | ✅ Complete | **VERIFIED COMPLETE** | Method implemented at `game.service.ts:24-37`                                                                                                   |
+| Task 3.3: Call GameCode.generate()     | ✅ Complete | **VERIFIED COMPLETE** | Calls `GameCode.generate()` at `game.service.ts:26`                                                                                             |
+| Task 3.4: Verify uniqueness            | ✅ Complete | **VERIFIED COMPLETE** | Calls `this.gameRepository.exists(code)` at `game.service.ts:28`                                                                                |
+| Task 3.5: Implement retry              | ✅ Complete | **VERIFIED COMPLETE** | Retry loop at `game.service.ts:25-32`                                                                                                           |
+| Task 3.6: Test code generation         | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:18-27` passes                                                                                                     |
+| Task 3.7: Test retry logic             | ✅ Complete | **VERIFIED COMPLETE** | Test at `GameService.spec.ts:29-41` passes                                                                                                     |
 
 **Summary:** 23 of 23 completed tasks verified, 0 questionable, 0 falsely marked complete.
 
 ### Test Coverage and Gaps
 
 **GameCode Tests (10 tests, all passing):**
+
 - ✅ Code length validation (6 characters)
 - ✅ Alphanumeric character validation
 - ✅ Case-sensitivity verification
@@ -200,6 +203,7 @@ Story 2.2 successfully implements game code generation with all core requirement
 - ✅ Case-sensitivity in validation
 
 **GameService Tests (5 tests, all passing):**
+
 - ✅ Unique code generation when code doesn't exist
 - ✅ Retry logic when code exists
 - ✅ Max retry limit (10 attempts)
@@ -207,6 +211,7 @@ Story 2.2 successfully implements game code generation with all core requirement
 - ✅ Generated code format validation
 
 **Coverage Assessment:**
+
 - Domain layer (GameCode): 100% coverage target met
 - Application layer (GameService): Excellent coverage with all edge cases tested
 - No gaps identified for Story 2.2 scope
@@ -214,21 +219,25 @@ Story 2.2 successfully implements game code generation with all core requirement
 ### Architectural Alignment
 
 **✅ Domain Layer Compliance:**
+
 - `GameCode` is a pure value object with zero external dependencies
 - Located in `packages/server/src/domain/value-objects/` as specified
 - Uses only TypeScript standard library (crypto module)
 
 **✅ Application Layer Compliance:**
-- `GameService` depends on domain interface (`IGameRepository`), not implementation
+
+- `GameService` depends on domain interface (`GameRepositoryInterface`), not implementation
 - Proper dependency injection via NestJS `@Injectable()` decorator
 - Located in `packages/server/src/application/services/` as specified
 
 **✅ Interface Design:**
-- `IGameRepository` interface defined in domain layer
+
+- `GameRepositoryInterface` interface defined in domain layer
 - Application layer depends on interface, not concrete implementation
 - Follows dependency inversion principle
 
 **✅ Tech Spec Alignment:**
+
 - Matches Epic 2 Tech Spec requirements for game code generation
 - Uses crypto.randomBytes as specified (not Math.random)
 - 6-character alphanumeric format as specified
@@ -237,15 +246,18 @@ Story 2.2 successfully implements game code generation with all core requirement
 ### Security Notes
 
 **✅ Secure Random Generation:**
+
 - Uses `crypto.randomBytes` for cryptographically secure random generation
 - Not using `Math.random()` (which would be insecure)
 
 **✅ Input Validation:**
+
 - `GameCode.validate()` method validates code format
 - Rejects non-alphanumeric characters
 - Validates length (exactly 6 characters)
 
 **✅ Uniqueness Protection:**
+
 - Retry logic prevents code collisions
 - Max 10 retries with error handling if all attempts fail
 - Repository interface enables storage-backed uniqueness checks
@@ -253,23 +265,27 @@ Story 2.2 successfully implements game code generation with all core requirement
 ### Best-Practices and References
 
 **Code Quality:**
+
 - ✅ JSDoc comments on all public methods
 - ✅ TypeScript strict mode compliance
 - ✅ No linter errors
 - ✅ Consistent naming conventions (PascalCase for classes, camelCase for methods)
 
 **Testing Best Practices:**
+
 - ✅ TDD approach evident (comprehensive test coverage)
 - ✅ Pure unit tests for domain layer (no mocks)
 - ✅ Proper mocking for application layer tests
 - ✅ Edge cases covered (retry logic, validation failures)
 
 **Architecture Best Practices:**
+
 - ✅ Clean separation of concerns (domain vs application)
 - ✅ Dependency inversion (interface-based design)
 - ✅ Single responsibility (GameCode for generation, GameService for orchestration)
 
 **References:**
+
 - NestJS Documentation: https://docs.nestjs.com/
 - Node.js crypto module: https://nodejs.org/api/crypto.html
 - TypeScript Handbook: https://www.typescriptlang.org/docs/
@@ -277,10 +293,11 @@ Story 2.2 successfully implements game code generation with all core requirement
 ### Action Items
 
 **Code Changes Required:**
+
 - None - all implementation is correct for Story 2.2 scope
 
 **Advisory Notes:**
+
 - Note: AC2 mentions `GameService.createGame()` which will be implemented in Story 2.3. The current `generateUniqueGameCode()` method provides the correct foundation for that integration.
 - Note: AC3 (codes stored with game state) will be verified in Story 2.3 when game creation is implemented.
 - Note: Consider adding integration tests in Story 2.3 to verify end-to-end flow: code generation → game creation → code storage in Redis.
-

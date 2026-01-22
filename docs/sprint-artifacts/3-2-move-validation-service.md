@@ -126,4 +126,3 @@ So that invalid moves are rejected with clear reasons.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-

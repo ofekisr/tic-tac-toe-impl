@@ -12,6 +12,7 @@ Server → Client: { type: 'joined', gameCode, board, status: 'waiting', playerS
 ```
 
 **Steps:**
+
 1. Client requests new game (gameCode: 'NEW' or empty)
 2. Server generates unique game code
 3. Server creates game state in Redis (`game:{gameCode}`)
@@ -31,6 +32,7 @@ Server → All Clients: { type: 'update', gameCode, board, currentPlayer, status
 ```
 
 **Steps:**
+
 1. Client sends join request with game code
 2. Server validates game exists and has space
 3. Server assigns player 'O' to second client
@@ -49,6 +51,7 @@ Server → All Clients: { type: 'update' | 'win' | 'draw', gameCode, board, ... 
 ```
 
 **Steps:**
+
 1. Client sends move with coordinates
 2. Server validates move (current player's turn, cell empty, game active)
 3. Server updates board state in Redis
@@ -69,6 +72,7 @@ Server B → Clients: Broadcast update to connected clients
 ```
 
 **Steps:**
+
 1. Server A processes move and updates Redis
 2. Server A publishes sync message to Redis channel
 3. Server B (subscribed to channel) receives notification
@@ -94,16 +98,19 @@ Server B → Clients: Broadcast update to connected clients
 ### Domain Layer (Pure Business Logic)
 
 **Entities:**
+
 - `Game` - Game state entity (board, players, status, winner)
 - `Player` - Player entity (symbol: X or O)
 - `Move` - Move entity (position, player, timestamp)
 
 **Value Objects:**
+
 - `GameCode` - Unique game identifier
 - `BoardPosition` - Row/column coordinates (0-2)
 
 **Interfaces (Contracts):**
-- `IGameRepository` - Game persistence contract
+
+- `GameRepositoryInterface` - Game persistence contract
 - `IGameStateService` - Game state management contract
 - `IRedisClient` - Redis operations contract
 - `IWebSocketHandler` - WebSocket handling contract
@@ -111,11 +118,13 @@ Server B → Clients: Broadcast update to connected clients
 ### Application Layer (Use Cases & Services)
 
 **Services:**
+
 - `GameService` - Game lifecycle management
 - `MoveValidationService` - Move validation logic
 - `GameStateService` - Game state operations
 
 **Use Cases:**
+
 - `CreateGameUseCase` - Create new game
 - `JoinGameUseCase` - Join existing game
 - `MakeMoveUseCase` - Process player move
@@ -124,23 +133,28 @@ Server B → Clients: Broadcast update to connected clients
 ### Infrastructure Layer (External Integrations)
 
 **Redis:**
+
 - `RedisClient` - Redis connection and operations
-- `RedisGameRepository` - Implements IGameRepository using Redis
+- `RedisGameRepository` - Implements GameRepositoryInterface using Redis
 
 **WebSocket:**
+
 - `WebSocketServer` - WebSocket server setup
 - `WebSocketHandler` - Implements IWebSocketHandler
 
 **Configuration:**
+
 - `EnvironmentConfig` - Environment variable management
 
 ### Presentation Layer (Request/Response Handling)
 
 **Server:**
+
 - `GameController` - HTTP endpoints (health checks)
 - `WebSocketMessageHandler` - Handles incoming WebSocket messages
 
 **Client:**
+
 - `GameCLI` - Main CLI interface
 - `BoardRenderer` - ASCII board display
 - `InputHandler` - User input parsing
@@ -149,9 +163,10 @@ Server B → Clients: Broadcast update to connected clients
 
 ### Server-Side Interfaces
 
-#### IGameRepository
+#### GameRepositoryInterface
+
 ```typescript
-interface IGameRepository {
+interface GameRepositoryInterface {
   create(game: Game): Promise<Game>;
   findByCode(gameCode: string): Promise<Game | null>;
   update(game: Game): Promise<Game>;
@@ -163,6 +178,7 @@ interface IGameRepository {
 **Implementations:** `RedisGameRepository`
 
 #### IGameStateService
+
 ```typescript
 interface IGameStateService {
   createGame(): Promise<Game>;
@@ -178,11 +194,13 @@ interface IGameStateService {
 **Implementations:** Application service layer
 
 **Note:** `makeMove` accepts a `Move` object instead of separate parameters. This encapsulation:
+
 - Makes presentation changes easier (e.g., algebraic notation "a1" → Move)
 - Enables move history tracking
 - Improves testability and maintainability
 
 #### IRedisClient
+
 ```typescript
 interface IRedisClient {
   get(key: string): Promise<string | null>;
@@ -200,6 +218,7 @@ interface IRedisClient {
 **Implementations:** `RedisClient` (ioredis wrapper)
 
 #### IWebSocketHandler
+
 ```typescript
 interface IWebSocketHandler {
   handleConnection(ws: WebSocket): void;
@@ -216,6 +235,7 @@ interface IWebSocketHandler {
 ### Client-Side Interfaces
 
 #### IWebSocketClient
+
 ```typescript
 interface IWebSocketClient {
   connect(url: string): Promise<void>;
@@ -234,27 +254,44 @@ interface IWebSocketClient {
 ### Shared Types (packages/shared)
 
 #### ClientMessage (Client → Server)
+
 ```typescript
-type ClientMessage = 
+type ClientMessage =
   | { type: 'join'; gameCode: string }
   | { type: 'move'; gameCode: string; row: number; col: number };
 ```
 
 #### ServerMessage (Server → Client)
+
 ```typescript
 type ServerMessage =
-  | { type: 'joined'; gameCode: string; board: BoardCell[][]; currentPlayer: PlayerSymbol; status: GameStatus; playerSymbol: PlayerSymbol }
-  | { type: 'update'; gameCode: string; board: BoardCell[][]; currentPlayer: PlayerSymbol; status: 'playing' }
+  | {
+      type: 'joined';
+      gameCode: string;
+      board: BoardCell[][];
+      currentPlayer: PlayerSymbol;
+      status: GameStatus;
+      playerSymbol: PlayerSymbol;
+    }
+  | {
+      type: 'update';
+      gameCode: string;
+      board: BoardCell[][];
+      currentPlayer: PlayerSymbol;
+      status: 'playing';
+    }
   | { type: 'win'; gameCode: string; board: BoardCell[][]; winner: PlayerSymbol }
   | { type: 'draw'; gameCode: string; board: BoardCell[][] }
   | { type: 'error'; code: ErrorCode; message: string; details?: unknown };
 ```
 
 **Note:** WebSocket messages use `BoardCell[][]` for JSON serialization. Internally, code uses `Board` type:
+
 - Server: Converts `Board` → `BoardCell[][]` using `board.toArray()` before sending
 - Client: Converts `BoardCell[][]` → `Board` using `Board.fromArray()` after receiving
 
 #### Board (Domain Value Object)
+
 ```typescript
 class Board {
   private readonly cells: BoardCell[][];
@@ -268,7 +305,7 @@ class Board {
       this.cells = [
         ['', '', ''],
         ['', '', ''],
-        ['', '', '']
+        ['', '', ''],
       ];
     }
   }
@@ -289,11 +326,11 @@ class Board {
 
   toArray(): BoardCell[][] {
     // Return deep copy to prevent external mutation
-    return this.cells.map(row => [...row]);
+    return this.cells.map((row) => [...row]);
   }
 
   isFull(): boolean {
-    return this.cells.every(row => row.every(cell => cell !== ''));
+    return this.cells.every((row) => row.every((cell) => cell !== ''));
   }
 
   static fromArray(cells: BoardCell[][]): Board {
@@ -316,12 +353,13 @@ class Board {
 ```
 
 #### BoardDTO (Data Transfer Object)
+
 ```typescript
 // DTO for serialization and data transfer
 export type BoardDTO = BoardCell[][];
 
 // Mapper for conversion between Board and BoardDTO
-export class BoardMapper {
+export class BoardUtils {
   static toDTO(board: Board): BoardDTO {
     return board.toArray();
   }
@@ -333,17 +371,19 @@ export class BoardMapper {
 ```
 
 **Usage:**
+
 - **Domain Logic**: Use `Board` (domain object with methods)
 - **WebSocket Messages**: Use `BoardDTO` (serialized as `BoardCell[][]`)
 - **Redis Storage**: Use `BoardDTO` (JSON serialization)
-- **Conversion**: `BoardMapper.toDTO()` and `BoardMapper.fromDTO()`
+- **Conversion**: `BoardUtils.toDTO()` and `BoardUtils.fromDTO()`
 
 #### Move (Value Object)
+
 ```typescript
 class Move {
   constructor(
-    public readonly row: number,      // 0-2
-    public readonly col: number,      // 0-2
+    public readonly row: number, // 0-2
+    public readonly col: number, // 0-2
     public readonly player: PlayerSymbol, // 'X' or 'O'
     public readonly timestamp: Date = new Date()
   ) {
@@ -367,10 +407,11 @@ class Move {
 ```
 
 #### GameState
+
 ```typescript
 interface GameState {
   gameCode: string;
-  board: Board;  // Board type (not BoardCell[][])
+  board: Board; // Board type (not BoardCell[][])
   currentPlayer: PlayerSymbol;
   status: 'waiting' | 'playing' | 'finished';
   winner: PlayerSymbol | null;
@@ -378,7 +419,7 @@ interface GameState {
     X?: string;
     O?: string;
   };
-  moves: Move[];  // History of moves
+  moves: Move[]; // History of moves
   createdAt: Date;
   updatedAt: Date;
 }
@@ -401,28 +442,27 @@ Infrastructure Layer
 ### Development Order
 
 **Phase 1: Domain (Foundation)**
+
 1. Value Objects: `Board`, `Move`, `BoardPosition`
 2. Entities: `Game`, `Player`
-3. Interfaces: `IGameRepository`, `IGameStateService`, `IRedisClient`
+3. Interfaces: `GameRepositoryInterface`, `IGameStateService`, `IRedisClient`
 
-**Phase 2: Application (Business Logic)**
-4. Services: `MoveValidationService`, `GameStateService`, `GameService`
-5. Use Cases: `CreateGameUseCase`, `JoinGameUseCase`, `MakeMoveUseCase`
+**Phase 2: Application (Business Logic)** 4. Services: `MoveValidationService`, `GameStateService`, `GameService` 5. Use Cases: `CreateGameUseCase`, `JoinGameUseCase`, `MakeMoveUseCase`
 
-**Phase 3: Infrastructure (External Systems)**
-6. Redis: `RedisService`, `RedisGameRepository`
+**Phase 3: Infrastructure (External Systems)** 6. Redis: `RedisService`, `RedisGameRepository`
 
-**Phase 4: Presentation (API Layer)**
-7. Gateway: `GameGateway`, `GameController`
+**Phase 4: Presentation (API Layer)** 7. Gateway: `GameGateway`, `GameController`
 
 ### Dependency Rules
 
 **✅ Allowed:**
+
 - Presentation → Application → Domain
 - Infrastructure → Domain (implements interfaces)
 - Application → Domain (uses interfaces)
 
 **❌ Forbidden:**
+
 - Domain → Any other layer
 - Application → Infrastructure (direct, use interface)
 - Presentation → Domain (bypass Application)
@@ -460,7 +500,7 @@ Infrastructure Layer
 │         Domain Layer                        │
 │  ┌──────────────┐  ┌──────────────────┐  │
 │  │    Game     │  │   Interfaces      │  │
-│  │   Entity    │  │ IGameRepository   │  │
+│  │   Entity    │  │ GameRepositoryInterface   │  │
 │  └──────────────┘  └────────┬──────────┘  │
 └─────────────────────────────┼──────────────┘
                               │ implements
@@ -493,4 +533,3 @@ Infrastructure Layer
 
 _Generated from Architecture Document_
 _Date: 2025-01-27_
-

@@ -128,4 +128,3 @@ So that I can see the current game state in real-time.
 ## Change Log
 
 - 2025-11-20: Story created from Epic 3 breakdown
-
